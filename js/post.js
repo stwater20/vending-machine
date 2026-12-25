@@ -15,7 +15,7 @@ export class Post {
     this.main = new T.WebGLRenderTarget(4, 4, { type: T.HalfFloatType, samples: quality > 0 ? 4 : 0 });
     this.main.depthTexture = new T.DepthTexture(4, 4); this.main.depthTexture.type = T.UnsignedIntType;
     this.ao = new T.WebGLRenderTarget(4, 4, { depthBuffer: false });
-    this.dofA = new T.WebGLRenderTarget(4, 4, half); this.dofB = new T.WebGLRenderTarget(4, 4, half);
+    /* Mipmapped so a small bright thing, like one snowflake, is averaged into the blur rather than caught by a few of its samples. */ this.dofA = new T.WebGLRenderTarget(4, 4, { ...half, generateMipmaps: true, minFilter: T.LinearMipmapLinearFilter }); this.dofB = new T.WebGLRenderTarget(4, 4, half);
     this.mips = Array.from({ length: quality > 0 ? 6 : 4 }, () => [new T.WebGLRenderTarget(4, 4, half), new T.WebGLRenderTarget(4, 4, half)]);
     const cam = { value: new T.Vector4() }, dep = { value: this.main.depthTexture }, px = () => ({ value: new T.Vector2() });
     this.cam = cam;
@@ -34,13 +34,13 @@ export class Post {
         for (int i = 0; i < 4; i++){ vec2 o = (vec2(i & 1, i >> 1) - .5) * uPx; vec3 s = min(texture2D(tMain, vUv + o).rgb, vec3(9.)); float w = 1. / (1. + max(s.r, max(s.g, s.b))); c += s * w; wt += w; }
         float z = vz(vUv), k = (z - uFocus.x) / z * uFocus.x; k = sign(k) * max(0., abs(k) - uFocus.y * (k > 0. ? 1. : .6));
         cc = clamp(k / 60. * uFocus.z, -1., 1.); gl_FragColor = vec4(c / wt * ao(vUv), cc); }`);
-    this.mDof = mk({ t: { value: this.dofA.texture }, uPx: px() }, `uniform sampler2D t; uniform vec2 uPx; ${DEPTH.split('\n').pop()}
-      void main(){ vec4 c0 = texture2D(t, vUv); vec3 s = c0.rgb; float w = 1., near = max(0., -c0.a); const float R = ${quality > 0 ? '13.' : '9.'}; float rot = 0.;
-        for (int i = 1; i < ${quality > 1 ? 44 : quality ? 30 : 16}; i++){ float f = sqrt(float(i) / ${quality > 1 ? '44.' : quality ? '30.' : '16.'}), a = float(i) * 2.39996 + rot; vec4 v = texture2D(t, vUv + vec2(cos(a), sin(a)) * f * R * uPx);
+    this.mDof = mk({ t: { value: this.dofA.texture }, uPx: px(), uLod: { value: 0 } }, `uniform sampler2D t; uniform vec2 uPx; uniform float uLod; ${DEPTH.split('\n').pop()}
+      void main(){ vec4 c0 = textureLod(t, vUv, 0.); vec3 s = c0.rgb; float w = 1., near = max(0., -c0.a); const float R = ${quality > 0 ? '13.' : '9.'}; float rot = 0.;
+        for (int i = 1; i < ${quality > 1 ? 44 : quality ? 30 : 16}; i++){ float f = sqrt(float(i) / ${quality > 1 ? '44.' : quality ? '30.' : '16.'}), a = float(i) * 2.39996 + rot; vec4 v = textureLod(t, vUv + vec2(cos(a), sin(a)) * f * R * uPx, uLod);
           float sz = abs(v.a); if (v.a > c0.a) sz = min(sz, abs(c0.a) * 1.6); float k = smoothstep(f - .18, f + .05, sz); k *= 1. + min(6., dot(v.rgb, vec3(.33))) * .6; s += v.rgb * k; w += k; near = max(near, max(0., -v.a) * step(f, -v.a)); }
         gl_FragColor = vec4(s / w, max(abs(c0.a), near)); }`);
     this.mDown = mk({ t: { value: null }, uPx: px(), uT: { value: 0 } }, `uniform sampler2D t; uniform vec2 uPx; uniform float uT;
-      void main(){ vec3 c = texture2D(t, vUv).rgb * .25; for (int i = 0; i < 4; i++){ vec2 o = vec2(i & 1, i >> 1) * 2. - 1.; c += texture2D(t, vUv + o * uPx * .75).rgb * .125 + texture2D(t, vUv + (i < 2 ? vec2(o.x, 0.) : vec2(0., float(i) * 2. - 5.)) * uPx * 1.8).rgb * .0625; }
+      void main(){ vec3 c = textureLod(t, vUv, 0.).rgb * .25; for (int i = 0; i < 4; i++){ vec2 o = vec2(i & 1, i >> 1) * 2. - 1.; c += textureLod(t, vUv + o * uPx * .75, 0.).rgb * .125 + textureLod(t, vUv + (i < 2 ? vec2(o.x, 0.) : vec2(0., float(i) * 2. - 5.)) * uPx * 1.8, 0.).rgb * .0625; }
         if (uT > 0.) { float l = max(c.r, max(c.g, c.b)); c *= smoothstep(uT * .55, uT * 1.7, l); c = min(c, vec3(14.)); } gl_FragColor = vec4(c, 1.); }`);
     this.mUp = mk({ t: { value: null }, tB: { value: null }, uPx: px() }, `uniform sampler2D t, tB; uniform vec2 uPx;
       void main(){ vec3 c = texture2D(t, vUv).rgb * 4.; for (int i = 0; i < 4; i++){ vec2 o = vec2(i & 1, i >> 1) * 2. - 1.; c += texture2D(t, vUv + o * uPx).rgb + texture2D(t, vUv + (i < 2 ? vec2(o.x, 0.) : vec2(0., float(i) * 2. - 5.)) * uPx).rgb * 2.; } gl_FragColor = vec4(c / 16. * 1.02 + texture2D(tB, vUv).rgb, 1.); }`);
@@ -68,7 +68,7 @@ export class Post {
     this.w = w; this.h = h; const hw = Math.max(2, w >> 1), hh = Math.max(2, h >> 1);
     this.main.setSize(w, h); this.ao.setSize(hw, hh); this.dofA.setSize(hw, hh); this.dofB.setSize(hw, hh);
     let a = hw, b = hh; for (const m of this.mips) { a = Math.max(2, a >> 1); b = Math.max(2, b >> 1); m[0].setSize(a, b); m[1].setSize(a, b); }
-    this.mAO.uniforms.uPx.value.set(1 / w, 1 / h); this.mPre.uniforms.uPx.value.set(1 / w, 1 / h); this.mDof.uniforms.uPx.value.set(h / w * 1 / 480, 1 / 480);
+    this.mAO.uniforms.uPx.value.set(1 / w, 1 / h); this.mPre.uniforms.uPx.value.set(1 / w, 1 / h); this.mDof.uniforms.uPx.value.set(h / w * 1 / 480, 1 / 480); { const [R, n] = [[9, 16], [13, 30], [13, 44]][this.q]; this.mDof.uniforms.uLod.value = Math.min(2.5, Math.max(0, Math.log2(R / 480 * hh * Math.sqrt(Math.PI / n)) - .2)); }
     this.mOut.uniforms.uPx.value.set(1 / w, 1 / h); this.mOut.uniforms.uPxH.value.set(1 / hw, 1 / hh);
   }
   render(scene, camera, time, screen = null) {
