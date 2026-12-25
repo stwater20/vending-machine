@@ -1,0 +1,36 @@
+// Words the game says. Page copy lives in tools/text.py.
+const lang = document.documentElement.lang;
+export const L = lang.startsWith('ja') ? 'ja' : lang.startsWith('en') ? 'en' : 'zh';
+const K = { zh: 0, ja: 1, en: 2 }[L];
+export const LOCALE = ['zh-TW', 'ja-JP', 'en-US'][K];
+export const HOME = ['/', '/ja/', '/en/'][K];
+
+const S = {
+  name: ['販賣機模擬器', '自販機シミュレーター', 'Vending Machine Simulator'],
+  cold: ['冰的', 'つめた〜い', 'Cold'], hot: ['熱的', 'あったか〜い', 'Hot'],
+  place: ['換個地方', '場所をかえる', 'Go somewhere else'],
+  places: [['小樽', '大阪', '阿蘇', '瀨戶內'], ['小樽', '大阪', '阿蘇', '瀬戸内'], ['Otaru', 'Osaka', 'Aso', 'Setouchi']],
+  scenes: [['雪夜', '雨巷', '盛夏', '黃昏'], ['雪の夜', '雨の横丁', '夏', '夕暮れ'], ['Snowy night', 'Rainy alley', 'High summer', 'Dusk']],
+  shelfA: ['定番', '定番', 'Regulars'], shelfB: ['產地直送', '産地直送', 'Site specials'], shelf: ['換一櫃飲料', '商品を入れかえる', 'Swap the shelves'],
+  soundOn: ['開聲音', '音を出す', 'Sound on'], soundOff: ['關聲音', '音を消す', 'Sound off'],
+  album: ['喝過的', '飲んだもの', 'My drinks'], albumLead: ['喝過 {a} 款，還有 {b} 款沒喝到。', '{a}種類飲みました。あと{b}種類。', '{a} tasted, {b} to go.'], albumAll: ['全部喝過了。你比補貨的人還熟這台機器。', '全種類制覇。補充の人より詳しいです。', 'You’ve had every single one. The restocking guy knows less than you.'],
+  albumSecret: ['藏起來的 {n} 款', 'かくれ商品 {n}種類', '{n} hidden ones'], albumHint: ['「なぞ」那一格會掉出來。有幾款只在特定地方才有，有一款要中獎。', '「なぞ」の枠から出ます。その土地限定もあり、当たった人だけの1本もあります。', 'They come out of the mystery slot. Some only show up in one town, and one is for winners.'], times: ['{n} 次', '{n}本', '×{n}'], recycled: ['回收了 {n} 個空罐', '空き容器 {n}個をリサイクル', '{n} empties recycled'],
+  pick: ['點一罐想喝的', '飲みたいものを選ぶ', 'Pick a drink'], pickSub: ['點飲料看看是什麼，再按下面發亮的按鈕。', '商品を選んで、光ったボタンを押してください。', 'Tap one to see what it is, then press the lit button under it.'],
+  short: ['還差 ¥{n}', 'あと¥{n}', '¥{n} short'], pay: ['投幣', 'お金を入れる', 'Insert coins'], push: ['按下去', 'ボタンを押す', 'Press the button'], free: ['免費，按下去', '無料で押す', 'It’s free. Press it'],
+  drunk: ['喝過 {n} 次', '{n}回飲みました', 'Had it ×{n}'], notyet: ['還沒喝過', 'まだ飲んでいない', 'Never tried it'], from: ['產地', '産地', 'Grown at'],
+  tray: ['零錢', '小銭', 'Your coins'], change: ['退幣', 'おつり', 'Change'], broke: ['沒零錢了。', '小銭がありません。', 'Out of coins.'], look: ['看看機器底下', '自販機の下をのぞく', 'Look under the machine'], put: ['投入 ¥{n}', '¥{n}を入れる', 'Insert ¥{n}'],
+  full: ['已經投夠多了，先買一罐吧', 'もう入りません。先に1本どうぞ', 'That’s plenty. Buy something first'], ic: ['感應付款調整中，已經調整很久了', 'ICは調整中。ずっと調整中', 'Tap to pay is being fixed. It has been for years'], bill: ['千圓鈔剛好用完了', '千円札はもうありません', 'No notes left'],
+  take: ['從取出口拿出來', '取出口から取り出す', 'Take it from the hatch'], dropping: ['掉下來了', '落ちてきました', 'Here it comes'], roll: ['對獎中', '抽選中', 'Lucky draw'], win: ['中了，再選一罐免費的', '当たり！もう1本無料', 'You won. Pick another one, free'], winBtn: ['選免費的那罐', '無料の1本を選ぶ', 'Pick your free one'], lose: ['沒中', 'はずれ', 'No luck'],
+  open: ['拉開拉環', 'プルタブを開ける', 'Crack it open'], twist: ['轉開瓶蓋', 'キャップを開ける', 'Twist it open'], sip: ['喝一口', 'ひと口飲む', 'Take a sip'], sip2: ['再一口', 'もうひと口', 'Another sip'], last: ['喝光', '飲み干す', 'Finish it'], toss: ['拿去回收', 'ごみ箱へ', 'Recycle it'], again: ['回到機器前', '自販機に戻る', 'Back to the machine'],
+  gift: ['請朋友喝', '友だちにおごる', 'Treat a friend'], photo: ['拍張照', '写真を撮る', 'Take a photo'], turn: ['拖曳可以轉動', 'ドラッグで回せます', 'Drag to turn it'], shaken: ['搖過頭，噴出來了', 'ふりすぎて、ふきこぼれた', 'You shook it. It went everywhere'],
+  fresh: ['第一次喝', '初めての味', 'First time'], visit: ['去產地看看', '産地へ行く', 'Visit where it’s from'],
+  which: ['這個要丟哪一邊？', 'どっちに入れる？', 'Which hole?'], binCan: ['左邊，罐子', '左、あき缶', 'Left, cans'], binPet: ['右邊，寶特瓶', '右、ペット', 'Right, PET bottles'], right: ['分對了', '正解です', 'Correct'], wrong: ['吐回來了。再看一下標籤', '戻ってきた。ラベルを見て', 'It spat it back. Check the label'],
+  found: ['撿到 ¥{n}', '¥{n}を見つけた', 'Found ¥{n}'], none: ['只有灰塵，還有一雙眼睛', 'ほこりと、ふたつの目だけ', 'Just dust, and a pair of eyes'], cat: ['牠先來的', '先客でした', 'It was here first'], reach: ['伸手進去摸', '手をのばす', 'Reach in'], back: ['站起來', '立ちあがる', 'Stand up'],
+  make: ['做一罐有名字的', '名前入りの缶をつくる', 'Put a name on a can'], mkName: ['罐子上的名字', '缶に入れる名前', 'Name on the can'], mkNamePh: ['小明', 'たろう', 'Sam'], mkFlavor: ['口味', '味', 'Flavour'], mkFlavorPh: ['週五下班味', '金曜の帰り道味', 'Friday, 6pm'], mkStyle: ['款式', 'デザイン', 'Style'], mkTemp: ['溫度', '温度', 'Temperature'], mkDone: ['做這一罐', 'この缶をつくる', 'Make this can'], mkDesign: [['昭和', '汽水', '咖啡', '茶', '提神', '牛奶'], ['昭和', 'ソーダ', 'コーヒー', 'お茶', 'エナジー', 'ミルク'], ['Retro', 'Soda', 'Coffee', 'Tea', 'Energy', 'Milk']], custom: ['特別訂做', '特注', 'Made to order'], mkNote: ['世界上只有這一罐。', '世界に1本だけ。', 'The only one there is.'],
+  gTitle: ['請朋友喝這罐', 'この1本をおごる', 'Send this one to a friend'], gTo: ['給誰', 'あて名', 'To'], gFrom: ['你是誰', 'あなたの名前', 'From'], gMsg: ['寫句話', 'ひとこと', 'A few words'], gMsgPh: ['最近還好嗎？這罐我請。', 'おつかれさま。これ、おごり。', 'Long day? This one’s on me.'], gCopy: ['複製連結', 'リンクをコピー', 'Copy link'], gShare: ['分享', '共有する', 'Share'], gPriv: ['名字和訊息都寫在連結裡，不會存到任何伺服器。拿到連結的人都看得到。', '名前とメッセージはリンクの中だけにあり、サーバーには保存しません。リンクを知っている人は読めます。', 'Names and message live in the link itself. Nothing is stored on a server, but anyone with the link can read it.'], copied: ['連結複製好了', 'リンクをコピーしました', 'Link copied'], copyFail: ['沒辦法自動複製，請手動選取', 'コピーできませんでした。選んでコピーしてください', 'Couldn’t copy. Select it by hand'],
+  got: ['{f} 請你喝一罐', '{f}さんのおごりです', '{f} bought you a drink'], gotAnon: ['有人請你喝一罐', 'だれかのおごりです', 'Someone bought you a drink'], gotGo: ['去取出口拿', '取出口へ', 'Get it from the hatch'], dear: ['給 {t}', '{t}さんへ', 'To {t}'], sign: ['{f}', '{f}より', '{f}'], giftText: ['我在販賣機模擬器請你喝一罐「{d}」，去取出口拿：', '自販機シミュレーターで「{d}」をおごりました。取出口からどうぞ：', 'I bought you a “{d}” from the Vending Machine Simulator. Grab it from the hatch:'],
+  pTitle: ['拍好了', '撮れました', 'Got it'], pSave: ['存成圖片', '画像を保存', 'Save image'], pText: ['我在販賣機模擬器買到「{d}」。', '自販機シミュレーターで「{d}」を買いました。', 'Got a “{d}” from the Vending Machine Simulator.'], close: ['關閉', '閉じる', 'Close'], error: ['這個瀏覽器開不了 3D 畫面，下面還是可以看飲料圖鑑。', 'このブラウザでは3Dを表示できません。下の商品一覧はご覧いただけます。', 'This browser can’t show the 3D machine. You can still browse the drinks below.'], daily: ['今天的推薦', '本日のおすすめ', 'Today’s pick'], secretGot: ['隱藏款', 'かくれ商品', 'Hidden item'], bonus: ['新的一天，多了 ¥{n}', '新しい一日。¥{n}もらった', 'New day, ¥{n} more in your pocket'],
+};
+export const s = (k, o) => { let v = S[k][K]; if (o) for (const [a, b] of Object.entries(o)) v = v.replaceAll(`{${a}}`, b); return v; };
+/** LED lines are always in the local dialect; the caption explains them. */
+export const cap = (line) => L === 'ja' ? '' : line[L === 'zh' ? 1 : 2];
