@@ -39,6 +39,8 @@ export class View {
   wait(sec) { return this.tween(sec, () => {}); }
   /** World point on the plane z under a screen position given in CSS pixels. */
   at(x, y, z = 0) { const r = this.ray ||= new T.Raycaster(); r.setFromCamera(new T.Vector2(x / this.cw * 2 - 1, 1 - y / this.ch * 2), this.cam); const o = r.ray.origin, d = r.ray.direction, k = (z - o.z) / d.z; return k > 0 ? o.clone().addScaledVector(d, k) : null; }
+  /** Where a world point sits on the screen, in CSS pixels. */
+  screen(p) { const q = p.clone().project(this.cam); return [(q.x + 1) / 2 * this.cw, (1 - q.y) / 2 * this.ch]; }
   /** A still at any size, straight from the same renderer. */
   capture(W, H, shot, ins = { l: 0, t: 0, r: 0, b: 0 }) {
     const f = this.post.focus.value.clone(); this.r.setSize(W, H, false); this.post.setSize(W, H); this.place(this.cam, this.solve(shot, W, H, ins), W, H, false); this.pre?.(this.cam, H); const fx = this.post.mOut.uniforms.uFx.value, keep = fx.x; fx.x = 0; this.post.render(this.scene, this.cam, this.time); const c = document.createElement('canvas'); c.width = W; c.height = H; c.getContext('2d').drawImage(this.cv, 0, 0); fx.x = keep; this.post.focus.value.copy(f); this.keep(); return c;

@@ -6,13 +6,14 @@ DESC = ['投幣、按鈕，喀咚一聲。小樽雪夜、大阪雨巷、阿蘇�
 KICK = ['24 小時營業，全年無休', '年中無休', 'Open 24 hours']
 LEAD = ['投一枚硬幣，挑一罐喝的。喀咚一聲之後，那罐是你的，也可以請朋友喝。', '小銭を入れて、1本選ぶ。ガコンと落ちてきたら、自分で飲んでも、だれかにおごってもいい。', 'Put in a coin and pick something. When it goes clunk, it’s yours to drink, or to send to a friend.']
 START = ['投一枚 ¥100', '100円を入れる', 'Insert ¥100']
+WAIT = ['通電中', '通電中', 'Powering up']
 MORE = ['怎麼玩', 'あそびかた', 'How it works']
 CANVAS = ['立體的日本自動販賣機，可以投幣購買飲料', '飲みものを買える3Dの自動販売機', 'A 3D Japanese vending machine you can buy drinks from']
 NOJS = ['這台機器需要開啟 JavaScript 才會通電。下面的飲料圖鑑不用。', 'この自販機はJavaScriptで動いています。下の商品一覧はそのままご覧いただけます。', 'The machine needs JavaScript to switch on. The list of drinks below doesn’t.']
 
 HOW_H = ['怎麼買', '買いかた', 'How to buy one']
 HOW = [
-    ('つめた〜い', ['投幣', 'お金を入れる', 'Pay'], ['點一下托盤上的零錢，硬幣就會飛進投幣口。投太多沒關係，可以退。', 'トレーの小銭を押すと、投入口へ飛んでいきます。入れすぎたら返却できます。', 'Tap a coin on the tray and it flies into the slot. Put in too much? Get your change back.']),
+    ('つめた〜い', ['投幣', 'お金を入れる', 'Pay'], ['點一下托盤上的零錢，或直接拖進投幣口。投太多沒關係，可以退。', 'トレーの小銭を押すか、投入口までドラッグします。入れすぎたら返却できます。', 'Tap a coin on the tray, or drag it to the slot. Put in too much? Get your change back.']),
     ('つめた〜い', ['挑一罐', '1本選ぶ', 'Pick'], ['點飲料看名字和價錢，錢夠的話下面的按鈕會亮，按下去。', '商品を押すと名前と値段が出ます。足りていればボタンが光るので、押してください。', 'Tap a drink to see what it is. If you’ve paid enough, the button under it lights up. Press it.']),
     ('あったか〜い', ['去取出口拿', '取り出す', 'Collect'], ['喀咚一聲，推開取出口的蓋子，拿起來轉一轉。成分表也有寫字。', 'ガコンと鳴ったら取出口を押して、手に取って回してみてください。成分表にも字があります。', 'Clunk. Push the hatch, take it out, turn it round. Someone did write the ingredients.']),
     ('あったか〜い', ['喝掉，或送人', '飲む、おごる', 'Drink or give'], ['拉開拉環，喝三口，空罐丟進對的洞。也可以附一句話，把這罐寄給朋友。', 'プルタブを開けて三口、空き容器は正しい穴へ。ひとこと添えて友だちに送ることもできます。', 'Open it, take three sips, put the empty in the right hole. Or add a few words and send it to a friend.']),

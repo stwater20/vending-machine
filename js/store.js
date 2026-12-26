@@ -1,17 +1,17 @@
 // What you have in your pocket and what you have tasted. Stays in this browser.
-const KEY = 'corner-vending-1', fresh = () => ({ money: { 1000: 1, 500: 1, 100: 4, 50: 2, 10: 6 }, got: {}, bought: 0, dry: 0, bins: 0, muted: false, place: -1, day: '', under: 0, credit: 0, free: false });
-let st = fresh(); try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && typeof o === 'object') { st = { ...st, ...o, money: { ...st.money, ...o.money }, got: { ...o.got } }; for (const k in st.money) st.money[k] = Math.max(0, Math.min(99, st.money[k] | 0)); st.credit = Math.max(0, Math.min(2000, st.credit | 0)); } } catch {}
+const KEY = 'corner-vending-1', fresh = () => ({ money: { 1000: 1, 500: 1, 100: 4, 50: 2, 10: 6 }, got: {}, bought: 0, dry: 0, bins: 0, muted: false, place: -1, day: '', under: 0, credit: 0, free: false, seen: {} });
+let st = fresh(); try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && typeof o === 'object') { st = { ...st, ...o, money: { ...st.money, ...o.money }, got: { ...o.got }, seen: { ...o.seen } }; for (const k in st.money) st.money[k] = Math.max(0, Math.min(99, st.money[k] | 0)); st.credit = Math.max(0, Math.min(2000, st.credit | 0)); } } catch {}
 export const store = st;
 export const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch {} };
 export const purse = () => Object.entries(st.money).reduce((a, [v, n]) => a + v * n, 0);
 export const VALUES = [10, 50, 100, 500, 1000];
 /** Breaks an amount into as few coins as possible. */
 export const coinsFor = (n) => { const out = []; for (const v of [500, 100, 50, 10]) while (n >= v) { out.push(v); n -= v; } return out; };
-/** Which coins to feed in for at least n yen, or null when there is not enough. */
+/** Which coins to feed in for at least n yen: close to exact, and not a fistful. Null when there is not enough. */
 export function choose(n) {
-  if (purse() < n) return null; const have = { ...st.money }, out = []; for (const v of [500, 100, 50, 10]) while (n >= v && have[v] > 0) { out.push(v); have[v]--; n -= v; }
-  if (n > 0) { const v = VALUES.find((x) => x >= n && have[x] > 0); if (v) { out.push(v); n -= v; } else { const all = VALUES.slice().reverse(); for (const x of all) while (n > 0 && have[x] > 0) { out.push(x); have[x]--; n -= x; } } }
-  return n <= 0 ? out : null;
+  if (n <= 0 || purse() < n) return null; const V = [1000, 500, 100, 50, 10]; let best = null, low = Infinity;
+  const walk = (k, rest, list) => { if (rest <= 0) { const c = -rest + list.length * 1.5 + Math.max(0, list.length - 6) * 40; if (c < low) { low = c; best = list; } return; } if (k === 5) return; const v = V[k], most = Math.min(st.money[v], Math.ceil(rest / v)); for (let i = most; i >= 0; i--) walk(k + 1, rest - i * v, [...list, ...Array(i).fill(v)]); };
+  walk(0, n, []); return best;
 }
 export function today() { const d = new Date(); return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`; }
 export const seedOf = (str) => { let h = 2166136261; for (const ch of str) h = Math.imul(h ^ ch.codePointAt(0), 16777619); return h >>> 0; };

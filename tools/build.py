@@ -52,6 +52,9 @@ def head(i, title, desc, extra='', index=True):
 <body>
 '''
 
+# Chooses a town before anything heavy loads, so there is something to look at from the first moment.
+PLACE = '<script>!function(){var p=["snow","rain","rice","sea"],d=new Date,h=d.getHours(),m=d.getMonth(),i=-1;try{i=JSON.parse(localStorage.getItem("corner-vending-1")).place}catch(e){}var q=p.indexOf(new URLSearchParams(location.search).get("place"));if(q>=0)i=q;if(!(i>=0&&i<4))i=h>=6&&h<16?2:h>=16&&h<19?3:m>9||m<3?0:1;document.getElementById("stage").dataset.place=p[i];document.getElementById("poster").style.backgroundImage="url(/img/"+p[i]+".webp)"}()</script>'
+
 def page(i):
     lang, base, _, _, og = LANGS[i]; k = K[i]; q = lambda p: X.FACTS and p[i]
     langs = ''.join(f'<a href="{l[1]}/" lang="{l[0]}" hreflang="{l[0]}"' + (' aria-current="true"' if j == i else '') + f'>{l[2]}</a>' for j, l in enumerate(LANGS))
@@ -67,9 +70,9 @@ def page(i):
     data += ld({'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q(a), 'acceptedAnswer': {'@type': 'Answer', 'text': q(b)}} for a, b in X.FAQ]})
     extra = f'<link rel="preload" as="script" href="/vendor/three.js?v={V}">\n{IMPORTMAP}<link rel="modulepreload" href="/js/main.js?v={V}">\n{data}'
     return head(i, X.TITLE[i], X.DESC[i], extra) + f'''<main>
-<section id="stage" data-mode="hero"><canvas id="cv" role="img" aria-label="{e(X.CANVAS[i])}"></canvas><div id="flash"></div>
+<section id="stage" data-mode="hero"><div id="poster"></div>{PLACE}<canvas id="cv" role="img" aria-label="{e(X.CANVAS[i])}"></canvas><div id="flash"></div>
 <div id="bar"><a class="brand" href="{base}/"><img src="/icon.svg" width="26" height="26" alt=""><span>{X.NAME[i]}</span></a><nav class="lang">{langs}</nav></div>
-<div id="hero"><p class="kick">{X.KICK[i]}</p><h1>{X.H1[i]}</h1><p class="lead">{X.LEAD[i]}</p><div class="go"><button id="start" type="button"><i aria-hidden="true">100</i><span>{X.START[i]}</span></button><a class="more" href="#how">{X.MORE[i]}</a></div><noscript><p class="lead">{X.NOJS[i]}</p></noscript></div></section>
+<div id="hero"><p class="kick">{X.KICK[i]}</p><h1>{X.H1[i]}</h1><p class="lead">{X.LEAD[i]}</p><div class="go"><button id="start" type="button"><i aria-hidden="true">100</i><span>{X.START[i]}</span><em>{X.WAIT[i]}</em></button><a class="more" href="#how">{X.MORE[i]}</a></div><noscript><p class="lead">{X.NOJS[i]}</p></noscript></div></section>
 <section class="how" id="how"><h2>{X.HOW_H[i]}</h2><ol>{how}</ol><div class="tips">{tips}</div></section>
 <section class="towns" id="towns"><h2>{X.TOWN_H[i]}</h2><p class="lead">{X.TOWN_P[i]}</p><ul>{towns}</ul></section>
 <section class="menu" id="menu"><h2>{X.MENU_H[i]}</h2><p class="lead">{X.MENU_P[i]}</p><h3>{q(X.SHELF_A[0])}</h3><p>{q(X.SHELF_A[1])}</p><ul class="shelf">{''.join(map(item, house))}<li class="q"><img src="/img/d/nazo.webp" width="132" height="240" alt="{e([d for d in D if d['special']][0][k][0])}" loading="lazy" decoding="async"><span class="pr">¥100</span><b>{e([d for d in D if d['special']][0][k][0])}</b><p>{e([d for d in D if d['special']][0][k][1])}</p></li></ul>

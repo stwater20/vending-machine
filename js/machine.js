@@ -19,7 +19,7 @@ function seg(c, ch, x, y, w, h, on, off) {
 
 export class Machine {
   constructor(renderer, q) {
-    this.q = q; this.group = new T.Group(); this.slots = []; this.set = 0; this.pressed = -1; this.credit = 0; this.free = false; this.sold = -1; this.msg = ''; this.mx = 0; this.reel = null; this.flapA = 0; this.flapT = 0; this.coinFlap = 0; this.power = 1; this.pick = -1; this.hits = [];
+    this.q = q; this.group = new T.Group(); this.slots = []; this.set = 0; this.pressed = -1; this.credit = 0; this.free = false; this.sold = -1; this.msg = ''; this.mx = 0; this.reel = null; this.flapA = 0; this.flapT = 0; this.coinFlap = 0; this.power = 1; this.pick = this.over = -1; this.hits = [];
     this.build(); this.stock(0, true);
   }
   build() {
@@ -88,6 +88,10 @@ export class Machine {
     this.eyes = new T.Group(); const em = this.eyeMat = glow('#bfff7a', 1.6); for (const x of [-2.1, 2.1]) { const m = new T.Mesh(new T.CircleGeometry(.72, 18), em); m.position.x = x; this.eyes.add(m); } this.eyes.position.set(-30, 4, 1.8); this.eyes.visible = false; g.add(this.eyes);
     /* today's pick tag */
     this.tag = stick(10.6, 2.9, 0, 0, .035, (c, W, H) => { c.fillStyle = '#ffdf2e'; c.fillRect(0, 0, W, H); c.strokeStyle = RED; c.lineWidth = 8; c.strokeRect(6, 6, W - 12, H - 12); lab(c, '本日のおすすめ', W / 2, H * .55, 54, RED, 'kaku', W * .88); }, -1.2);
+    /* where to go next is always yellow: a frame round the drink you chose, a ring round the coin slot */
+    const ym = this.yel = glow('#ffc81e', 1.9), edge = new T.MeshBasicMaterial({ color: '#17130a' }), fr = this.frame = new T.Group(), fw = 5.6, y0 = .1, y1 = ROWH - 2.2; for (const [x, y] of [[-1, 0], [1, 0], [-1, 1], [1, 1]]) { const Y = y ? y1 : y0; for (const [w2, h2, ox, oy] of [[4, 1.25, -x * 1.375, 0], [1.25, 6.4, 0, (y ? -1 : 1) * 2.575]]) for (const back of [1, 0]) { const m = new T.Mesh(new T.PlaneGeometry(w2 + back * .9, h2 + back * .9), back ? edge : ym); m.position.set(x * fw + ox, Y + oy, -back * .06); fr.add(m); } } fr.position.z = .3; fr.visible = false; g.add(fr);
+    const ring = this.ring = new T.Mesh(new T.RingGeometry(4.95, 5.75, 48), glow('#ffc81e', 1.9)); ring.position.set(43, 52.6, 2.1); ring.visible = false; g.add(ring); this.want = false;
+    for (const n of ['cold', 'hot', 'win']) this.btnMat['go' + n] = this.btnMat[n].clone();
     this.lines = 0; this.drawLcd();
     /* light spilling out of the display window */
     this.spill = new T.SpotLight('#eaf1ff', 0, 900, 1.12, .9, 1.35); this.spill.position.set(0, 128, -14); this.spill.target.position.set(0, 30, 160); this.spill.castShadow = this.q > 0; this.spill.shadow.mapSize.set(1024, 1024); this.spill.shadow.camera.near = 20; this.spill.shadow.bias = -.002; this.spill.shadow.radius = 5; g.add(this.spill, this.spill.target);
@@ -103,7 +107,7 @@ export class Machine {
   }
   setTag(i) { const p = slotPos(i); this.tag.visible = i >= 0; if (i >= 0) this.tag.position.set(p.x, p.y + 5.9, -1.55); }
   setAddr(a) { const c = this.addr.getContext('2d'); c.fillStyle = '#fff'; c.fillRect(0, 0, 560, 300); c.fillStyle = '#1b6fc0'; c.fillRect(0, 0, 560, 74); c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#fff'; c.font = fontOf('kaku', 40); c.fillText('この自販機の住所', 280, 39, 520); c.fillStyle = '#16171a'; c.font = fontOf('kaku', 50); c.fillText(a[0], 280, 138, 520); c.fillText(a[1], 280, 208, 520); c.font = fontOf('kaku', 26, 700); c.fillText('故障ではありません', 280, 268, 520); this.atex.needsUpdate = true; }
-  buttons() { this.slots.forEach((s) => { const d = s.d, m = this.sold === s.i ? 'sold' : this.free ? 'win' : this.credit >= d.price ? (d.hot ? 'hot' : 'cold') : 'off'; s.btn.material = this.btnMat[m]; }); }
+  buttons() { this.slots.forEach((s) => { const d = s.d, m = this.sold === s.i ? 'sold' : this.free ? 'win' : this.credit >= d.price ? (d.hot ? 'hot' : 'cold') : 'off'; s.btn.material = this.btnMat[this.pick === s.i && this.btnMat['go' + m] ? 'go' + m : m]; }); this.picked = this.pick; }
   say(m, hold = false) { if (this.msg === m && !hold) return; this.msg = m; this.mx = 0; }
   drawLcd() {
     const c = this.lcv.getContext('2d'), W = 640, H = 224; c.fillStyle = '#140705'; c.fillRect(0, 0, W, H); c.save(); c.beginPath(); c.rect(12, 8, W - 24, 92); c.clip(); c.font = fontOf('dot', 74); c.fillStyle = '#ff9a2e'; c.textBaseline = 'middle'; const w = this.mw = c.measureText(this.msg).width; if (w < W - 40) { c.textAlign = 'center'; c.fillText(this.msg, W / 2, 56); } else { c.textAlign = 'left'; const x = W - 20 - this.mx; c.fillText(this.msg, x, 56); } c.restore();
@@ -113,8 +117,11 @@ export class Machine {
   /** Day or night: how hard the machine's own lamps have to work. */
   light(o) { this.canGlow = o.can; for (const s of this.slots) for (const m of s.drink.userData.mats) { if (m.emissiveMap) m.emissiveIntensity = o.can; } this.backMat.color.setScalar(o.back); this.lidMat.color.set('#dfe7f5').multiplyScalar(o.back * .8); this.tube.color.copy(lin('#f2f7ff')).multiplyScalar(o.tube); this.signMat.emissiveIntensity = o.sign; this.adMat.emissiveIntensity = o.ad; this.rail.forEach((m) => { m.emissiveIntensity = o.rail; }); this.spill.intensity = o.spill; this.lcdMat.color.setScalar(o.lcd || 1.5); this.glass.uniforms.uSky.value.set(o.glass); this.glass.uniforms.uK.value = o.glassK ?? .5; this.base = o; }
   update(dt, time) {
+    if (this.picked !== this.pick) this.buttons(); const beat = .5 + .5 * Math.sin(time * 6.2); for (const n of ['cold', 'hot', 'win']) this.btnMat['go' + n].emissiveIntensity = 1.3 + beat * 2.6;
+    const f = this.frame; if (this.pick >= 0) { const p = slotPos(this.pick), k = f.visible ? 16 : 1e4; f.visible = true; f.position.x = damp(f.position.x, p.x, k, dt); f.position.y = damp(f.position.y, p.y, k, dt); const q = 1 + beat * .018; f.scale.set(q, q, 1); } else f.visible = false;
+    this.ring.visible = this.want; if (this.want) this.ring.scale.setScalar(.94 + beat * .16);
     for (const s of this.slots) {
-      s.press = damp(s.press, this.pressed === s.i ? 1 : 0, 22, dt); s.btn.position.z = -1.5 - s.press * .8; const d = s.drink; s.hop = damp(s.hop, this.pick === s.i ? 1 : 0, 12, dt); const p = slotPos(s.i); if (!s.swap) { d.position.z = -9.4 + s.hop * 2.6; d.position.y = p.y + 7.9 + s.hop * .5; d.rotation.y = s.hop * Math.sin(time * 1.6) * .32 + s.spin; const k = SCALE * (1 + s.hop * .05); d.scale.setScalar(k); }
+      s.press = damp(s.press, this.pressed === s.i ? 1 : 0, 22, dt); s.btn.position.z = -1.5 - s.press * .8; const d = s.drink; s.hop = damp(s.hop, this.pick === s.i ? 1 : this.over === s.i ? .4 : 0, 12, dt); const p = slotPos(s.i); if (!s.swap) { d.position.z = -9.4 + s.hop * 3.6; d.position.y = p.y + 7.9 + s.hop * .7; d.rotation.y = s.hop * Math.sin(time * 1.6) * .32 + s.spin; const k = SCALE * (1 + s.hop * .09); d.scale.setScalar(k); }
       if (s.swap) { const w = s.swap; w.t += dt * 2.1; const t = clamp(w.t); if (t < .5) { w.old.rotation.y = ease.in(t * 2) * 6; w.old.scale.setScalar(SCALE * (1 - ease.in(t * 2) * .9)); } else { if (w.old) { disposeDrink(w.old); w.old = null; } d.visible = true; const q = (t - .5) * 2; d.scale.setScalar(SCALE * (.1 + ease.back(q) * .9)); d.rotation.y = (1 - ease.out(q)) * -6; d.position.set(p.x, p.y + 7.9, -9.4); if (t >= 1) s.swap = null; } }
     }
     this.flapA = damp(this.flapA, this.flapT, 9, dt); this.flap.rotation.x = this.flapA; this.coinFlap = damp(this.coinFlap, 0, 5, dt); this.cup.rotation.x = this.coinFlap; this.lever.rotation.x = damp(this.lever.rotation.x, this.leverDown ? .5 : 0, 16, dt);
