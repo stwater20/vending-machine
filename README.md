@@ -4,7 +4,7 @@
 
 [中文版](https://vending-machine.sectools.tw/) · [日本語](https://vending-machine.sectools.tw/ja/) · [English](https://vending-machine.sectools.tw/en/)
 
-巷口有五台日本販賣機，零錢通用。用瀏覽器就能玩，手機和電腦都可以，不用註冊。
+巷口有五台日本販賣機，後來又搬來一台台灣的手搖飲販賣機，零錢通用。用瀏覽器就能玩，手機和電腦都可以，不用註冊。
 
 | 機器 | 玩法 |
 | --- | --- |
@@ -13,10 +13,12 @@
 | [烏龍麵](https://vending-machine.sectools.tw/udon/) | 看燈管從 25 數到 0，撒七味粉，喝完湯看碗底 |
 | [扭蛋](https://vending-machine.sectools.tw/gacha/) | 用手指把把手轉一圈，30 款小模型擺進玻璃櫃 |
 | [御神籤](https://vending-machine.sectools.tw/omikuji/) | 拍兩下手，舞獅去小神社叼一張籤回來 |
+| [手搖飲](https://vending-machine.sectools.tw/tea/) | 甜度冰塊自己選，搖一搖再戳吸管，喝完對發票 |
 
 ## 可以做的事
 
-- **四個地方**：小樽的雪夜、大阪的雨巷、阿蘇的盛夏、瀨戶內的黃昏。機器會講當地的話，有幾款飲料只在特定地方出現。
+- **販賣機博物館**：[十台從古到今的販賣機](https://vending-machine.sectools.tw/museum/)，從兩千年前的聖水機到 1984 年台北街頭被拖吊的汽水機，每一台都能投幣，說明附來源。
+- **五個地方**：小樽的雪夜、大阪的雨巷、阿蘇的盛夏、瀨戶內的黃昏、台南的廟口。機器會講當地的話，有幾款飲料只在特定地方出現。
 - **54 款飲料**：定番 23 款、[SecTools.tw](https://sectools.tw/) 各個小網站的「產地直送」24 款，其餘是隱藏款。標籤都是為這台機器畫的，沒有真實品牌。
 - **中獎**：四個數字都一樣，就能再選一罐免費的。
 - **做一罐有名字的**：點機器上的黃色廣告，把名字和口味印到罐子上。
@@ -37,7 +39,7 @@
 python3 -m http.server 8123
 ```
 
-再打開 <http://localhost:8123/>。網址加上 `?place=snow`、`rain`、`rice` 或 `sea` 可以直接指定地點，加 `?q=0` 到 `?q=2` 可以指定畫質。
+再打開 <http://localhost:8123/>。網址加上 `?place=snow`、`rain`、`rice`、`sea` 或 `temple` 可以直接指定地點，加 `?q=0` 到 `?q=2` 可以指定畫質。
 
 三種語言的網頁由 `tools/build.py` 產生。改過文字、樣式或程式之後要重跑一次，它會讀出商品資料、更新頁面並換掉快取版本號。這支工具需要 Python 3.12 以上，也會用到 macOS 內建的 `jsc`。
 
@@ -48,10 +50,11 @@ python3 tools/build.py
 | 檔案 | 內容 |
 | --- | --- |
 | `js/main.js` | 遊戲流程 |
-| `js/kinds.js`、`js/m-*.js` | 五台機器各自的造型和玩法 |
+| `js/kinds.js`、`js/m-*.js` | 六台機器各自的造型和玩法 |
 | `js/machine.js`、`js/can.js`、`js/toys.js`、`js/label.js` | 共用機身、罐子與瓶子、扭蛋模型、標籤繪製 |
 | `js/drinks.js`、`js/sites.js`、`js/d-*.js` | 商品資料 |
-| `js/places.js` | 四個場景 |
+| `js/museum.js`、`tools/text_museum.py` | 博物館的展廳和展品說明 |
+| `js/places.js` | 五個場景 |
 | `js/errands.js` | 賺零錢的網站清單和金額 |
 | `js/post.js`、`js/gfx.js` | 後製與材質 |
 | `js/audio.js` | 音效，全部即時合成 |

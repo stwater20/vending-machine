@@ -4,7 +4,7 @@ SHORT = ['飲料', '飲みもの', 'Drinks']
 BLURB = ['54 款原創飲料，還能做一罐印著自己名字的。', 'オリジナル飲料54種類。名前入りの缶もつくれます。', '54 original drinks, and you can put your name on a can.']
 H1 = ['販賣機<br>模擬器', '自販機<br>シミュレーター', 'Vending Machine Simulator']
 TITLE = ['販賣機模擬器｜投幣買一罐日本飲料，打開瀏覽器就能玩', '自販機シミュレーター｜ブラウザで小銭を入れて、1本買う', 'Vending Machine Simulator | Buy a drink from a Japanese vending machine in your browser']
-DESC = ['投幣、按鈕，喀咚一聲。小樽雪夜、大阪雨巷、阿蘇盛夏、瀨戶內黃昏，四個地方的日本自動販賣機，54 款原創飲料，還能把一罐連同一句話寄給朋友。免費，不用下載。', 'お金を入れて、ボタンを押すと、ガコン。小樽の雪、大阪の雨、阿蘇の夏、瀬戸内の夕暮れに立つ自動販売機のシミュレーター。オリジナル飲料54種類。1本おごるリンクも送れます。無料、ダウンロード不要。', 'Drop in a coin, press a button, clunk. A Japanese vending machine you can visit in snowy Otaru, rainy Osaka, summer in Aso and dusk by the Seto Inland Sea. 54 original drinks, and you can send one to a friend. Free, nothing to install.']
+DESC = ['投幣、按鈕，喀咚一聲。小樽雪夜、大阪雨巷、阿蘇盛夏、瀨戶內黃昏，還有台南廟口，日本自動販賣機搬到你的瀏覽器裡。54 款原創飲料，還能把一罐連同一句話寄給朋友。免費，不用下載。', 'お金を入れて、ボタンを押すと、ガコン。小樽の雪、大阪の雨、阿蘇の夏、瀬戸内の夕暮れ、台南の廟の前に立つ自動販売機のシミュレーター。オリジナル飲料54種類。1本おごるリンクも送れます。無料、ダウンロード不要。', 'Drop in a coin, press a button, clunk. A Japanese vending machine you can visit in snowy Otaru, rainy Osaka, summer in Aso, dusk by the Seto Inland Sea and a temple night in Tainan. 54 original drinks, and you can send one to a friend. Free, nothing to install.']
 KICK = ['24 小時營業，全年無休', '年中無休', 'Open 24 hours']
 LEAD = ['投一枚硬幣，挑一罐喝的。喀咚一聲之後，那罐是你的，也可以請朋友喝。', '小銭を入れて、1本選ぶ。ガコンと落ちてきたら、自分で飲んでも、だれかにおごってもいい。', 'Put in a coin and pick something. When it goes clunk, it’s yours to drink, or to send to a friend.']
 START = ['投一枚 ¥100', '100円を入れる', 'Insert ¥100']
@@ -33,13 +33,14 @@ MENU_H = ['架上有什麼', '商品のご案内', 'What’s in the machine']
 MENU_P = ['每一罐的標籤都是為這台機器畫的，外面買不到。喝起來什麼味道，買了才知道。', 'ラベルはすべて、この自販機のために描いたものです。ほかでは売っていません。味は、買ってからのお楽しみ。', 'Every label was drawn for this machine, so you won’t find these anywhere else. What they taste like, you learn by buying one.']
 SHELF_A = (['定番', '定番', 'Regulars'], ['一年四季都在的 23 款。剩下那一格，機器自己也不確定會掉什麼。', '一年中ある23種類。残りの1枠は、自販機にも何が出るかわかりません。', 'The 23 that are always here. The last slot is anyone’s guess, including the machine’s.'])
 SHELF_B = (['產地直送', '産地直送', 'Site specials'], ['24 款都從 SecTools.tw 的小網站來。倉鼠的頰囊、還在審的論文、等公車的打坐時間，都裝罐了。', 'SecTools.tw の小さなサイトから届いた24種類。ハムスターのほおぶくろも、査読中の論文も、缶になりました。', 'All 24 come from the small websites at SecTools.tw. A hamster’s cheek pouch and a paper still under review are both in cans now.'])
-TOWN_H = ['四個地方，同一台機器', '4つの町、同じ自販機', 'Four places, one machine']
-TOWN_P = ['它會講當地的話。雪地裡那台說的是北海道腔，雨巷那台一開口就跟你做生意。', '話す言葉もその土地のものです。雪の町では北海道弁、雨の横丁では大阪弁。', 'It speaks the local dialect. The one in the snow sounds like Hokkaido, and the one in the alley is pure Osaka.']
+TOWN_H = ['五個地方，同一台機器', '5つの町、同じ自販機', 'Five places, one machine']
+TOWN_P = ['它會講當地的話。雪地裡那台說的是北海道腔，雨巷那台一開口就跟你做生意，搬到台南之後連台語都會了。', '話す言葉もその土地のものです。雪の町では北海道弁、雨の横丁では大阪弁。台南では台湾語まで覚えました。', 'It speaks the local dialect. The one in the snow sounds like Hokkaido, the one in the alley is pure Osaka, and the one in Tainan has picked up Taiwanese.']
 TOWNS = [
     ('snow', ['小樽，雪夜', '小樽、雪の夜', 'Otaru, a snowy night'], ['運河後面那條巷子，煤氣燈亮著。', '運河の一本うら。ガス灯がついている。', 'One street back from the canal, under a gas lamp.']),
     ('rain', ['大阪，雨巷', '大阪、雨の横丁', 'Osaka, an alley in the rain'], ['居酒屋還沒打烊，地上全是招牌的倒影。', '居酒屋はまだやっている。地面は看板でいっぱい。', 'The izakaya is still open and the puddles are full of signs.']),
     ('rice', ['阿蘇，盛夏', '阿蘇、夏', 'Aso, high summer'], ['稻田中間的公車站，下一班兩小時後。', '田んぼの真ん中のバス停。次は2時間後。', 'A bus stop in the rice fields. Next bus in two hours.']),
     ('sea', ['瀨戶內，黃昏', '瀬戸内、夕暮れ', 'Setouchi, dusk'], ['月台盡頭就是海，電車還沒來。', 'ホームの先はもう海。電車はまだ来ない。', 'The platform ends at the sea. No train yet.']),
+    ('temple', ['台南，廟口', '台南、廟の前', 'Tainan, by the temple'], ['燈籠都亮了，機車停在旁邊，豆花攤還沒收。', '提灯がともり、となりにスクーター。豆花の屋台もまだやっている。', 'The lanterns are lit, a scooter is parked next door and the dessert stall is still open.']),
 ]
 FACT_H = ['真的那些機器', '本物の自販機のこと', 'About the real ones']
 FACTS = [

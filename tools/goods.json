@@ -3277,6 +3277,514 @@
 ]
 }
 ],
+"tea": [
+{
+"id": "t-zhen",
+"price": 180,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"珍珠奶茶",
+"黑糖粉圓",
+"第一口先吸到三顆，今天就會順。"
+],
+"ja": [
+"タピオカミルクティー",
+"黒糖タピオカ",
+"最初のひとくちで3粒来たら、いい日になる。"
+],
+"en": [
+"Bubble Milk Tea",
+"Brown sugar pearls",
+"Three pearls in the first sip means a good day."
+]
+},
+{
+"id": "t-tiger",
+"price": 220,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"老虎黑糖鮮奶",
+"黑糖掛壁",
+"先拍照。搖下去之後老虎就跑了。"
+],
+"ja": [
+"タイガー黒糖ミルク",
+"黒糖のしま模様",
+"写真が先。ふると、トラは逃げます。"
+],
+"en": [
+"Tiger Sugar Milk",
+"Brown sugar stripes",
+"Photo first. Shake it and the tiger runs away."
+]
+},
+{
+"id": "t-dong",
+"price": 160,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"冬瓜檸檬",
+"古早冬瓜磚",
+"沒有冬瓜的味道，是冬瓜的意思。"
+],
+"ja": [
+"冬瓜レモン",
+"冬瓜シロップ",
+"冬瓜の味はしません。気持ちだけ冬瓜。"
+],
+"en": [
+"Winter Melon Lemon",
+"Old-style melon syrup",
+"It doesn’t taste of melon. It’s more of a feeling."
+]
+},
+{
+"id": "t-yu",
+"price": 200,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"芋頭鮮奶",
+"手搗芋泥",
+"底下那一坨要用力吸，這是運動。"
+],
+"ja": [
+"タロイモミルク",
+"つぶし芋入り",
+"底のおいもは、力いっぱい吸う。運動です。"
+],
+"en": [
+"Taro Milk",
+"Hand-mashed taro",
+"Getting the lump at the bottom counts as exercise."
+]
+},
+{
+"id": "t-qing",
+"price": 120,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"四季春青茶",
+"輕烘焙",
+"點無糖的人，通常話也不多。"
+],
+"ja": [
+"四季春の青茶",
+"かるい焙煎",
+"無糖でたのむ人は、口数も少なめ。"
+],
+"en": [
+"Four Seasons Oolong",
+"Lightly roasted",
+"People who order it unsweetened don’t say much either."
+]
+},
+{
+"id": "t-duo",
+"price": 160,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"多多綠茶",
+"乳酸菌",
+"喝完肚子會記得你的好。"
+],
+"ja": [
+"ヤクっと緑茶",
+"乳酸菌入り",
+"おなかが、恩を忘れません。"
+],
+"en": [
+"Probiotic Green Tea",
+"With yoghurt drink",
+"Your stomach will remember this kindly."
+]
+},
+{
+"id": "t-mei",
+"price": 160,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"梅子綠茶",
+"整顆脆梅",
+"酸到瞇眼睛，剛好不用看手機。"
+],
+"ja": [
+"梅グリーンティー",
+"まるごと梅入り",
+"すっぱくて目が細くなる。スマホも見えない。"
+],
+"en": [
+"Plum Green Tea",
+"Whole green plums",
+"So sour you squint. Good excuse not to read your phone."
+]
+},
+{
+"id": "t-xian",
+"price": 180,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"仙草凍奶茶",
+"手切仙草",
+"吸管不夠粗的時候，要用咬的。"
+],
+"ja": [
+"仙草ゼリーミルクティー",
+"手切りゼリー",
+"ストローに勝てないときは、かむ。"
+],
+"en": [
+"Grass Jelly Milk Tea",
+"Hand-cut jelly",
+"When the straw loses, use your teeth."
+]
+},
+{
+"id": "t-bai",
+"price": 180,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"百香椰果綠",
+"百香果籽",
+"籽要不要吞？大家都吞。"
+],
+"ja": [
+"パッションココ緑茶",
+"種つきパッション",
+"種は飲む？　みんな飲んでます。"
+],
+"en": [
+"Passion Fruit Green Tea",
+"Seeds and coconut jelly",
+"Do you swallow the seeds? Everybody does."
+]
+},
+{
+"id": "t-guo",
+"price": 220,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"滿滿水果茶",
+"真的水果",
+"水果佔了一半，茶在旁邊站著。"
+],
+"ja": [
+"ごろごろフルーツティー",
+"本物の果物",
+"半分は果物。お茶は立ち見です。"
+],
+"en": [
+"Packed Fruit Tea",
+"Actual fruit",
+"Half of it is fruit. The tea has to stand."
+]
+},
+{
+"id": "t-gai",
+"price": 180,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"奶蓋紅茶",
+"海鹽奶蓋",
+"正確喝法是長出鬍子。"
+],
+"ja": [
+"チーズフォーム紅茶",
+"海塩フォーム",
+"正しい飲みかたをすると、ひげが生えます。"
+],
+"en": [
+"Cheese Foam Black Tea",
+"Sea salt foam",
+"If you grow a moustache, you did it right."
+]
+},
+{
+"id": "t-wu",
+"price": 180,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"烏龍拿鐵",
+"白玉珍珠",
+"會議室裡有七杯，其中六杯是這個。"
+],
+"ja": [
+"烏龍ラテ",
+"白タピオカ",
+"会議室に7杯。そのうち6杯がこれ。"
+],
+"en": [
+"Oolong Latte",
+"White pearls",
+"Seven cups in the meeting room. Six are this one."
+]
+},
+{
+"id": "t-mango",
+"price": 220,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"芒果西米露",
+"愛文芒果",
+"夏天限定，但這台機器不知道現在幾月。"
+],
+"ja": [
+"マンゴーサゴミルク",
+"愛文マンゴー",
+"夏だけの味。でもこの機械は、いま何月か知りません。"
+],
+"en": [
+"Mango Sago",
+"Irwin mango",
+"Summer only. The machine has no idea what month it is."
+]
+},
+{
+"id": "t-hong",
+"price": 100,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"菜市場紅茶",
+"決明子香",
+"小時候是裝在塑膠袋裡，插一根吸管。"
+],
+"ja": [
+"市場の紅茶",
+"決明子の香り",
+"子どものころは、ビニール袋にストローだった。"
+],
+"en": [
+"Market Black Tea",
+"Roasted cassia",
+"When you were small it came in a plastic bag with a straw."
+]
+},
+{
+"id": "t-any",
+"price": 150,
+"hot": false,
+"secret": false,
+"special": true,
+"zh": [
+"隨便",
+"店員決定",
+"說「隨便」的人，都有想喝的。"
+],
+"ja": [
+"なんでもいい",
+"店員さんまかせ",
+"「なんでもいい」と言う人ほど、決まっている。"
+],
+"en": [
+"Whatever",
+"Staff’s choice",
+"People who say “whatever” always have something in mind."
+]
+},
+{
+"id": "t-jiang",
+"price": 150,
+"hot": true,
+"secret": true,
+"special": false,
+"zh": [
+"薑母奶茶",
+"小樽限定・熱",
+"薑放得很誠實。喝完可以去鏟雪。"
+],
+"ja": [
+"しょうがミルクティー",
+"小樽限定・ホット",
+"しょうがは正直な量。飲んだら雪かきへ。"
+],
+"en": [
+"Ginger Milk Tea",
+"Otaru only, hot",
+"An honest amount of ginger. Now go and shovel snow."
+]
+},
+{
+"id": "t-mix",
+"price": 150,
+"hot": false,
+"secret": true,
+"special": false,
+"zh": [
+"喫茶店綜合果汁",
+"大阪限定",
+"香蕉、橘子、牛奶，還有珍珠自己跑進來。"
+],
+"ja": [
+"喫茶店のミックスジュース",
+"大阪限定",
+"バナナ、みかん、牛乳。タピオカは勝手に入った。"
+],
+"en": [
+"Coffee Shop Mixed Juice",
+"Osaka only",
+"Banana, mandarin, milk. The pearls let themselves in."
+]
+},
+{
+"id": "t-mi",
+"price": 150,
+"hot": false,
+"secret": true,
+"special": false,
+"zh": [
+"玄米抹茶鮮奶",
+"阿蘇限定",
+"稻子在旁邊看著你喝。"
+],
+"ja": [
+"玄米抹茶ミルク",
+"阿蘇限定",
+"稲に見られながら、飲む。"
+],
+"en": [
+"Genmai Matcha Milk",
+"Aso only",
+"The rice is watching you drink it."
+]
+},
+{
+"id": "t-ju",
+"price": 150,
+"hot": false,
+"secret": true,
+"special": false,
+"zh": [
+"夕陽橘子綠",
+"瀨戶內限定",
+"上面是海，下面是夕陽，搖一搖就天黑了。"
+],
+"ja": [
+"夕やけみかん緑茶",
+"瀬戸内限定",
+"上が海で、下が夕日。ふると日が暮れます。"
+],
+"en": [
+"Sunset Mandarin Tea",
+"Setouchi only",
+"Sea on top, sunset below. Shake it and night falls."
+]
+},
+{
+"id": "t-peng",
+"price": 150,
+"hot": false,
+"secret": true,
+"special": false,
+"zh": [
+"椪糖鮮奶",
+"台南限定",
+"廟口阿伯現場膨的，差一點失敗。"
+],
+"ja": [
+"カルメ焼きミルク",
+"台南限定",
+"廟の前のおじさんがその場で。あやうく失敗。"
+],
+"en": [
+"Honeycomb Milk",
+"Tainan only",
+"Puffed on the spot by the man at the temple. Nearly collapsed."
+]
+},
+{
+"id": "t-star",
+"price": 150,
+"hot": false,
+"secret": true,
+"special": false,
+"zh": [
+"銀河珍奶",
+"說不出的味道",
+"珍珠會發光。店員說不是他加的。"
+],
+"ja": [
+"銀河タピオカ",
+"ふしぎな味",
+"タピオカが光る。店員さんは「入れてない」と言う。"
+],
+"en": [
+"Milky Way Tea",
+"Hard to describe",
+"The pearls glow. The staff say it wasn’t them."
+]
+},
+{
+"id": "t-water",
+"price": 150,
+"hot": false,
+"secret": true,
+"special": false,
+"zh": [
+"白開水",
+"認真的嗎",
+"店員問了三次：「確定嗎？」"
+],
+"ja": [
+"お水",
+"本気ですか",
+"店員さんに3回きかれた。「本当に？」"
+],
+"en": [
+"Plain Water",
+"Are you serious",
+"The staff asked three times: “Are you sure?”"
+]
+},
+{
+"id": "t-gold",
+"price": 500,
+"hot": false,
+"secret": true,
+"special": false,
+"zh": [
+"黃金珍奶",
+"中獎限定",
+"發票中了才有。珍珠是金的，咬起來一樣。"
+],
+"ja": [
+"黄金タピオカ",
+"当たりのごほうび",
+"レシートが当たった人だけ。粒は金色、かみごこちは同じ。"
+],
+"en": [
+"Golden Bubble Tea",
+"Winners only",
+"For winning receipts. The pearls are gold. They chew the same."
+]
+}
+],
 "gacha_sets": [
 {
 "id": "s-machi",

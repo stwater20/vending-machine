@@ -26,7 +26,7 @@ def SHELVES(D):
     import json, os
     S = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'goods.json'), encoding='utf8'))['gacha_sets']
     return [([s[k][0] for k in ('zh', 'ja', 'en')], [f'¥{s["price"]}。{s["zh"][2]}', f'{s["price"]}円。{s["ja"][2]}', f'¥{s["price"]}. {s["en"][2]}'], [d for d in D if d.get('set') == s['id']]) for s in S]
-TOWN_H = ['四個地方，四款限定', '4つの町、4つの限定', 'Four towns, four exclusives']
+TOWN_H = ['日本四個地方，四款限定', '日本の4つの町、4つの限定', 'Four towns in Japan, four exclusives']
 TOWN_P = ['小樽有煤氣燈，大阪有章魚，阿蘇有稻草人，瀨戶內有船。人在那裡才轉得到。', '小樽はガス灯、大阪はタコ、阿蘇はかかし、瀬戸内は船。その町で回すと、出るかもしれません。', 'A gas lamp in Otaru, an octopus in Osaka, a scarecrow in Aso, a boat in Setouchi. You have to be there to get one.']
 FACT_H = ['真的那些扭蛋機', '本物のガチャのこと', 'About the real ones']
 FACTS = [

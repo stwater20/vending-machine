@@ -21,7 +21,7 @@ let K, V, M, W, ui, mode = 'hero', sel = -1, busy = false, tray = null, hold = n
 const X = { get V() { return V; }, get M() { return M; }, get W() { return W; }, get ui() { return ui; }, get puffs() { return puffs; }, get hold() { return hold; }, get mode() { return mode; }, get tray() { return tray; }, get town() { return PLACES[place]; }, get portrait() { return portrait(); }, snd, store, seen: (k) => seen(k), collect: () => collect(), refresh: () => refresh(), say: (...a) => say(...a), go: (...a) => go(...a), grab: (d) => grab(d), frame: () => { layout(); V.reframe(); }, home: () => home() };
 
 /* ---------- where the camera stands ---------- */
-const HERO = [{ az: .13, y: 112, c: 106 }, { az: .16, y: 52, c: 106 }, { az: .12, y: 104, c: 108 }, { az: .12, y: 104, c: 108 }];
+const HERO = [{ az: .13, y: 112, c: 106 }, { az: .16, y: 52, c: 106 }, { az: .12, y: 104, c: 108 }, { az: .12, y: 104, c: 108 }, { az: .13, y: 88, c: 106 }];
 const shots = {
   hero: () => { const h = HERO[place], p = portrait(); return { c: [p ? 14 : 8, h.c, 0], w: p ? 170 : 150, h: p ? 198 : 226, fov: p ? 34 : 30, az: p ? h.az * .6 : h.az, y: h.y }; },
   // On a phone the price card may cover the hatch, never the drinks or the coin slot, so the camera can stay put while you choose.

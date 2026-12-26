@@ -26,7 +26,7 @@ def SHELVES(D):
     plain = [d for d in D if not d['secret']]
     return [(['冰棒、甜筒、最中', '棒・コーン・最中', 'Bars, cones and monaka'], ['平常看得到的都在這裡。另外還有 7 款藏起來了。', 'ふだん並んでいるのはこちら。ほかに7種類、かくれています。', 'Everything you can see from the front. Seven more are hiding.'], plain)]
 TOWN_H = ['在哪裡吃最好吃', 'どこで食べるか', 'Where to eat it']
-TOWN_P = ['雪地裡吃冰有雪地的好，盛夏也有盛夏的好。每個地方都藏了一支只有當地才有的。', '雪の中のアイスも、真夏のアイスも。それぞれの町に、そこだけの1本がかくれています。', 'Ice cream in the snow has its own charm, and so does ice cream in August. Each town hides one you can’t get anywhere else.']
+TOWN_P = ['雪地裡吃冰有雪地的好，盛夏也有盛夏的好。日本那四個地方，各藏了一支只有當地才有的。', '雪の中のアイスも、真夏のアイスも。日本の4つの町には、そこだけの1本がかくれています。', 'Ice cream in the snow has its own charm, and so does ice cream in August. Each of the four towns in Japan hides one you can’t get anywhere else.']
 FACT_H = ['真的那些冰淇淋機', '本物のアイス自販機のこと', 'About the real ones']
 FACTS = [
     (['1985', '1985', '1985'], ['冰淇淋搬進販賣機', 'アイスが自販機に入った年', 'The year ice cream got its own machine'], ['日本最常見的那種冰淇淋販賣機，賣的是固力果的「セブンティーンアイス」。1983 年先在店裡的展示櫃賣，1985 年才搬進機器裡。', 'おなじみのアイス自販機といえば、グリコの「セブンティーンアイス」。1983年に店頭のショーケースで売り出し、1985年から自販機になりました。', 'The machines you see all over Japan sell Glico’s Seventeen Ice. It started in shop display cases in 1983 and moved into machines in 1985.'], 'ねとらぼ', 'https://nlab.itmedia.co.jp/cont/articles/4136796/'),

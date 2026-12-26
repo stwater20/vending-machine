@@ -8,10 +8,10 @@ export const HOME = ['/', '/ja/', '/en/'][K];
 const S = {
   name: ['販賣機模擬器', '自販機シミュレーター', 'Vending Machine Simulator'],
   cold: ['冰的', 'つめた〜い', 'Cold'], hot: ['熱的', 'あったか〜い', 'Hot'],
-  kinds: [['飲料', '冰淇淋', '烏龍麵', '扭蛋', '御神籤'], ['飲みもの', 'アイス', 'うどん', 'ガチャ', 'おみくじ'], ['Drinks', 'Ice cream', 'Noodles', 'Gacha', 'Fortunes']], kind: ['換一台機器', '自販機をかえる', 'Try another machine'], dropped: ['掉出來了', '出てきました', 'Something dropped'], unopened: ['打開才知道是什麼', '開けてからのお楽しみ', 'Open it to find out'],
+  kinds: [['飲料', '冰淇淋', '烏龍麵', '扭蛋', '御神籤', '手搖飲'], ['飲みもの', 'アイス', 'うどん', 'ガチャ', 'おみくじ', '台湾茶'], ['Drinks', 'Ice cream', 'Noodles', 'Gacha', 'Fortunes', 'Bubble tea']], kind: ['換一台機器', '自販機をかえる', 'Try another machine'], dropped: ['掉出來了', '出てきました', 'Something dropped'], unopened: ['打開才知道是什麼', '開けてからのお楽しみ', 'Open it to find out'],
   place: ['換個地方', '場所をかえる', 'Go somewhere else'],
-  places: [['小樽', '大阪', '阿蘇', '瀨戶內'], ['小樽', '大阪', '阿蘇', '瀬戸内'], ['Otaru', 'Osaka', 'Aso', 'Setouchi']],
-  scenes: [['雪夜', '雨巷', '盛夏', '黃昏'], ['雪の夜', '雨の横丁', '夏', '夕暮れ'], ['Snowy night', 'Rainy alley', 'High summer', 'Dusk']],
+  places: [['小樽', '大阪', '阿蘇', '瀨戶內', '台南'], ['小樽', '大阪', '阿蘇', '瀬戸内', '台南'], ['Otaru', 'Osaka', 'Aso', 'Setouchi', 'Tainan']],
+  scenes: [['雪夜', '雨巷', '盛夏', '黃昏', '廟口'], ['雪の夜', '雨の横丁', '夏', '夕暮れ', '廟の前'], ['Snowy night', 'Rainy alley', 'High summer', 'Dusk', 'Temple night']],
   shelfA: ['定番', '定番', 'Regulars'], shelfB: ['產地直送', '産地直送', 'Site specials'], shelf: ['換一櫃飲料', '商品を入れかえる', 'Swap the shelves'],
   soundOn: ['開聲音', '音を出す', 'Sound on'], soundOff: ['關聲音', '音を消す', 'Sound off'],
   album: ['喝過的', '飲んだもの', 'My drinks'], albumLead: ['喝過 {a} 款，還有 {b} 款沒喝到。', '{a}種類飲みました。あと{b}種類。', '{a} tasted, {b} to go.'], albumAll: ['全部喝過了。你比補貨的人還熟這台機器。', '全種類制覇。補充の人より詳しいです。', 'You’ve had every single one. The restocking guy knows less than you.'],
@@ -40,4 +40,4 @@ let over = {};
 export const words = (o = {}) => { over = o; };
 export const s = (k, o) => { let v = (over[k] || S[k])[K]; if (o) for (const [a, b] of Object.entries(o)) v = v.replaceAll(`{${a}}`, b); return v; };
 /** LED lines are always in the local dialect; the caption explains them. */
-export const cap = (line) => L === 'ja' ? '' : line[L === 'zh' ? 1 : 2];
+export const cap = (line) => L === 'ja' ? line[3] || '' : line[L === 'zh' ? 1 : 2];

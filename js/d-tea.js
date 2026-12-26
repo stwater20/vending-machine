@@ -1,0 +1,56 @@
+// What the hand-shaken tea machine sells. A drink is a stack of colours, bottom to top, plus whatever sinks. The page builder reads the names from here too.
+export const SUGAR = [['正常甜', '甘さ普通', 'Regular sugar'], ['少糖', '甘さ少なめ', 'Less sugar'], ['半糖', '甘さ半分', 'Half sugar'], ['微糖', '甘さほんのり', 'A little sugar'], ['無糖', '無糖', 'No sugar']];
+export const ICE = [['正常冰', '氷普通', 'Regular ice'], ['少冰', '氷少なめ', 'Less ice'], ['微冰', '氷ほんの少し', 'A little ice'], ['去冰', '氷なし', 'No ice'], ['熱', 'ホット', 'Hot']];
+
+/* lay: [height 0–1, colour]. mix: what it turns into once you shake it. in: [what, how many] */
+export const ITEMS = [
+  { id: 't-zhen', price: 180, vol: '700ml', bg: '#f3dfc4', col: '#7a4420', lay: [[0, '#7a3a16'], [.34, '#a8602e'], [.56, '#ecd0a0'], [1, '#fff2da']], mix: '#cc9462', in: [['pearl', 84]], straw: '#e2574c',
+    zh: ['珍珠奶茶', '黑糖粉圓', '第一口先吸到三顆，今天就會順。'], ja: ['タピオカミルクティー', '黒糖タピオカ', '最初のひとくちで3粒来たら、いい日になる。'], en: ['Bubble Milk Tea', 'Brown sugar pearls', 'Three pearls in the first sip means a good day.'] },
+  { id: 't-tiger', price: 220, vol: '500ml', bg: '#f7ead6', col: '#4a2412', lay: [[0, '#5a2a12'], [.16, '#8a5630'], [.34, '#f2e6d2'], [1, '#fffaf0']], mix: '#d9b893', drip: '#4a2010', in: [['pearl', 84]], straw: '#3a2418',
+    zh: ['老虎黑糖鮮奶', '黑糖掛壁', '先拍照。搖下去之後老虎就跑了。'], ja: ['タイガー黒糖ミルク', '黒糖のしま模様', '写真が先。ふると、トラは逃げます。'], en: ['Tiger Sugar Milk', 'Brown sugar stripes', 'Photo first. Shake it and the tiger runs away.'] },
+  { id: 't-dong', price: 160, vol: '700ml', bg: '#f4e2ae', col: '#8a5a10', lay: [[0, '#8a4a14'], [.5, '#c07c22'], [1, '#e8b850']], mix: '#cf9232', in: [['lemon', 4]], straw: '#4a9a4a',
+    zh: ['冬瓜檸檬', '古早冬瓜磚', '沒有冬瓜的味道，是冬瓜的意思。'], ja: ['冬瓜レモン', '冬瓜シロップ', '冬瓜の味はしません。気持ちだけ冬瓜。'], en: ['Winter Melon Lemon', 'Old-style melon syrup', 'It doesn’t taste of melon. It’s more of a feeling.'] },
+  { id: 't-yu', price: 200, vol: '700ml', bg: '#e8dcf4', col: '#6a4a9a', lay: [[0, '#8a68b8'], [.36, '#a88ad0'], [.5, '#f4eef8'], [1, '#ffffff']], mix: '#cbb5e2', in: [['taro', 26]], straw: '#8a68b8',
+    zh: ['芋頭鮮奶', '手搗芋泥', '底下那一坨要用力吸，這是運動。'], ja: ['タロイモミルク', 'つぶし芋入り', '底のおいもは、力いっぱい吸う。運動です。'], en: ['Taro Milk', 'Hand-mashed taro', 'Getting the lump at the bottom counts as exercise.'] },
+  { id: 't-qing', price: 120, vol: '700ml', bg: '#e6efc6', col: '#4f7a1e', lay: [[0, '#a8ac3e'], [1, '#cfd070']], mix: '#bcc052', in: [], straw: '#4f9a4a',
+    zh: ['四季春青茶', '輕烘焙', '點無糖的人，通常話也不多。'], ja: ['四季春の青茶', 'かるい焙煎', '無糖でたのむ人は、口数も少なめ。'], en: ['Four Seasons Oolong', 'Lightly roasted', 'People who order it unsweetened don’t say much either.'] },
+  { id: 't-duo', price: 160, vol: '700ml', bg: '#f3f2c0', col: '#7f8a14', lay: [[0, '#a6b24a'], [.45, '#d6d88a'], [1, '#f6f0cc']], mix: '#dcdc9a', in: [], straw: '#d8402b',
+    zh: ['多多綠茶', '乳酸菌', '喝完肚子會記得你的好。'], ja: ['ヤクっと緑茶', '乳酸菌入り', 'おなかが、恩を忘れません。'], en: ['Probiotic Green Tea', 'With yoghurt drink', 'Your stomach will remember this kindly.'] },
+  { id: 't-mei', price: 160, vol: '700ml', bg: '#dfe8b4', col: '#5f7a1a', lay: [[0, '#8a9a2a'], [.5, '#b0b648'], [1, '#d2d27c']], mix: '#b8ba56', in: [['plum', 3]], straw: '#8a9a2a',
+    zh: ['梅子綠茶', '整顆脆梅', '酸到瞇眼睛，剛好不用看手機。'], ja: ['梅グリーンティー', 'まるごと梅入り', 'すっぱくて目が細くなる。スマホも見えない。'], en: ['Plum Green Tea', 'Whole green plums', 'So sour you squint. Good excuse not to read your phone.'] },
+  { id: 't-xian', price: 180, vol: '700ml', bg: '#e4d8cc', col: '#3a2c26', lay: [[0, '#6a4632'], [.4, '#ac7448'], [.58, '#ecd6b4'], [1, '#fff4e2']], mix: '#bc8a5e', in: [['jelly', 46]], straw: '#2a2320',
+    zh: ['仙草凍奶茶', '手切仙草', '吸管不夠粗的時候，要用咬的。'], ja: ['仙草ゼリーミルクティー', '手切りゼリー', 'ストローに勝てないときは、かむ。'], en: ['Grass Jelly Milk Tea', 'Hand-cut jelly', 'When the straw loses, use your teeth.'] },
+  { id: 't-bai', price: 180, vol: '700ml', bg: '#fbe6a2', col: '#b86a00', lay: [[0, '#e88a10'], [.3, '#f2ac2c'], [1, '#d6cc62']], mix: '#e8b83a', in: [['coco', 40], ['seed', 60]], straw: '#f0a020',
+    zh: ['百香椰果綠', '百香果籽', '籽要不要吞？大家都吞。'], ja: ['パッションココ緑茶', '種つきパッション', '種は飲む？　みんな飲んでます。'], en: ['Passion Fruit Green Tea', 'Seeds and coconut jelly', 'Do you swallow the seeds? Everybody does.'] },
+  { id: 't-guo', price: 220, vol: '700ml', bg: '#fbd3b4', col: '#c2401a', lay: [[0, '#d2461e'], [.5, '#e8742a'], [1, '#f2a648']], mix: '#e67c30', in: [['lemon', 2], ['orange', 3], ['berry', 5]], straw: '#e2574c',
+    zh: ['滿滿水果茶', '真的水果', '水果佔了一半，茶在旁邊站著。'], ja: ['ごろごろフルーツティー', '本物の果物', '半分は果物。お茶は立ち見です。'], en: ['Packed Fruit Tea', 'Actual fruit', 'Half of it is fruit. The tea has to stand.'] },
+  { id: 't-gai', price: 180, vol: '500ml', bg: '#f1d5c6', col: '#8a2c14', lay: [[0, '#8e2c10'], [.78, '#b24a1a'], [.8, '#fff6e4'], [1, '#fffaf0']], mix: '#c98a62', in: [], straw: '#8a2c14',
+    zh: ['奶蓋紅茶', '海鹽奶蓋', '正確喝法是長出鬍子。'], ja: ['チーズフォーム紅茶', '海塩フォーム', '正しい飲みかたをすると、ひげが生えます。'], en: ['Cheese Foam Black Tea', 'Sea salt foam', 'If you grow a moustache, you did it right.'] },
+  { id: 't-wu', price: 180, vol: '500ml', bg: '#eadac0', col: '#6a4a20', lay: [[0, '#fff8ea'], [.45, '#f0ddc0'], [.62, '#a87034'], [1, '#8a5420']], mix: '#cda878', in: [['white', 70]], straw: '#e9dcc0',
+    zh: ['烏龍拿鐵', '白玉珍珠', '會議室裡有七杯，其中六杯是這個。'], ja: ['烏龍ラテ', '白タピオカ', '会議室に7杯。そのうち6杯がこれ。'], en: ['Oolong Latte', 'White pearls', 'Seven cups in the meeting room. Six are this one.'] },
+  { id: 't-mango', price: 220, vol: '500ml', bg: '#fde1a0', col: '#c86a00', lay: [[0, '#f59a12'], [.42, '#fbb834'], [.56, '#fff2d6'], [1, '#fffaf0']], mix: '#fbc75c', in: [['mango', 22], ['sago', 90]], straw: '#f59a12',
+    zh: ['芒果西米露', '愛文芒果', '夏天限定，但這台機器不知道現在幾月。'], ja: ['マンゴーサゴミルク', '愛文マンゴー', '夏だけの味。でもこの機械は、いま何月か知りません。'], en: ['Mango Sago', 'Irwin mango', 'Summer only. The machine has no idea what month it is.'] },
+  { id: 't-hong', price: 100, vol: '1000ml', bg: '#f2cfb0', col: '#9a3410', lay: [[0, '#8e2e0c'], [1, '#c8581a']], mix: '#ac4212', in: [], straw: '#d8281e',
+    zh: ['菜市場紅茶', '決明子香', '小時候是裝在塑膠袋裡，插一根吸管。'], ja: ['市場の紅茶', '決明子の香り', '子どものころは、ビニール袋にストローだった。'], en: ['Market Black Tea', 'Roasted cassia', 'When you were small it came in a plastic bag with a straw.'] },
+  { id: 't-any', price: 150, vol: '700ml', special: 1, bg: '#ffe08a', col: '#c8281c', lay: [[0, '#c8281c'], [.5, '#f2a02a'], [1, '#ffe08a']], mix: '#f2a02a', in: [], straw: '#c8281c',
+    zh: ['隨便', '店員決定', '說「隨便」的人，都有想喝的。'], ja: ['なんでもいい', '店員さんまかせ', '「なんでもいい」と言う人ほど、決まっている。'], en: ['Whatever', 'Staff’s choice', 'People who say “whatever” always have something in mind.'] },
+  // ── hidden
+  { id: 't-jiang', price: 150, vol: '500ml', secret: 1, place: 'snow', hot: 1, bg: '#f0d2a8', col: '#8a4a10', lay: [[0, '#8a4a1a'], [.4, '#c08848'], [1, '#e6c898']], mix: '#c89458', in: [['pearl', 60]], straw: '#8a4a10',
+    zh: ['薑母奶茶', '小樽限定・熱', '薑放得很誠實。喝完可以去鏟雪。'], ja: ['しょうがミルクティー', '小樽限定・ホット', 'しょうがは正直な量。飲んだら雪かきへ。'], en: ['Ginger Milk Tea', 'Otaru only, hot', 'An honest amount of ginger. Now go and shovel snow.'] },
+  { id: 't-mix', price: 150, vol: '700ml', secret: 1, place: 'rain', bg: '#fdebae', col: '#b87a00', lay: [[0, '#f0b83a'], [.5, '#f8d676'], [1, '#fdecb8']], mix: '#f6d27a', in: [['pearl', 50], ['berry', 2]], straw: '#e2574c',
+    zh: ['喫茶店綜合果汁', '大阪限定', '香蕉、橘子、牛奶，還有珍珠自己跑進來。'], ja: ['喫茶店のミックスジュース', '大阪限定', 'バナナ、みかん、牛乳。タピオカは勝手に入った。'], en: ['Coffee Shop Mixed Juice', 'Osaka only', 'Banana, mandarin, milk. The pearls let themselves in.'] },
+  { id: 't-mi', price: 150, vol: '700ml', secret: 1, place: 'rice', bg: '#eef0c8', col: '#6a7a1c', lay: [[0, '#8a9a34'], [.4, '#b8bc64'], [.55, '#f8f4e0'], [1, '#fffdf2']], mix: '#d6d8a2', in: [['white', 60]], straw: '#8a9a34',
+    zh: ['玄米抹茶鮮奶', '阿蘇限定', '稻子在旁邊看著你喝。'], ja: ['玄米抹茶ミルク', '阿蘇限定', '稲に見られながら、飲む。'], en: ['Genmai Matcha Milk', 'Aso only', 'The rice is watching you drink it.'] },
+  { id: 't-ju', price: 150, vol: '700ml', secret: 1, place: 'sea', bg: '#ffe0a8', col: '#c86a00', lay: [[0, '#f28a18'], [.5, '#f8b446'], [1, '#a8d4dc']], mix: '#f2b85c', in: [['orange', 4]], straw: '#2a8ab0',
+    zh: ['夕陽橘子綠', '瀨戶內限定', '上面是海，下面是夕陽，搖一搖就天黑了。'], ja: ['夕やけみかん緑茶', '瀬戸内限定', '上が海で、下が夕日。ふると日が暮れます。'], en: ['Sunset Mandarin Tea', 'Setouchi only', 'Sea on top, sunset below. Shake it and night falls.'] },
+  { id: 't-peng', price: 150, vol: '500ml', secret: 1, place: 'temple', bg: '#f6dcb0', col: '#a05a10', lay: [[0, '#c07a24'], [.2, '#e0a850'], [.36, '#fff4e0'], [1, '#fffaf0']], mix: '#ecc88e', drip: '#b06a1a', in: [['toffee', 30]], straw: '#c8281c',
+    zh: ['椪糖鮮奶', '台南限定', '廟口阿伯現場膨的，差一點失敗。'], ja: ['カルメ焼きミルク', '台南限定', '廟の前のおじさんがその場で。あやうく失敗。'], en: ['Honeycomb Milk', 'Tainan only', 'Puffed on the spot by the man at the temple. Nearly collapsed.'] },
+  { id: 't-star', price: 150, vol: '700ml', secret: 1, bg: '#d8d4f6', col: '#3a2c8a', lay: [[0, '#1a1450'], [.35, '#3c2c96'], [.65, '#8a4ab8'], [1, '#f0a8d0']], mix: '#5a3aa0', in: [['star', 60]], straw: '#c8b8ff',
+    zh: ['銀河珍奶', '說不出的味道', '珍珠會發光。店員說不是他加的。'], ja: ['銀河タピオカ', 'ふしぎな味', 'タピオカが光る。店員さんは「入れてない」と言う。'], en: ['Milky Way Tea', 'Hard to describe', 'The pearls glow. The staff say it wasn’t them.'] },
+  { id: 't-water', price: 150, vol: '700ml', secret: 1, bg: '#dceff8', col: '#2a7ab0', lay: [[0, '#c2dfea'], [1, '#e6f4f9']], mix: '#d2e8f0', in: [], straw: '#9ad0e8',
+    zh: ['白開水', '認真的嗎', '店員問了三次：「確定嗎？」'], ja: ['お水', '本気ですか', '店員さんに3回きかれた。「本当に？」'], en: ['Plain Water', 'Are you serious', 'The staff asked three times: “Are you sure?”'] },
+  { id: 't-gold', price: 500, vol: '700ml', secret: 1, bg: '#fbe9a8', col: '#a87400', lay: [[0, '#c8860c'], [.45, '#e8b83e'], [1, '#fbe6a8']], mix: '#e6ba50', gold: 1, in: [['gold', 80]], straw: '#e8b52a',
+    zh: ['黃金珍奶', '中獎限定', '發票中了才有。珍珠是金的，咬起來一樣。'], ja: ['黄金タピオカ', '当たりのごほうび', 'レシートが当たった人だけ。粒は金色、かみごこちは同じ。'], en: ['Golden Bubble Tea', 'Winners only', 'For winning receipts. The pearls are gold. They chew the same.'] },
+];
+export const SHELF = ITEMS.filter((d) => !d.secret);
+export const byId = Object.fromEntries(ITEMS.map((d) => [d.id, d]));
