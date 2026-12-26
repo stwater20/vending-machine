@@ -190,14 +190,14 @@ function hands() {
 /** The one thing worth pointing at right now. Things you have done before wait much longer before they speak up. */
 function next() {
   if (busy || ui.dlg.open) return null;
-  if (mode === 'buy') { if (sel < 0) { const p = slotPos(daily); return ['pick', v3(p.x + 1, p.y + 9, 0), s(store.free ? 'cFree' : 'cPick')]; } const d = M.list[sel], p = slotPos(sel); return need(d) ? null : ['push', v3(p.x, p.y + 1.4, 0), s('cPress')]; }
+  if (mode === 'buy') { if (sel < 0) { const p = slotPos(daily); return ['pick', v3(p.x + 1, p.y + 9, 0), '']; } const d = M.list[sel], p = slotPos(sel); return need(d) ? null : ['push', v3(p.x, p.y + 1.4, 0), s('cPress')]; }
   if (mode === 'port') return tray?.down ? ['take', v3(-6, 22, 0), s('cTake')] : null;
   if (mode === 'under') return groped ? null : ['reach', v3(-8, 5, 2), s('reach')];
   if (mode === 'hold' && hold && !hold.busy) { if (!hold.step && !store.seen.turn) return ['turn', hold.g.position.clone().add(v3(0, -hold.D.h * .12, hold.D.r)), s('cTurn'), 'swipe']; if (!hold.step) return ['open', top(), s(hold.k.userData.parts.tab ? 'open' : 'twist')]; if (hold.step <= SIPS) return ['sip', top(), s('sip')]; } return null;
 }
 const seen = (k) => { if (!store.seen[k]) { store.seen[k] = 1; save(); } };
 function pins(dt) {
-  cue += dt; const buy = mode === 'buy', n = V.k >= 1 || buy ? next() : null, wait = n && (store.seen[n[0]] ? 9 : n[0] === 'pick' ? 1.6 : .7), at = (x, y, z = 0) => V.screen(v3(x, y, z));
+  cue += dt; const buy = mode === 'buy'; M.ask = buy && !busy && sel < 0; const n = V.k >= 1 || buy ? next() : null, wait = n && (n[0] === 'pick' ? (store.seen.pick ? 4 : 1.2) : store.seen[n[0]] ? 9 : .7), at = (x, y, z = 0) => V.screen(v3(x, y, z));
   if (n && cue > wait) ui.point(V.screen(n[1]), n[2], n[3]); else ui.pin(ui.hand, null);
   const top0 = buy ? at(0, 184.500, -4) : null; if (top0) top0[1] = Math.max(top0[1], ui.tools.getBoundingClientRect().bottom - cv.getBoundingClientRect().top + 44); ui.pin(ui.tabs, top0); ui.pin(ui.adTag, buy && !(portrait() && sel >= 0) ? at(-48.6, 43.6, 1) : null); ui.pin(ui.led, buy || mode === 'port' ? at(18, 64, 1) : null);
   const bin = mode === 'bin' && hold && !hold.busy && V.k >= 1; for (const i of [0, 1]) { const at = (x, y) => V.screen(W.bin.localToWorld(W.bin.userData.holes[i].clone().add(v3(x, y, 0)))), o = bin ? at(0, 0) : null; ui.pin(ui.holes[i], o); ui.pin(ui.names[i], o && L !== 'ja' ? at(0, 8.2) : null); if (o) ui.holes[i].style.setProperty('--d', `${((at(6.6, 0)[0] - at(-6.6, 0)[0])).toFixed(1)}px`); }
@@ -214,7 +214,7 @@ async function boot() {
   const q0 = new URLSearchParams(location.search), touch = matchMedia('(pointer: coarse)').matches, q = q0.has('q') ? clamp(+q0.get('q') | 0, 0, 2) : touch ? ((navigator.deviceMemory || 4) < 4 || (navigator.hardwareConcurrency || 4) < 6 ? 0 : 1) : (navigator.hardwareConcurrency || 8) < 6 ? 1 : 2;
   const ex = {}; for (const o of [FONTS_USED, PLACE_FONTS, COIN_FONTS]) for (const k in o) ex[k] = (ex[k] || '') + o[k]; ex.dot += '特注缶できましたいつものどうぞ産地直送はいり調整中です' + PLACES.map((p) => JSON.stringify(p.say)).join(''); gift = decode(location.hash); const extra = [...DRINKS]; if (gift?.drink.custom) extra.push(gift.drink);
   const fonts = loadFonts(DRINKS, ex, 5000); V = new View(cv, q); makeStudio(V.r); await fonts;
-  ui = new UI({ sound, album: () => { snd.ui(); ui.album(); }, place: visit, change, coin, under: look, shelf, make, toss, pay, buy: () => buy(), gift: () => { snd.ui(); ui.gift(hold.d, linkFor); hold.given = true; back(); }, photo, again: home, focus: (i) => { if (mode === 'buy') select(i); }, key: async (i) => { if (mode === 'hero') await begin(); if (mode !== 'buy') return; select(i); const n = need(M.list[i]); if (n) await pay(n); buy(i); } });
+  ui = new UI({ ask: () => { cue = 99; M.wave = 0; snd.tick(); }, sound, album: () => { snd.ui(); ui.album(); }, place: visit, change, coin, under: look, shelf, make, toss, pay, buy: () => buy(), gift: () => { snd.ui(); ui.gift(hold.d, linkFor); hold.given = true; back(); }, photo, again: home, focus: (i) => { if (mode === 'buy') select(i); }, key: async (i) => { if (mode === 'hero') await begin(); if (mode !== 'buy') return; select(i); const n = need(M.list[i]); if (n) await pay(n); buy(i); } });
   M = new Machine(V.r, q); V.scene.add(M.group); W = new World(V.r, V.scene, q, M, V.post); puffs = new Puffs(V.scene); V.pre = (c, h) => W.pre(c, h); V.hooks.push(step); M.credit = store.credit; M.free = store.free; snd.on = !store.muted;
   // The page picked a place before the machine had loaded.
   V.resize(cv.clientWidth, cv.clientHeight); ui.mode('hero'); arrive(gift ? gift.place : Math.max(0, PLACES.findIndex((p) => p.id === $stage.dataset.place))); tagDay(); ui.slots(M.list); ui.idle(0); ui.count(); layout(); V.go(shots.hero(), 0);
