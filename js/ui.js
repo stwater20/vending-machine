@@ -1,8 +1,8 @@
 // The paper parts: price tag, coin tray, small dialogs. Everything typed by a person goes through textContent.
-import { s, L, HOME } from './i18n.js';
+import { s, L } from './i18n.js';
 import { store, purse, VALUES } from './store.js';
 import { coinArt, billArt, SIZE } from './fx.js';
-import { COLLECT, SHELVES, custom } from './drinks.js';
+import { KINDS, pathOf } from './kinds.js';
 import { LIMIT } from './gift.js';
 
 export const $ = (q, r = document) => r.querySelector(q);
@@ -17,6 +17,7 @@ const HAND = '<svg viewBox="0 0 48 48" width="54" height="54" aria-hidden="true"
 export const TOWN = ['snow', 'rain', 'rice', 'sea'];
 export const icon = (n) => { const w = document.createElement('span'); w.className = 'ic ic-' + n; w.innerHTML = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]}</svg>`; return w; };
 export const imgOf = (d) => `/img/d/${d.id}.webp`;
+let K = null; // the machine on show
 export const nameOf = (d) => d[L][0], typeOf = (d) => d[L][1], noteOf = (d) => d[L][2];
 const urls = {}; const art = (v) => urls[v] ||= (v === 1000 ? billArt(300) : coinArt(v, 160)).toDataURL();
 
@@ -26,22 +27,34 @@ export class UI {
     this.snd = el('button.chip', { type: 'button', on: () => on.sound() }, icon('sound')); this.alb = el('button.chip.wide', { type: 'button', on: () => on.album() }, icon('book'), this.albN = el('b'));
     this.alb.setAttribute('aria-label', s('album')); this.tools = el('div.tools', {}, this.alb, this.snd); $('#bar').append(this.tools);
     const towns = (cls, done) => el('div.' + cls, { role: 'group', 'aria-label': s('place') }, s('places').map((n, i) => el('button', { type: 'button', 'data-i': i, on: () => { done?.(); on.place(i); } }, el('img', { src: `/img/s-${TOWN[i]}.webp`, alt: '', width: 240, height: 180 }), el('span', {}, el('b', { text: n }), el('small', { text: s('scenes')[i] })))));
-    this.spots = towns('spots'); this.menu = towns('menu-towns', () => this.where(false)); this.whereB = el('button.chip.where', { type: 'button', 'aria-expanded': 'false', 'aria-label': s('place'), on: () => { this.where(); } }, icon('pin'), this.whereN = el('b'), icon('down'));
-    this.backB = el('button.chip.backchip', { type: 'button', on: () => on.again() }, icon('back'), el('span', { text: s('toM') })); $('#bar .brand').after(this.backB, el('div.wherebox', {}, this.whereB, this.menu)); addEventListener('pointerdown', (e) => { if (!e.target.closest?.('.wherebox')) this.where(false); }); addEventListener('keydown', (e) => { if (e.key === 'Escape') this.where(false); });
-    this.pins = el('div.pins', {}, this.tabs = el('div.pin.p-tabs', {}, el('div.tabs', { role: 'group', 'aria-label': s('shelf') }, ['shelfA', 'shelfB'].map((k, i) => el('button', { type: 'button', on: () => on.shelf(i) }, s(k))))), this.adTag = el('div.pin.p-ad', {}, el('button.pop', { type: 'button', on: () => on.make() }, icon('pen'), el('span', { text: s('adTag') }))), this.led = el('div.pin.p-led', {}, this.ledT = el('p.cap', { 'aria-live': 'polite' })),
-      this.holes = [0, 1].map((i) => el('div.pin.p-hole', {}, el('button.hole', { type: 'button', 'aria-label': s(i ? 'binPet' : 'binCan'), on: () => on.toss(i) }))), this.names = [0, 1].map((i) => el('div.pin.p-name', {}, el('button.name.n' + i, { type: 'button', tabindex: -1, text: s(i ? 'binB' : 'binA'), on: () => on.toss(i) }))));
+    this.row = $('#row'); this.shop = el('div.menu-kinds', { role: 'group', 'aria-label': s('kind') }, [...this.row.children].map((a) => a.cloneNode(true))); for (const a of [...this.row.children, ...this.shop.children]) a.addEventListener('click', (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); this.where(false); this.which(false); on.kind(a.dataset.k); });
+    this.whatB = el('button.chip.where', { type: 'button', 'aria-expanded': 'false', on: () => { this.where(false); this.which(); } }, this.whatN = el('b'), icon('down'));
+    this.menu = towns('menu-towns', () => this.where(false)); this.whereB = el('button.chip.where', { type: 'button', 'aria-expanded': 'false', 'aria-label': s('place'), on: () => { this.which(false); this.where(); } }, icon('pin'), this.whereN = el('b'), icon('down'));
+    this.backB = el('button.chip.backchip', { type: 'button', on: () => on.again() }, icon('back'), el('span', { text: s('toM') })); $('#bar .brand').after(this.backB, el('div.wherebox.whatbox', {}, this.whatB, this.shop), el('div.wherebox', {}, this.whereB, this.menu)); addEventListener('pointerdown', (e) => { if (!e.target.closest?.('.wherebox')) { this.where(false); this.which(false); } }); addEventListener('keydown', (e) => { if (e.key === 'Escape') { this.where(false); this.which(false); } });
+    this.pins = el('div.pins', {}, this.tabs = el('div.pin.p-tabs', {}, el('div.tabs', { role: 'group' })), this.adTag = el('div.pin.p-ad', {}, el('button.pop', { type: 'button', on: () => on.make() }, icon('pen'), this.adT = el('span'))), this.led = el('div.pin.p-led', {}, this.ledT = el('p.cap', { 'aria-live': 'polite' })),
+      this.holes = [0, 1].map((i) => el('div.pin.p-hole', {}, el('button.hole', { type: 'button', on: () => on.toss(i) }))), this.names = [0, 1].map((i) => el('div.pin.p-name', {}, el('button.name.n' + i, { type: 'button', tabindex: -1, on: () => on.toss(i) }))));
     this.hand = el('div.pin.p-hand', { 'aria-hidden': 'true' }, el('i.rip'), this.handI = el('span.fing'), this.handT = el('b')); this.handI.innerHTML = HAND; this.tipEl = el('p.tip', { 'aria-hidden': 'true' });
     this.card = el('div.card'); this.coins = el('div.coins'); this.trayTop = el('div.traytop', {}, el('span', { text: s('tray') }), this.sum = el('b'), this.back = el('button.lever', { type: 'button', on: () => on.change() }, s('change'))); this.tray = el('div.tray', {}, this.trayTop, this.coins);
     this.panel = el('aside.panel', {}, this.card, this.tray); this.list = el('ol.sr', { 'aria-label': s('pick') }); this.toastEl = el('p.toast', { role: 'status' }); this.paper = el('div.memo', { hidden: true });
-    this.drag(); st.append(this.spots, this.pins, this.paper, this.panel, this.hand, this.tipEl, this.list, this.toastEl); this.dlg = el('dialog.sheet', { onclick: (e) => { if (e.target === this.dlg) this.dlg.close(); } }); document.body.append(this.dlg); this.sound(!store.muted);
+    this.drag(); st.append(this.pins, this.paper, this.panel, this.hand, this.tipEl, this.list, this.toastEl); this.dlg = el('dialog.sheet', { onclick: (e) => { if (e.target === this.dlg) this.dlg.close(); } }); document.body.append(this.dlg); this.sound(!store.muted);
   }
+  /** Everything on screen that depends on which machine this is. */
+  dress(k) {
+    K = k; const on = this.on, i = KINDS.indexOf(k.id); this.whatN.textContent = s('kinds')[i]; this.whatB.setAttribute('aria-label', `${s('kind')}: ${s('kinds')[i]}`); for (const a of [...this.row.children, ...this.shop.children]) a.toggleAttribute('aria-current', a.dataset.k === k.id);
+    this.alb.setAttribute('aria-label', s('album')); this.alb.title = s('album'); this.tabs.firstChild.setAttribute('aria-label', s('shelf')); this.tabs.firstChild.replaceChildren(...(k.tabs || []).map((t, j) => el('button', { type: 'button', on: () => on.shelf(j) }, s(t)))); this.adT.textContent = k.maker ? s('adTag') : '';
+    this.holes.forEach((h, j) => h.firstChild.setAttribute('aria-label', s(j ? 'binPet' : 'binCan'))); this.names.forEach((h, j) => { h.firstChild.textContent = s(j ? 'binB' : 'binA'); }); this.backB.lastChild.textContent = s('toM'); this.list.setAttribute('aria-label', s('pick')); this.card.dataset.id = '';
+  }
+  coming(id) { for (const a of [...this.row.children, ...this.shop.children]) a.classList.toggle('coming', a.dataset.k === id); }
+  which(v = this.whatB.getAttribute('aria-expanded') !== 'true') { this.whatB.setAttribute('aria-expanded', v); this.shop.classList.toggle('on', v); if (v) this.toastEl.classList.remove('on'); }
   mode(m) { this.stage.dataset.mode = m; document.documentElement.dataset.mode = m; }
   sound(v) { this.snd.classList.toggle('off', !v); this.snd.setAttribute('aria-label', s(v ? 'soundOff' : 'soundOn')); this.snd.title = s(v ? 'soundOff' : 'soundOn'); }
-  count() { const n = COLLECT.filter((d) => store.got[d.id]).length; this.albN.textContent = `${n}/${COLLECT.length}`; return n; }
-  placed(i) { for (const g of [this.spots, this.menu]) for (const b of g.children) b.setAttribute('aria-pressed', b.dataset.i == i); this.whereN.textContent = s('places')[i]; }
+  count() { const n = K.collect.filter((d) => store.got[d.id]).length; this.albN.textContent = `${n}/${K.collect.length}`; return n; }
+  placed(i) { for (const g of [this.menu]) for (const b of g.children) b.setAttribute('aria-pressed', b.dataset.i == i); this.whereN.textContent = s('places')[i]; }
   where(v = this.whereB.getAttribute('aria-expanded') !== 'true') { this.whereB.setAttribute('aria-expanded', v); this.menu.classList.toggle('on', v); if (v) this.toastEl.classList.remove('on'); }
   shelfOn(n) { [...this.tabs.firstChild.children].forEach((b, i) => b.setAttribute('aria-pressed', i === n)); }
   /** What the display just said, in your language. It leaves on its own. */
+  /** The caption hangs to the left of the display: never wider than the space there. */
+  room(w) { if (w !== this.rw) { this.rw = w; this.ledT.style.setProperty('--room', Math.max(120, w) + 'px'); } }
   caption(t) { clearTimeout(this.ct); if (t) this.ledT.textContent = t; this.ledT.classList.toggle('on', !!t); if (t) this.ct = setTimeout(() => this.ledT.classList.remove('on'), 5200); }
   /** Pins follow a point in the world; null puts one away. */
   pin(e, xy) { const on = !!xy; if (e.pinned !== on) { e.pinned = on; e.classList.toggle('on', on); } if (on) e.style.transform = `translate(${xy[0].toFixed(1)}px,${xy[1].toFixed(1)}px)`; }
@@ -61,30 +74,31 @@ export class UI {
   }
   /** The coins that would settle it stand up. */
   want(list) { const n = {}; for (const v of list || []) n[v] = 1; for (const b of this.coins.querySelectorAll('.coin')) b.classList.toggle('want', !!n[b.dataset.v]); }
-  strip(d) { return el('div.strip.' + (d.special ? 'odd' : d.hot ? 'hot' : 'cold'), {}, el('span', { lang: 'ja', text: d.special ? '？？？' : d.hot ? 'あったか〜い' : 'つめた〜い' }), L === 'ja' || d.special ? null : el('small', { text: s(d.hot ? 'hot' : 'cold') })); }
-  pic(d) { return d.id === 'custom' ? el('div.pic.lab', {}, this.flat(d)) : el('div.pic' + (/pet|bcan/.test(d.kind) ? '' : '.tin'), {}, el('img', { src: imgOf(d), alt: '', width: 132, height: 240, decoding: 'async' })); }
+  strip(d) { const b = K.band(d); return el('div.strip.' + b.tone, {}, el('span', { lang: 'ja', text: b.ja }), L === 'ja' || !b.tr ? null : el('small', { text: b.tr })); }
+  pic(d) { return d.id === 'custom' ? el('div.pic.lab', {}, this.flat(d)) : el('div.pic' + (K.id !== 'drink' ? '.k-' + K.id : /pet|bcan/.test(d.kind) ? '' : '.tin'), {}, el('img', { src: K.icon ? K.icon(d) : imgOf(d), alt: '', width: 132, height: 240, decoding: 'async' })); }
   flat(d) { const c = document.createElement('canvas'); c.width = 200; c.height = 286; const x = c.getContext('2d'), H = 572, k = 286 / H; x.scale(k, k); x.translate(200, 0); d.draw(x, H); return c; }
   title(d) { const ja = d.ja[0]; return [el('h2', { text: nameOf(d) }), L !== 'ja' && d.id !== 'custom' && ja !== nameOf(d) ? el('p.ja', { lang: 'ja', text: ja }) : null]; }
   idle(set) { this.shelfOn(set); this.want(null); this.card.className = 'card ask'; this.card.replaceChildren(el('button.askb', { type: 'button', on: () => this.on.ask() }, icon('up'), el('span', {}, el('b', { text: s(store.free ? 'win' : 'cPick') }), el('small', { text: s('cSlide') })))); }
   tag(d, { credit, free, daily, list }) {
-    const n = store.got[d.id] | 0, need = free ? 0 : Math.max(0, d.price - credit), tone = d.special ? 'odd' : d.hot ? 'hot' : 'cold', same = this.card.dataset.id === d.id && this.card.classList.contains('buy'); this.card.className = `card buy t-${tone}` + (same ? ' same' : ''); this.card.dataset.id = d.id; this.want(need ? list : null);
+    const n = K.had ? K.had(d) : store.got[d.id] | 0, need = free ? 0 : Math.max(0, d.price - credit), tone = K.band(d).tone, same = this.card.dataset.id === d.id && this.card.classList.contains('buy'); this.card.className = `card buy t-${tone}` + (same ? ' same' : ''); this.card.dataset.id = d.id; this.want(need ? list : null);
     const go = !need ? el('button.btn.push' + (free ? '.win' : '.' + tone), { type: 'button', on: () => this.on.buy() }, el('span', { text: s(free ? 'free' : 'push') })) : list ? el('button.btn.main.pay', { type: 'button', on: () => this.on.pay(need) }, el('span.cs', { 'aria-hidden': 'true' }, list.slice(0, 5).map((v) => el('img' + (v === 1000 ? '.b' : ''), { src: art(v), alt: '' }))), el('span', { text: s('put', { n: list.reduce((a, b) => a + b, 0) }) }), list.reduce((a, b) => a + b, 0) === need ? null : el('small', { text: s('short', { n: need }) })) : el('button.btn.main', { type: 'button', on: () => this.on.under() }, el('span', { text: s('look') }), el('small', { text: s('short', { n: need }) }));
-    this.card.replaceChildren(this.strip(d), this.pic(d), el('div.txt', {}, this.title(d), el('p.type', { text: `${typeOf(d)}・${d.vol}` }), el('p.sub', { text: daily ? s('daily') : n ? s('drunk', { n }) : s('notyet') }), d.site ? el('p.farm', {}, el('span', { text: s('from') + ' ' }), el('a', { href: `https://${d.site}.sectools.tw/`, target: '_blank', rel: 'noopener', text: `${d.site}.sectools.tw` })) : null), el('p.price', {}, el('span', { text: '¥' }), String(free ? 0 : d.price)), go);
+    this.card.replaceChildren(this.strip(d), this.pic(d), el('div.txt', {}, this.title(d), el('p.type', { text: d.vol ? `${typeOf(d)}・${d.vol}` : typeOf(d) }), el('p.sub', { text: d.sub ? d.sub[L] : daily ? s('daily') : n ? s('drunk', { n }) : s('notyet') }), d.site ? el('p.farm', {}, el('span', { text: s('from') + ' ' }), el('a', { href: `https://${d.site}.sectools.tw/`, target: '_blank', rel: 'noopener', text: `${d.site}.sectools.tw` })) : null), el('p.price', {}, el('span', { text: '¥' }), String(free ? 0 : d.price)), go);
   }
   tell(title, sub, ...btns) { this.card.className = 'card say'; this.card.replaceChildren(el('div.txt', {}, el('h2', { text: title }), sub ? el('p', { text: sub }) : null), btns.length ? el('div.row', {}, btns) : ''); }
   btn(text, fn, cls = 'main', ic) { return el('button.btn.' + cls, { type: 'button', on: fn }, ic ? icon(ic) : null, el('span', { text })); }
   /** In your hand: what it is, then what it tasted like. */
-  held(d, { step, fresh, note, main, done }) {
-    this.card.className = `card held t-${d.special ? 'odd' : d.hot ? 'hot' : 'cold'}`; const go = this.btn(main[0], main[1], 'main'); if (step && !done) go.append(el('span.pips', { 'aria-label': s('left', { n: 4 - step }) }, [1, 2, 3].map((i) => el('i' + (i < step ? '.gone' : '')))));
-    this.card.replaceChildren(this.strip(d), el('div.txt', {}, this.title(d), el('p.type', { text: d.id === 'custom' ? `${d.custom.flavor || s('custom')}・${d.vol}` : `${typeOf(d)}・${d.vol}` }), note ? el('p.note', { text: note }) : null, fresh ? el('p.stamp', { text: s('fresh') }) : null, note && d.site ? el('p.farm', {}, el('a', { href: `https://${d.site}.sectools.tw/`, target: '_blank', rel: 'noopener', text: `${s('visit')}：${d.site}.sectools.tw` })) : null), el('div.row', {}, go, this.btn(s('gift'), () => this.on.gift(), 'soft', 'gift'), this.btn(s('photo'), () => this.on.photo(), 'soft', 'photo')));
+  held(d, { step, fresh, note, main, done, pips, hide }) {
+    this.card.className = `card held t-${K.band(d).tone}`; const go = this.btn(main[0], main[1], 'main'); if (pips) go.append(el('span.pips', { 'aria-label': s('left', { n: pips[1] - pips[0] }) }, Array.from({ length: pips[1] }, (_, i) => el('i' + (i < pips[0] ? '.gone' : '')))));
+    if (hide) { this.card.replaceChildren(el('div.txt', {}, el('h2', { text: s('dropped') }), el('p.type', { text: s('unopened') })), el('div.row', {}, go)); return; }
+    this.card.replaceChildren(this.strip(d), el('div.txt', {}, this.title(d), el('p.type', { text: d.id === 'custom' ? `${d.custom.flavor || s('custom')}・${d.vol}` : d.vol ? `${typeOf(d)}・${d.vol}` : typeOf(d) }), note ? el('p.note', { text: note }) : null, fresh ? el('p.stamp', { text: s('fresh') }) : null, note && d.site ? el('p.farm', {}, el('a', { href: `https://${d.site}.sectools.tw/`, target: '_blank', rel: 'noopener', text: `${s('visit')}：${d.site}.sectools.tw` })) : null), el('div.row', {}, go, this.btn(s('gift'), () => this.on.gift(), 'soft', 'gift'), this.btn(s('photo'), () => this.on.photo(), 'soft', 'photo')));
   }
   memo(g) { this.paper.hidden = !g; if (g) this.paper.replaceChildren(g.to ? el('p.to', { text: s('dear', { t: g.to }) }) : '', g.msg ? el('p.msg', { text: g.msg }) : '', g.from ? el('p.by', { text: s('sign', { f: g.from }) }) : ''); }
   slots(list) { this.list.replaceChildren(...list.map((d, i) => el('li', {}, el('button', { type: 'button', onfocus: () => this.on.focus(i), on: () => this.on.key(i) }, `${nameOf(d)} ¥${d.price}`)))); }
   open(cls, title, ...body) { this.dlg.className = 'sheet ' + cls; this.dlg.replaceChildren(el('header', {}, el('h2', { text: title }), el('button.chip', { type: 'button', 'aria-label': s('close'), on: () => this.dlg.close() }, icon('x'))), el('div.body', {}, body)); if (!this.dlg.open) this.dlg.showModal(); this.dlg.querySelector('.body').scrollTop = 0; }
   album() {
-    const n = this.count(), left = COLLECT.length - n, cell = (d) => { const k = store.got[d.id] | 0; return el('li' + (k ? '.on' : ''), {}, el('img', { src: imgOf(d), alt: '', loading: 'lazy', width: 132, height: 240 }), el('b', { text: k || !d.secret ? nameOf(d) : '？' }), el('small', { text: k ? s('times', { n: k }) : d.secret ? '' : typeOf(d) }), k ? el('p', { text: noteOf(d) }) : null); };
-    const sec = (t, l, sub) => [el('h3', { text: t }), sub ? el('p.sub', { text: sub }) : null, el('ul.shelf', {}, l.map(cell))], hid = COLLECT.filter((d) => d.secret);
-    this.open('album', s('album'), el('p.lead', { text: left ? s('albumLead', { a: n, b: left }) : s('albumAll') }), store.bins ? el('p.sub', { text: s('recycled', { n: store.bins }) }) : null, sec(s('shelfA'), SHELVES[0].filter((d) => !d.special)), sec(s('shelfB'), SHELVES[1]), sec(s('albumSecret', { n: hid.length }), hid, s('albumHint')));
+    const n = this.count(), left = K.collect.length - n, cell = (d) => { const k = store.got[d.id] | 0; return el('li' + (k ? '.on' : ''), {}, el('img', { src: K.icon ? K.icon(d) : imgOf(d), alt: '', loading: 'lazy', width: 132, height: 240 }), el('b', { text: k || !d.secret ? nameOf(d) : '？' }), el('small', { text: k ? s('times', { n: k }) : d.secret ? '' : typeOf(d) }), k ? el('p', { text: noteOf(d) }) : null); };
+    const sec = (t, l, sub) => [el('h3', { text: t }), sub ? el('p.sub', { text: sub }) : null, el('ul.shelf.k-' + K.id, {}, l.map(cell))];
+    this.open('album', s('album'), el('p.lead', { text: left ? s('albumLead', { a: n, b: left }) : s('albumAll') }), store.bins && K.id === 'drink' ? el('p.sub', { text: s('recycled', { n: store.bins }) }) : null, K.album().map((a) => sec(...a)));
   }
   field(k, label, max, ph, val, area) { const i = el(area ? 'textarea' : 'input', { id: 'f-' + k, maxlength: max * 2, placeholder: ph, autocomplete: 'off', rows: area ? 2 : null, type: area ? null : 'text' }); i.value = val || ''; i.addEventListener('input', () => { const a = [...i.value]; if (a.length > max && !i.composing) i.value = a.slice(0, max).join(''); }); return [el('label', { for: 'f-' + k, text: label }), i]; }
   gift(d, make) {
@@ -94,13 +108,13 @@ export class UI {
   }
   async copy(t, inp) { try { await navigator.clipboard.writeText(t); this.toast(s('copied')); this.dlg.querySelector('.row .btn:last-child span')?.replaceChildren(s('copied')); } catch { inp?.focus(); inp?.select(); this.toast(s('copyFail')); } }
   shot(blob, d) {
-    const url = URL.createObjectURL(blob), name = `vending-machine-${d.id}.jpg`, file = new File([blob], name, { type: blob.type }), can = navigator.canShare?.({ files: [file] }), text = `${s('pText', { d: nameOf(d) })} ${location.origin}${HOME}`;
+    const url = URL.createObjectURL(blob), name = `vending-machine-${d.id}.jpg`.replace(/[^\w.-]/g, '-'), file = new File([blob], name, { type: blob.type }), can = navigator.canShare?.({ files: [file] }), text = `${s('pText', { d: nameOf(d) })} ${location.origin}${pathOf(K.id)}`;
     this.open('shot', s('pTitle'), el('img.print', { src: url, alt: s('pText', { d: nameOf(d) }), width: 1080, height: 1350 }), el('div.row', {}, can ? this.btn(s('gShare'), async () => { try { await navigator.share({ files: [file], text }); } catch {} }, 'main') : null, el('a.btn.' + (can ? 'soft' : 'main'), { href: url, download: name }, el('span', { text: s('pSave') })))); this.dlg.addEventListener('close', () => setTimeout(() => URL.revokeObjectURL(url), 4000), { once: true });
   }
   /** Order form for a can with a name on it. */
   maker(v, change, done) {
     this.card.className = 'card make'; const [a, nm] = this.field('n', s('mkName'), LIMIT.name, s('mkNamePh'), v.name), [b, fl] = this.field('fl', s('mkFlavor'), LIMIT.flavor, s('mkFlavorPh'), v.flavor); const fire = () => { v.name = nm.value; v.flavor = fl.value; change(v); }; nm.addEventListener('input', fire); fl.addEventListener('input', fire);
-    const pick = (list, key, get) => el('div.pick', { role: 'group', 'aria-label': s(key === 'tpl' ? 'mkStyle' : 'mkTemp') }, list.map((t, i) => { const e = el('button.' + (key === 'tpl' ? 'sw' : 'tp' + i), { type: 'button', 'aria-pressed': String(get === i), on: (ev) => { v[key] = i; for (const x of ev.currentTarget.parentNode.children) x.setAttribute('aria-pressed', x === ev.currentTarget); change(v); } }, key === 'tpl' ? this.flat(custom(i, '', '', 0)) : null, el('span', { text: t })); return e; }));
+    const pick = (list, key, get) => el('div.pick', { role: 'group', 'aria-label': s(key === 'tpl' ? 'mkStyle' : 'mkTemp') }, list.map((t, i) => { const e = el('button.' + (key === 'tpl' ? 'sw' : 'tp' + i), { type: 'button', 'aria-pressed': String(get === i), on: (ev) => { v[key] = i; for (const x of ev.currentTarget.parentNode.children) x.setAttribute('aria-pressed', x === ev.currentTarget); change(v); } }, key === 'tpl' ? this.flat(K.custom(i, '', '', 0)) : null, el('span', { text: t })); return e; }));
     this.card.replaceChildren(el('h2', { text: s('make') }), a, nm, b, fl, el('span.lb', { text: s('mkStyle') }), pick(s('mkDesign'), 'tpl', v.tpl), pick([s('cold'), s('hot')], 'hot', v.hot), el('div.row', {}, this.btn(s('mkDone'), done)));
   }
 }

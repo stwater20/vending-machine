@@ -65,7 +65,7 @@ export async function loadFonts(list, extra = {}, limit = 6000) {
   for (const d of list) d.draw(fake, KINDS[d.kind]); dry = false;
   for (const [k, s] of Object.entries(extra)) { const u = used[k] = used[k] || new Set(); for (const ch of s) u.add(ch); }
   const jobs = Object.entries(used).map(async ([k, set]) => {
-    const text = [...set].join(''), ws = k === 'kaku' ? [500, 700, 900] : [WEIGHT[k] || 400]; const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = q(F[k], WEIGHT[k] ? ws.join(';') : '', text);
+    const text = [...set].join(''), ws = k === 'kaku' ? [500, 700, 900] : k === 'tc' ? [700, 900] : [WEIGHT[k] || 400]; const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = q(F[k], WEIGHT[k] ? ws.join(';') : '', text);
     await new Promise((ok) => { l.onload = ok; l.onerror = ok; document.head.append(l); }); await Promise.all(ws.map((w) => document.fonts.load(`${w} 40px ${F[k]}`, text).catch(() => {})));
   });
   await Promise.race([Promise.all(jobs), new Promise((r) => setTimeout(r, limit))]);

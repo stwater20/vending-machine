@@ -8,6 +8,7 @@ export const HOME = ['/', '/ja/', '/en/'][K];
 const S = {
   name: ['販賣機模擬器', '自販機シミュレーター', 'Vending Machine Simulator'],
   cold: ['冰的', 'つめた〜い', 'Cold'], hot: ['熱的', 'あったか〜い', 'Hot'],
+  kinds: [['飲料', '冰淇淋', '烏龍麵', '扭蛋', '御神籤'], ['飲みもの', 'アイス', 'うどん', 'ガチャ', 'おみくじ'], ['Drinks', 'Ice cream', 'Noodles', 'Gacha', 'Fortunes']], kind: ['換一台機器', '自販機をかえる', 'Try another machine'], dropped: ['掉出來了', '出てきました', 'Something dropped'], unopened: ['打開才知道是什麼', '開けてからのお楽しみ', 'Open it to find out'],
   place: ['換個地方', '場所をかえる', 'Go somewhere else'],
   places: [['小樽', '大阪', '阿蘇', '瀨戶內'], ['小樽', '大阪', '阿蘇', '瀬戸内'], ['Otaru', 'Osaka', 'Aso', 'Setouchi']],
   scenes: [['雪夜', '雨巷', '盛夏', '黃昏'], ['雪の夜', '雨の横丁', '夏', '夕暮れ'], ['Snowy night', 'Rainy alley', 'High summer', 'Dusk']],
@@ -33,6 +34,9 @@ const S = {
   got: ['{f} 請你喝一罐', '{f}さんのおごりです', '{f} bought you a drink'], gotAnon: ['有人請你喝一罐', 'だれかのおごりです', 'Someone bought you a drink'], gotGo: ['去取出口拿', '取出口へ', 'Get it from the hatch'], dear: ['給 {t}', '{t}さんへ', 'To {t}'], sign: ['{f}', '{f}より', '{f}'], giftText: ['我在販賣機模擬器請你喝一罐「{d}」，去取出口拿：', '自販機シミュレーターで「{d}」をおごりました。取出口からどうぞ：', 'I bought you a “{d}” from the Vending Machine Simulator. Grab it from the hatch:'],
   pTitle: ['拍好了', '撮れました', 'Got it'], pSave: ['存成圖片', '画像を保存', 'Save image'], pText: ['我在販賣機模擬器買到「{d}」。', '自販機シミュレーターで「{d}」を買いました。', 'Got a “{d}” from the Vending Machine Simulator.'], close: ['關閉', '閉じる', 'Close'], error: ['這個瀏覽器開不了 3D 畫面，下面還是可以看飲料圖鑑。', 'このブラウザでは3Dを表示できません。下の商品一覧はご覧いただけます。', 'This browser can’t show the 3D machine. You can still browse the drinks below.'], daily: ['今天的推薦', '本日のおすすめ', 'Today’s pick'], secretGot: ['隱藏款', 'かくれ商品', 'Hidden item'], bonus: ['新的一天，多了 ¥{n}', '新しい一日。¥{n}もらった', 'New day, ¥{n} more in your pocket'],
 };
-export const s = (k, o) => { let v = S[k][K]; if (o) for (const [a, b] of Object.entries(o)) v = v.replaceAll(`{${a}}`, b); return v; };
+let over = {};
+/** Each machine has its own words for some things: a bowl is not a can. */
+export const words = (o = {}) => { over = o; };
+export const s = (k, o) => { let v = (over[k] || S[k])[K]; if (o) for (const [a, b] of Object.entries(o)) v = v.replaceAll(`{${a}}`, b); return v; };
 /** LED lines are always in the local dialect; the caption explains them. */
 export const cap = (line) => L === 'ja' ? '' : line[L === 'zh' ? 1 : 2];

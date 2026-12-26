@@ -1,0 +1,3504 @@
+{
+"drink": [
+{
+"id": "asagiri",
+"price": 160,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"朝霧",
+"綠茶",
+"第一口像起霧，喝到一半天就亮了。"
+],
+"ja": [
+"朝霧",
+"緑茶",
+"寝ぼけた頭に霧がかかって、晴れる。"
+],
+"en": [
+"Morning Mist",
+"Green tea",
+"Foggy at first. Clears up about halfway down."
+]
+},
+{
+"id": "mugi",
+"price": 160,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"麥影",
+"麥茶",
+"跟阿嬤冰箱裡那壺一模一樣。"
+],
+"ja": [
+"むぎの影",
+"麦茶",
+"祖母の家の冷蔵庫と、同じ味。"
+],
+"en": [
+"Barley Shade",
+"Barley tea",
+"Exactly like the jug in grandma’s fridge."
+]
+},
+{
+"id": "mizu",
+"price": 120,
+"hot": false,
+"secret": false,
+"special": false,
+"site": "central-mountain-range",
+"zh": [
+"標高1800",
+"天然水",
+"是水。從山上來的，水。"
+],
+"ja": [
+"標高1800",
+"天然水",
+"水です。山から来た、水です。"
+],
+"en": [
+"Elevation 1800",
+"Spring water",
+"It’s water. It came down a mountain. It’s water."
+]
+},
+{
+"id": "shiroi",
+"price": 160,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"白色約定",
+"乳酸飲料",
+"甜甜的，有點酸。酸的是沒做到的那部分。"
+],
+"ja": [
+"白い約束",
+"乳酸菌飲料",
+"甘くて少し酸っぱい。守れなかったぶんだけ。"
+],
+"en": [
+"White Promise",
+"Lactic drink",
+"Sweet, slightly sour. The sour part is the one you didn’t keep."
+]
+},
+{
+"id": "karasu",
+"price": 160,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"烏鴉的烏龍茶",
+"烏龍茶",
+"跟烏鴉沒有關係，只是名字裡有牠。"
+],
+"ja": [
+"烏の烏龍茶",
+"烏龍茶",
+"カラスは関係ありません。"
+],
+"en": [
+"Crow’s Oolong",
+"Oolong tea",
+"No crows were involved. There’s just one in the name."
+]
+},
+{
+"id": "lemon",
+"price": 160,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"檸檬有話要說",
+"檸檬水",
+"酸是工作，甜是真心話。"
+],
+"ja": [
+"レモンの言い分",
+"レモン水",
+"すっぱいのは仕事。甘いのは本音。"
+],
+"en": [
+"The Lemon’s Side",
+"Lemon water",
+"Sour is the job. Sweet is off the record."
+]
+},
+{
+"id": "bench",
+"price": 160,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"BENCH 板凳",
+"運動飲料",
+"沒上場，但也流了汗。"
+],
+"ja": [
+"BENCH",
+"スポーツドリンク",
+"試合には出ていない。汗はかいた。"
+],
+"en": [
+"BENCH",
+"Sports drink",
+"Didn’t play. Sweated anyway."
+]
+},
+{
+"id": "sanji",
+"price": 170,
+"hot": false,
+"secret": false,
+"special": false,
+"site": "sunlight",
+"zh": [
+"三點的窗邊",
+"奶茶",
+"剛好有靠窗位子那天的味道。"
+],
+"ja": [
+"三時の窓",
+"ミルクティー",
+"窓ぎわの席が空いていた日の味。"
+],
+"en": [
+"Window Seat, 3 PM",
+"Milk tea",
+"Tastes like the day the window seat was free."
+]
+},
+{
+"id": "ramune",
+"price": 140,
+"hot": false,
+"secret": false,
+"special": false,
+"site": "marble-run",
+"zh": [
+"彈珠汽水前線",
+"彈珠汽水",
+"午後起，氣泡逐漸增強。"
+],
+"ja": [
+"ラムネ前線",
+"ラムネ",
+"午後から炭酸が強まるでしょう。"
+],
+"en": [
+"Ramune Front",
+"Ramune soda",
+"Carbonation strengthening through the afternoon."
+]
+},
+{
+"id": "cream",
+"price": 140,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"冰淇淋蘇打號",
+"哈密瓜蘇打",
+"沒有附冰淇淋，有附心情。"
+],
+"ja": [
+"クリームソーダ号",
+"メロンソーダ",
+"アイスは乗っていません。気持ちは乗っています。"
+],
+"en": [
+"S.S. Cream Soda",
+"Melon soda",
+"Ice cream not included. The feeling is."
+]
+},
+{
+"id": "orange",
+"price": 140,
+"hot": false,
+"secret": false,
+"special": false,
+"site": "city-soundscape",
+"zh": [
+"夕燒柳橙",
+"柳橙汁",
+"30% 果汁，70% 夕陽。"
+],
+"ja": [
+"夕焼けオレンジ",
+"オレンジジュース",
+"果汁30%、夕焼け70%。"
+],
+"en": [
+"Sunset Orange",
+"Orange juice",
+"30% juice, 70% sunset."
+]
+},
+{
+"id": "grape",
+"price": 140,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"葡萄八顆",
+"果粒葡萄汁",
+"數了，七顆。"
+],
+"ja": [
+"ぶどう八粒",
+"果粒入りぶどう",
+"数えた。七粒だった。"
+],
+"en": [
+"Eight Grapes",
+"Grape with bits",
+"Counted. Seven."
+]
+},
+{
+"id": "cola",
+"price": 130,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"類似可樂的東西",
+"碳酸飲料",
+"有人問是不是可樂，會慢慢點頭的那種。"
+],
+"ja": [
+"コーラのようなもの",
+"炭酸飲料",
+"コーラかと聞かれたら、ゆっくりうなずく。"
+],
+"en": [
+"Something Like Cola",
+"Soft drink",
+"If someone asks whether it’s cola, you nod. Slowly."
+]
+},
+{
+"id": "mukuchi",
+"price": 150,
+"hot": false,
+"secret": false,
+"special": false,
+"site": "coffee",
+"zh": [
+"寡言",
+"無糖黑咖啡",
+"……。"
+],
+"ja": [
+"無口",
+"ブラック無糖",
+"……。"
+],
+"en": [
+"Few Words",
+"Black coffee",
+"…"
+]
+},
+{
+"id": "bito",
+"price": 140,
+"hot": false,
+"secret": false,
+"special": false,
+"site": "coffee",
+"zh": [
+"微糖（與本公司相比）",
+"咖啡",
+"本公司平常很甜。"
+],
+"ja": [
+"微糖（当社比）",
+"コーヒー",
+"当社は、だいぶ甘い。"
+],
+"en": [
+"Low Sugar (Compared to Us)",
+"Coffee",
+"We are usually very sweet."
+]
+},
+{
+"id": "zangyo",
+"price": 210,
+"hot": false,
+"secret": false,
+"special": false,
+"site": "cant-write-my-paper",
+"zh": [
+"加班",
+"能量飲料",
+"喝完了。工作沒有。"
+],
+"ja": [
+"残業",
+"エナジードリンク",
+"飲んだ。終わらない。"
+],
+"en": [
+"Overtime",
+"Energy drink",
+"Finished the can. Not the work."
+]
+},
+{
+"id": "shiruko",
+"price": 140,
+"hot": true,
+"secret": false,
+"special": false,
+"zh": [
+"沒有麻糬的紅豆湯",
+"紅豆湯",
+"罐底有紅豆，麻糬只有傳聞。"
+],
+"ja": [
+"餅なしおしるこ",
+"おしるこ",
+"底に小豆。奥に、餅の気配。"
+],
+"en": [
+"Red Bean Soup (No Mochi)",
+"Oshiruko",
+"Beans at the bottom. Mochi in spirit only."
+]
+},
+{
+"id": "corn",
+"price": 140,
+"hot": true,
+"secret": false,
+"special": false,
+"zh": [
+"最後一粒",
+"玉米濃湯",
+"今天也倒不出來。"
+],
+"ja": [
+"最後の一粒",
+"コーンポタージュ",
+"今日も、出てこない。"
+],
+"en": [
+"The Last Kernel",
+"Corn potage",
+"Still won’t come out."
+]
+},
+{
+"id": "cocoa",
+"price": 140,
+"hot": true,
+"secret": false,
+"special": false,
+"zh": [
+"毛毯可可",
+"可可",
+"比較像蓋的，不像喝的。"
+],
+"ja": [
+"毛布ココア",
+"ココア",
+"飲むというより、かぶる。"
+],
+"en": [
+"Blanket Cocoa",
+"Cocoa",
+"Less a drink, more something to pull over your head."
+]
+},
+{
+"id": "oden",
+"price": 300,
+"hot": true,
+"secret": false,
+"special": false,
+"zh": [
+"關東煮罐",
+"關東煮",
+"湯也喝完才算吃過。"
+],
+"ja": [
+"おでん缶",
+"おでん",
+"汁まで飲んで、一人前。"
+],
+"en": [
+"Oden in a Can",
+"Oden",
+"It doesn’t count until you drink the broth."
+]
+},
+{
+"id": "dashi",
+"price": 150,
+"hot": true,
+"secret": false,
+"special": false,
+"zh": [
+"可以喝的高湯",
+"高湯",
+"一直在等烏龍麵。沒來。"
+],
+"ja": [
+"のむだし",
+"だし",
+"うどんを待っている。来ない。"
+],
+"en": [
+"Drinkable Dashi",
+"Fish broth",
+"Waiting for the udon. No udon."
+]
+},
+{
+"id": "yuzu",
+"price": 150,
+"hot": true,
+"secret": false,
+"special": false,
+"zh": [
+"柚子湯心情",
+"蜂蜜柚子",
+"甜度泡到肩膀。"
+],
+"ja": [
+"ゆず湯気分",
+"はちみつゆず",
+"肩まで浸かる甘さ。"
+],
+"en": [
+"Yuzu Bath",
+"Honey yuzu",
+"Sweet, up to the shoulders."
+]
+},
+{
+"id": "neko",
+"price": 140,
+"hot": true,
+"secret": false,
+"special": false,
+"zh": [
+"貓舌歐蕾",
+"咖啡歐蕾",
+"溫溫的。剛好。"
+],
+"ja": [
+"猫舌オレ",
+"カフェオレ",
+"ぬるい。ちょうどいい。"
+],
+"en": [
+"Cat-Tongue au Lait",
+"Café au lait",
+"Lukewarm. Perfect."
+]
+},
+{
+"id": "nazo",
+"price": 100,
+"hot": false,
+"secret": false,
+"special": true,
+"site": "gacha-sho",
+"zh": [
+"出來什麼是什麼",
+"？？？",
+""
+],
+"ja": [
+"なにがでるかな",
+"？？？",
+""
+],
+"en": [
+"Mystery Can",
+"???",
+""
+]
+},
+{
+"id": "kibi",
+"price": 100,
+"hot": false,
+"secret": true,
+"special": false,
+"zh": [
+"玉米牛奶",
+"小樽限定",
+"這裡的人把玉米叫做「とうきび」。"
+],
+"ja": [
+"とうきびミルク",
+"小樽限定",
+"トウモロコシを、ここではこう呼ぶ。"
+],
+"en": [
+"Tōkibi Milk",
+"Otaru only",
+"Tōkibi is what they call corn up here."
+]
+},
+{
+"id": "mix",
+"price": 100,
+"hot": false,
+"secret": true,
+"special": false,
+"zh": [
+"綜合果汁",
+"大阪限定",
+"別搖，已經混好了。"
+],
+"ja": [
+"ミックスジュース",
+"大阪限定",
+"ふらんといて。もう混ざっとる。"
+],
+"en": [
+"Mixed Juice",
+"Osaka only",
+"Don’t shake it. It’s already mixed."
+]
+},
+{
+"id": "banpei",
+"price": 100,
+"hot": false,
+"secret": true,
+"special": false,
+"zh": [
+"晚白柚汽水",
+"熊本限定",
+"最難的是把它塞進罐子裡。"
+],
+"ja": [
+"晩白柚ソーダ",
+"熊本限定",
+"缶に入れるのが、いちばん大変だった。"
+],
+"en": [
+"Banpeiyu Soda",
+"Kumamoto only",
+"The hard part was fitting it in the can."
+]
+},
+{
+"id": "shima",
+"price": 100,
+"hot": false,
+"secret": true,
+"special": false,
+"zh": [
+"小島檸檬水",
+"瀨戶內限定",
+"有幾座島，就有幾分酸。"
+],
+"ja": [
+"島レモネード",
+"瀬戸内限定",
+"島の数だけ、すっぱい。"
+],
+"en": [
+"Island Lemonade",
+"Setouchi only",
+"One sour note per island."
+]
+},
+{
+"id": "purin",
+"price": 100,
+"hot": false,
+"secret": true,
+"special": false,
+"zh": [
+"搖搖布丁",
+"隱藏款",
+"搖過頭，變成飲料了。"
+],
+"ja": [
+"ふるプリン",
+"かくれ商品",
+"ふりすぎて、飲み物になった。"
+],
+"en": [
+"Shake-It Pudding",
+"Hidden item",
+"Shook it too much. Now it’s a drink."
+]
+},
+{
+"id": "mu",
+"price": 100,
+"hot": false,
+"secret": true,
+"special": false,
+"zh": [
+"無",
+"隱藏款",
+"很輕。是空的。"
+],
+"ja": [
+"無",
+"かくれ商品",
+"軽い。からだ。"
+],
+"en": [
+"Nothing",
+"Hidden item",
+"Very light. It’s empty."
+]
+},
+{
+"id": "kin",
+"price": 0,
+"hot": false,
+"secret": true,
+"special": false,
+"zh": [
+"金的微糖",
+"中獎限定",
+"只有中獎的人知道有多甜。"
+],
+"ja": [
+"金の微糖",
+"当たり限定",
+"当たった人しか知らない甘さ。"
+],
+"en": [
+"Golden Low Sugar",
+"Winners only",
+"Only winners know how sweet it is."
+]
+},
+{
+"id": "cheek",
+"price": 160,
+"hot": false,
+"secret": false,
+"special": false,
+"site": "hamster",
+"zh": [
+"頰囊牛奶",
+"葵花籽牛奶",
+"先塞著，晚點再喝。"
+],
+"ja": [
+"ほおぶくろミルク",
+"ひまわりの種ミルク",
+"いったん詰めて、あとで飲む。"
+],
+"en": [
+"Cheek Pouch Milk",
+"Sunflower seed milk",
+"Stuff it in now. Drink it later."
+]
+},
+{
+"id": "packet",
+"price": 120,
+"hot": false,
+"secret": false,
+"special": false,
+"site": "packet",
+"zh": [
+"TTL 64",
+"封包水",
+"中途掉了三滴，沒有重傳。"
+],
+"ja": [
+"TTL 64",
+"パケット水",
+"途中で三滴ロスト。再送なし。"
+],
+"en": [
+"TTL 64",
+"Packet water",
+"Three drops lost in transit. No retransmission."
+]
+},
+{
+"id": "dusk",
+"price": 160,
+"hot": false,
+"secret": false,
+"special": false,
+"site": "city-soundscape",
+"zh": [
+"暮聲",
+"晚霞紅茶",
+"雨聲兩匙，海浪一匙。"
+],
+"ja": [
+"暮声",
+"夕暮れ紅茶",
+"雨の音ふた匙、波の音ひと匙。"
+],
+"en": [
+"Dusk FM",
+"Twilight tea",
+"Two spoons of rain, one of waves."
+]
+},
+{
+"id": "icemilk",
+"price": 160,
+"hot": false,
+"secret": false,
+"special": false,
+"site": "breakfast",
+"zh": [
+"大冰奶",
+"早餐店奶茶",
+"喝完請預留十分鐘。"
+],
+"ja": [
+"大冰奶",
+"台湾の朝ごはん屋ミルクティー",
+"飲んだら、十分ほど予定を空けること。"
+],
+"en": [
+"Large Iced Milk Tea",
+"Taiwanese breakfast-shop style",
+"Keep the next ten minutes free."
+]
+},
+{
+"id": "umi",
+"price": 160,
+"hot": false,
+"secret": false,
+"special": false,
+"site": "aquarium",
+"zh": [
+"海水（不能喝）",
+"海水",
+"真的不能喝。魚在用。"
+],
+"ja": [
+"海水（飲めません）",
+"海水",
+"本当に飲めません。魚が使っています。"
+],
+"en": [
+"Seawater (Do Not Drink)",
+"Seawater",
+"Really. The fish are using it."
+]
+},
+{
+"id": "meter",
+"price": 85,
+"hot": false,
+"secret": false,
+"special": false,
+"site": "taxi",
+"zh": [
+"夜間加成",
+"計程車檸檬茶",
+"每喝一口，跳五塊。"
+],
+"ja": [
+"深夜割増",
+"タクシーレモンティー",
+"ひとくちごとに、メーターが上がる。"
+],
+"en": [
+"Night Surcharge",
+"Taxi lemon tea",
+"The meter ticks with every sip."
+]
+},
+{
+"id": "truck",
+"price": 160,
+"hot": false,
+"secret": false,
+"special": false,
+"site": "tpe-trash-countdown",
+"zh": [
+"垃圾車來了",
+"衝刺運動飲料",
+"聽到音樂，用跑的。"
+],
+"ja": [
+"ごみ収集車が来た",
+"ダッシュ用スポーツドリンク",
+"音楽が聞こえたら、走る。"
+],
+"en": [
+"The Garbage Truck Is Here",
+"Sprint drink",
+"When you hear the music, run."
+]
+},
+{
+"id": "eve",
+"price": 160,
+"hot": false,
+"secret": false,
+"special": false,
+"site": "taiwan-holiday-countdown",
+"zh": [
+"連假前一晚",
+"白桃茶",
+"最好喝的時間是今天晚上。"
+],
+"ja": [
+"連休前夜",
+"白桃ティー",
+"いちばんおいしいのは、今夜。"
+],
+"en": [
+"Night Before the Holidays",
+"White peach tea",
+"Best consumed tonight. By Sunday it’s flat."
+]
+},
+{
+"id": "typhoon",
+"price": 140,
+"hot": false,
+"secret": false,
+"special": false,
+"site": "typhoon",
+"zh": [
+"颱風假",
+"暴風蘇打",
+"風速不夠，明天照常上班。"
+],
+"ja": [
+"台風休み",
+"暴風ソーダ",
+"風速が足りず、明日は通常出勤。"
+],
+"en": [
+"Typhoon Day",
+"Storm soda",
+"Not windy enough. Work as usual tomorrow."
+]
+},
+{
+"id": "coaster",
+"price": 140,
+"hot": false,
+"secret": false,
+"special": false,
+"site": "stockcoaster",
+"zh": [
+"暴漲暴跌汽水",
+"蘋果汽水",
+"往上是氣泡，往下是胃。"
+],
+"ja": [
+"乱高下サイダー",
+"りんごサイダー",
+"上がるのは泡。下がるのは胃。"
+],
+"en": [
+"Volatility Cider",
+"Apple soda",
+"Up is bubbles. Down is your stomach."
+]
+},
+{
+"id": "button",
+"price": 140,
+"hot": false,
+"secret": false,
+"special": false,
+"site": "button",
+"zh": [
+"沒用按鈕",
+"櫻桃汽水",
+"按了。沒事。又按了。"
+],
+"ja": [
+"役に立たないボタン",
+"さくらんぼソーダ",
+"押した。何もない。もう一回押した。"
+],
+"en": [
+"Useless Button",
+"Cherry soda",
+"Pressed it. Nothing. Pressed it again."
+]
+},
+{
+"id": "aircon",
+"price": 140,
+"hot": false,
+"secret": false,
+"special": false,
+"site": "aircon",
+"zh": [
+"26 度",
+"薄荷蘇打",
+"媽媽說不准再低了。"
+],
+"ja": [
+"26度",
+"ミントソーダ",
+"これ以上は、母が許さない。"
+],
+"en": [
+"26 Degrees",
+"Mint soda",
+"Mum says it doesn’t go any lower."
+]
+},
+{
+"id": "pass",
+"price": 140,
+"hot": false,
+"secret": false,
+"special": false,
+"site": "password",
+"zh": [
+"P@ssw0rd",
+"青蘋果汽水",
+"強度：弱。口感：強。"
+],
+"ja": [
+"P@ssw0rd",
+"青りんごソーダ",
+"強度：弱。のどごし：強。"
+],
+"en": [
+"P@ssw0rd",
+"Green apple soda",
+"Strength: weak. Flavour: strong."
+]
+},
+{
+"id": "twin",
+"price": 140,
+"hot": false,
+"secret": false,
+"special": false,
+"site": "parallel",
+"zh": [
+"另一個我",
+"平行汽水",
+"另一個我選了茶。"
+],
+"ja": [
+"もう一人のわたし",
+"パラレルソーダ",
+"もう一人のわたしは、お茶を選んだ。"
+],
+"en": [
+"The Other Me",
+"Parallel soda",
+"The other me picked tea."
+]
+},
+{
+"id": "rev2",
+"price": 140,
+"hot": false,
+"secret": false,
+"special": false,
+"site": "still-under-review",
+"zh": [
+"審稿人二號",
+"黑咖啡",
+"苦。建議再煮兩年。"
+],
+"ja": [
+"査読者2",
+"ブラックコーヒー",
+"苦い。あと二年、煮詰めることを推奨。"
+],
+"en": [
+"Reviewer 2",
+"Black coffee",
+"Bitter. Recommends two more years of brewing."
+]
+},
+{
+"id": "limit",
+"price": 210,
+"hot": false,
+"secret": false,
+"special": false,
+"site": "five-hour-temple",
+"zh": [
+"五小時宮",
+"能量飲料",
+"額度已用完，五小時後再渴。"
+],
+"ja": [
+"五時間待ち",
+"エナジードリンク",
+"上限に達しました。五時間後に、また喉を渇かせてください。"
+],
+"en": [
+"Rate Limited",
+"Energy drink",
+"Limit reached. Please be thirsty again in 5 hours."
+]
+},
+{
+"id": "noodle",
+"price": 160,
+"hot": true,
+"secret": false,
+"special": false,
+"site": "beef-noodle-4am",
+"zh": [
+"半夜四點牛肉湯",
+"紅燒牛肉湯",
+"麵在另一罐。"
+],
+"ja": [
+"午前四時の牛肉麺",
+"台湾牛肉スープ",
+"麺は、別の缶にあります。"
+],
+"en": [
+"4 AM Beef Noodle Soup",
+"Taiwanese beef broth",
+"The noodles are in a different can."
+]
+},
+{
+"id": "pot",
+"price": 300,
+"hot": true,
+"secret": false,
+"special": false,
+"site": "hotpot",
+"zh": [
+"甩鍋湯",
+"火鍋湯",
+"是誰加的芋頭？不是我。"
+],
+"ja": [
+"なすりつけ鍋",
+"鍋スープ",
+"里芋を入れたのは誰？ わたしではない。"
+],
+"en": [
+"Blame Pot",
+"Hotpot broth",
+"Who put taro in this? Wasn’t me."
+]
+},
+{
+"id": "hole",
+"price": 140,
+"hot": true,
+"secret": false,
+"special": false,
+"site": "subscription",
+"zh": [
+"取消不掉的可可",
+"訂閱制可可",
+"本罐將於下個月自動續喝。"
+],
+"ja": [
+"解約できないココア",
+"月額制ココア",
+"この缶は来月、自動で更新されます。"
+],
+"en": [
+"Cocoa You Can’t Cancel",
+"Subscription cocoa",
+"This can renews automatically next month."
+]
+},
+{
+"id": "mantou",
+"price": 140,
+"hot": true,
+"secret": false,
+"special": false,
+"site": "discharge",
+"zh": [
+"再 47 顆饅頭",
+"軍旅豆漿",
+"數饅頭的日子，配豆漿。"
+],
+"ja": [
+"あと47個",
+"豆乳",
+"蒸しパンを数えて、除隊を待つ。"
+],
+"en": [
+"47 Buns to Go",
+"Barracks soy milk",
+"You count the days in steamed buns. This goes with them."
+]
+},
+{
+"id": "regret",
+"price": 150,
+"hot": true,
+"secret": false,
+"special": false,
+"site": "we-regret-to-inform-you",
+"zh": [
+"很遺憾通知您",
+"焙茶",
+"茶很優秀，惟本期名額有限。"
+],
+"ja": [
+"お祈り茶",
+"ほうじ茶",
+"大変すばらしいお茶でしたが、今回はご縁がなく。"
+],
+"en": [
+"We Regret to Inform You",
+"Roasted tea",
+"An excellent tea. Unfortunately, space was limited."
+]
+},
+{
+"id": "tenpai",
+"price": 150,
+"hot": true,
+"secret": false,
+"special": false,
+"site": "mahjong",
+"zh": [
+"聽牌茶",
+"綠茶",
+"差一口就胡了。"
+],
+"ja": [
+"リーチ茶",
+"緑茶",
+"あとひとくちで、あがり。"
+],
+"en": [
+"Ready-Hand Tea",
+"Mahjong-night green tea",
+"One sip away from winning."
+]
+},
+{
+"id": "terminal",
+"price": 140,
+"hot": true,
+"secret": false,
+"special": false,
+"site": "train",
+"zh": [
+"坐到終點站",
+"拿鐵",
+"睡過頭也沒關係，這班有到。"
+],
+"ja": [
+"終点まで",
+"カフェラテ",
+"寝過ごしても大丈夫。終点です。"
+],
+"en": [
+"To the Last Stop",
+"Latte",
+"Overslept? Don’t worry. It ends here anyway."
+]
+},
+{
+"id": "phish",
+"price": 150,
+"hot": true,
+"secret": false,
+"special": false,
+"site": "bosucall",
+"zh": [
+"釣魚信高湯",
+"柴魚高湯",
+"「您的包裹無法配……」不要點。"
+],
+"ja": [
+"釣りメールのだし",
+"かつおだし",
+"「お荷物のお届けに…」押さないで。"
+],
+"en": [
+"Phishing Broth",
+"Bonito broth",
+"“Your parcel could not be del—” Don’t click."
+]
+}
+],
+"ice": [
+{
+"id": "i-soda",
+"price": 160,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"暑假汽水棒",
+"汽水冰棒",
+"暑假作業還沒寫，先吃這支。"
+],
+"ja": [
+"夏休みソーダ",
+"ソーダアイス",
+"宿題は、これを食べてから。"
+],
+"en": [
+"Summer Holiday Soda",
+"Soda ice",
+"Homework can wait until the stick."
+]
+},
+{
+"id": "i-azuki",
+"price": 160,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"石頭紅豆",
+"紅豆冰棒",
+"敲桌子有聲音。先含著，別逞強。"
+],
+"ja": [
+"石あずき",
+"あずきアイス",
+"机をたたくと音がします。無理せず、なめて。"
+],
+"en": [
+"Stone Red Bean",
+"Red bean ice",
+"It knocks like wood. Lick first, be brave later."
+]
+},
+{
+"id": "i-suika",
+"price": 170,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"連籽西瓜",
+"西瓜冰棒",
+"籽是巧克力做的，吞下去肚子也不會長西瓜。"
+],
+"ja": [
+"たねまでスイカ",
+"すいかアイス",
+"種はチョコ。飲みこんでも、おなかに生えません。"
+],
+"en": [
+"Watermelon, Seeds and All",
+"Watermelon ice",
+"The seeds are chocolate. Nothing will grow in your stomach."
+]
+},
+{
+"id": "i-mikan",
+"price": 170,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"暖桌橘子",
+"柑橘冰棒",
+"冬天窩在暖桌裡吃冰，最奢侈。"
+],
+"ja": [
+"こたつみかん",
+"みかんアイス",
+"冬、こたつで食べるアイスは、少しえらい。"
+],
+"en": [
+"Kotatsu Mandarin",
+"Mandarin ice",
+"Ice cream under a heated table in January. Peak luxury."
+]
+},
+{
+"id": "i-kuma",
+"price": 180,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"白熊往南去",
+"煉乳水果冰棒",
+"鹿兒島的白熊，北極沒有這種。"
+],
+"ja": [
+"しろくま、南へ",
+"練乳フルーツ",
+"鹿児島のしろくま。北極にはいません。"
+],
+"en": [
+"Polar Bear Heads South",
+"Condensed milk and fruit",
+"Kagoshima’s kind of bear. Milk and fruit, no claws."
+]
+},
+{
+"id": "i-choco",
+"price": 180,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"深夜脆皮巧克力",
+"巧克力脆皮",
+"咬下去會裂的那一層，才是重點。"
+],
+"ja": [
+"夜ふけの板チョコ",
+"チョコがけバニラ",
+"パリッと割れるところが、本体。"
+],
+"en": [
+"Midnight Crackle",
+"Chocolate-dipped vanilla",
+"The crack is the whole point."
+]
+},
+{
+"id": "i-corn",
+"price": 170,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"玉米田",
+"玉米冰棒",
+"北海道的甜。糖也有加就是了。"
+],
+"ja": [
+"とうきび畑",
+"とうもろこしアイス",
+"北海道の甘さ。砂糖も、ちゃんと入っています。"
+],
+"en": [
+"Cornfield",
+"Sweetcorn ice",
+"Hokkaido sweet. Also, there is sugar in it."
+]
+},
+{
+"id": "i-milk",
+"price": 200,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"牧場早晨",
+"牛奶霜淇淋",
+"牛六點就起床了，你呢？"
+],
+"ja": [
+"牧場の朝",
+"牛乳ソフト",
+"牛は六時に起きています。"
+],
+"en": [
+"Dairy at Dawn",
+"Milk soft serve",
+"The cows were up at six."
+]
+},
+{
+"id": "i-matcha",
+"price": 220,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"比較苦的抹茶",
+"抹茶霜淇淋",
+"另一種比較甜。這台沒賣另一種。"
+],
+"ja": [
+"苦いほうの抹茶",
+"抹茶ソフト",
+"甘いほうは、置いていません。"
+],
+"en": [
+"The Bitter Matcha",
+"Matcha soft serve",
+"There’s a sweeter one. We don’t stock it."
+]
+},
+{
+"id": "i-ichigo",
+"price": 220,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"單戀草莓",
+"草莓牛奶霜淇淋",
+"兩個顏色繞在一起，到最後都沒有混在一起。"
+],
+"ja": [
+"片思いいちご",
+"いちごミルクソフト",
+"いちごとミルク、最後まで並んだまま。"
+],
+"en": [
+"Unrequited Strawberry",
+"Strawberry milk twist",
+"Side by side to the very end, never quite mixing."
+]
+},
+{
+"id": "i-goma",
+"price": 220,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"墨色芝麻",
+"黑芝麻霜淇淋",
+"吃完先照鏡子，再去開會。"
+],
+"ja": [
+"墨色ごま",
+"黒ごまソフト",
+"会議の前に、鏡を。"
+],
+"en": [
+"Ink Sesame",
+"Black sesame soft serve",
+"Check a mirror before your meeting."
+]
+},
+{
+"id": "i-imo",
+"price": 220,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"島上的紅芋",
+"紅芋霜淇淋",
+"這個紫不是色素，芋頭本來就長這樣。"
+],
+"ja": [
+"島の紅いも",
+"紅いもソフト",
+"この紫、いもの地色です。"
+],
+"en": [
+"Island Purple Yam",
+"Purple yam soft serve",
+"That colour is just what the potato looks like."
+]
+},
+{
+"id": "i-monaka",
+"price": 180,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"一人一半最中",
+"香草最中餅",
+"中間有一條線可以對折。誰吃大的那半，是另一回事。"
+],
+"ja": [
+"はんぶんこ最中",
+"バニラモナカ",
+"まんなかで割れます。大きいほうをどうぞ。"
+],
+"en": [
+"Half-Each Monaka",
+"Vanilla in a wafer",
+"Snaps in the middle. Who gets the bigger half is up to you two."
+]
+},
+{
+"id": "i-sand",
+"price": 180,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"夾在中間的冰淇淋",
+"餅乾夾心",
+"兩邊都有話要說，它只負責融化。"
+],
+"ja": [
+"クッキーの板ばさみ",
+"クッキーサンド",
+"両側から言われて、とけるだけ。"
+],
+"en": [
+"Stuck in the Middle",
+"Cookie sandwich",
+"Both sides have opinions. It just melts."
+]
+},
+{
+"id": "i-nazo",
+"price": 150,
+"hot": false,
+"secret": false,
+"special": true,
+"zh": [
+"謎之一口",
+"內容不明",
+"機器自己也不知道。"
+],
+"ja": [
+"なぞのひとくち",
+"中身は不明",
+"自販機にもわかりません。"
+],
+"en": [
+"Mystery Bite",
+"Who knows",
+"Not even the machine does."
+]
+},
+{
+"id": "i-hatsuyuki",
+"price": 220,
+"hot": false,
+"secret": true,
+"special": false,
+"zh": [
+"小樽初雪",
+"雪味霜淇淋",
+"接住第一片雪的人，可以許願。這支算你接到。"
+],
+"ja": [
+"小樽の初雪",
+"雪のソフト",
+"はじめの一片を受けとめた、ということにします。"
+],
+"en": [
+"First Snow in Otaru",
+"Snow soft serve",
+"Catch the first flake and you get a wish. We’ll count this one."
+]
+},
+{
+"id": "i-tako",
+"price": 180,
+"hot": false,
+"secret": true,
+"special": false,
+"zh": [
+"很像章魚燒的冰",
+"香草冰棒",
+"長得像章魚燒，吃起來是香草。大阪人說這叫服務。"
+],
+"ja": [
+"たこ焼きみたいなアイス",
+"バニラアイス",
+"見た目はたこ焼き、中身はバニラ。サービスや。"
+],
+"en": [
+"Looks Like Takoyaki",
+"Vanilla ice",
+"Looks like takoyaki, tastes like vanilla. In Osaka that’s called service."
+]
+},
+{
+"id": "i-jersey",
+"price": 220,
+"hot": false,
+"secret": true,
+"special": false,
+"zh": [
+"阿蘇娟珊牛",
+"娟珊牛奶霜淇淋",
+"阿蘇的草，牛先幫你試過了。"
+],
+"ja": [
+"阿蘇のジャージー",
+"ジャージー牛乳ソフト",
+"阿蘇の草は、牛が先に味見しました。"
+],
+"en": [
+"Aso Jersey",
+"Jersey milk soft serve",
+"The cows tried the grass first, on your behalf."
+]
+},
+{
+"id": "i-lemon",
+"price": 180,
+"hot": false,
+"secret": true,
+"special": false,
+"zh": [
+"坡道檸檬",
+"檸檬冰棒",
+"從坡上滾下來的那一顆，還有海風的味道。"
+],
+"ja": [
+"坂道レモン",
+"レモンアイス",
+"坂をころがってきた1個。潮風つき。"
+],
+"en": [
+"Hillside Lemon",
+"Lemon ice",
+"The one that rolled down the hill. Comes with sea breeze."
+]
+},
+{
+"id": "i-aurora",
+"price": 180,
+"hot": false,
+"secret": true,
+"special": false,
+"zh": [
+"極光棒",
+"說不出的味道",
+"每一口的顏色都不一樣，形容不出來。"
+],
+"ja": [
+"オーロラ・バー",
+"ふしぎアイス",
+"ひとくちごとに色がちがう。説明はできません。"
+],
+"en": [
+"Aurora Bar",
+"Hard to describe",
+"Every bite is a different colour. That’s all we know."
+]
+},
+{
+"id": "i-wasabi",
+"price": 220,
+"hot": false,
+"secret": true,
+"special": false,
+"zh": [
+"眼淚哇沙米",
+"哇沙米霜淇淋",
+"不是難過，是嗆到。"
+],
+"ja": [
+"なみだのわさび",
+"わさびソフト",
+"悲しいのではなく、ツンとしただけ。"
+],
+"en": [
+"Tearful Wasabi",
+"Wasabi soft serve",
+"You’re not sad. It just got up your nose."
+]
+},
+{
+"id": "i-gold",
+"price": 500,
+"hot": false,
+"secret": true,
+"special": false,
+"zh": [
+"黃金霜淇淋",
+"中獎限定",
+"貼了金箔。味道跟牛奶一樣，心情不一樣。"
+],
+"ja": [
+"金のソフト",
+"当たりのごほうび",
+"金箔つき。味は牛乳、気分は別もの。"
+],
+"en": [
+"Golden Swirl",
+"Winners only",
+"Covered in gold leaf. Tastes like milk. Feels like more."
+]
+}
+],
+"udon": [
+{
+"id": "u-tempura",
+"price": 350,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"泡軟才好吃",
+"炸蔬菜烏龍麵",
+"脆的那一半先吃，泡軟的那一半留到最後。"
+],
+"ja": [
+"ひたひた天ぷら",
+"天ぷらうどん",
+"サクサクは先に、ひたひたは最後に。"
+],
+"en": [
+"Soggy on Purpose",
+"Tempura udon",
+"Eat the crisp half first. Save the soaked half for last."
+]
+},
+{
+"id": "u-kitsune",
+"price": 350,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"狐狸的最愛",
+"豆皮烏龍麵",
+"豆皮一咬，甜的湯汁先跑出來。"
+],
+"ja": [
+"きつねの好物",
+"きつねうどん",
+"おあげを噛むと、甘いつゆが先に来ます。"
+],
+"en": [
+"The Fox’s Favourite",
+"Fried tofu udon",
+"Bite the tofu and the sweet broth gets there first."
+]
+},
+{
+"id": "u-tsukimi",
+"price": 320,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"蛋黃月亮",
+"月見蕎麥麵",
+"什麼時候戳破月亮，看你。"
+],
+"ja": [
+"黄身が満月",
+"月見そば",
+"いつ月をくずすかは、おまかせ。"
+],
+"en": [
+"Full Moon Yolk",
+"Soba with raw egg",
+"When to break the moon is your call."
+]
+},
+{
+"id": "u-niku",
+"price": 400,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"凌晨兩點的牛肉",
+"牛肉烏龍麵",
+"國道旁邊，凌晨兩點，最好吃。"
+],
+"ja": [
+"深夜二時の肉",
+"肉うどん",
+"国道沿い、午前二時がいちばんうまい。"
+],
+"en": [
+"Two A.M. Beef",
+"Beef udon",
+"Best eaten beside a highway at two in the morning."
+]
+},
+{
+"id": "u-ramen",
+"price": 380,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"昭和醬油拉麵",
+"醬油拉麵",
+"叉燒很薄，回憶很厚。"
+],
+"ja": [
+"昭和のしょうゆ味",
+"しょうゆラーメン",
+"チャーシューは薄め、思い出は厚め。"
+],
+"en": [
+"Like the Old Days",
+"Soy sauce ramen",
+"Thin pork, thick nostalgia."
+]
+},
+{
+"id": "u-nazo",
+"price": 300,
+"hot": false,
+"secret": false,
+"special": true,
+"zh": [
+"謎之一碗",
+"內容不明",
+"蒸氣太大，看不清楚。"
+],
+"ja": [
+"なぞの一杯",
+"中身は不明",
+"湯気で見えません。"
+],
+"en": [
+"Mystery Bowl",
+"Who knows",
+"Can’t tell through all the steam."
+]
+},
+{
+"id": "u-miso",
+"price": 380,
+"hot": false,
+"secret": true,
+"special": false,
+"zh": [
+"小樽味噌奶油玉米",
+"味噌拉麵",
+"奶油融化之前，先拍照。"
+],
+"ja": [
+"小樽みそバターコーン",
+"みそラーメン",
+"バターがとけきる前に、写真を。"
+],
+"en": [
+"Otaru Miso Butter Corn",
+"Miso ramen",
+"Take the photo before the butter goes."
+]
+},
+{
+"id": "u-beni",
+"price": 350,
+"hot": false,
+"secret": true,
+"special": false,
+"zh": [
+"大阪紅薑炸物",
+"紅薑天婦羅烏龍麵",
+"湯會變成粉紅色，那才是對的。"
+],
+"ja": [
+"浪速の紅しょうが天",
+"紅しょうが天うどん",
+"つゆがピンクになります。それで正解や。"
+],
+"en": [
+"Osaka Red Ginger",
+"Red ginger tempura udon",
+"Yes, the broth turns pink. That means it’s working."
+]
+},
+{
+"id": "u-akaushi",
+"price": 400,
+"hot": false,
+"secret": true,
+"special": false,
+"zh": [
+"阿蘇紅牛配高菜",
+"紅牛高菜烏龍麵",
+"高菜有點辣，慢慢來。"
+],
+"ja": [
+"阿蘇のあか牛と高菜",
+"あか牛高菜うどん",
+"高菜はちょっと辛い。あわてずに。"
+],
+"en": [
+"Aso Red Beef",
+"Beef and pickled greens udon",
+"The greens have a kick. Take your time."
+]
+},
+{
+"id": "u-lemon",
+"price": 380,
+"hot": false,
+"secret": true,
+"special": false,
+"zh": [
+"瀨戶內檸檬拉麵",
+"檸檬鹽味拉麵",
+"檸檬泡太久會苦，別只顧著看。"
+],
+"ja": [
+"瀬戸内レモンラーメン",
+"塩レモンラーメン",
+"レモンは長く入れると苦くなる。見とれないこと。"
+],
+"en": [
+"Setouchi Lemon Ramen",
+"Salt and lemon ramen",
+"Leave the lemon in too long and it turns bitter. Stop staring."
+]
+},
+{
+"id": "u-nobi",
+"price": 350,
+"hot": false,
+"secret": true,
+"special": false,
+"zh": [
+"放太久的那碗",
+"泡爛的烏龍麵",
+"你剛剛去回訊息了，對吧？"
+],
+"ja": [
+"のびたうどん",
+"のびきったうどん",
+"いま、返信してましたね？"
+],
+"en": [
+"The Forgotten Bowl",
+"Overcooked udon",
+"You went to answer a message, didn’t you?"
+]
+},
+{
+"id": "u-hoshi",
+"price": 380,
+"hot": false,
+"secret": true,
+"special": false,
+"zh": [
+"流星蕎麥麵",
+"夜空湯頭",
+"撈到星星，請小聲許願。"
+],
+"ja": [
+"流れ星そば",
+"夜空のつゆ",
+"星をすくったら、小声で願いごとを。"
+],
+"en": [
+"Shooting Star Soba",
+"Night sky broth",
+"If you scoop up a star, wish quietly."
+]
+},
+{
+"id": "u-kin",
+"price": 1000,
+"hot": false,
+"secret": true,
+"special": false,
+"zh": [
+"黃金天婦羅",
+"中獎限定",
+"碗也是金的。碗要還。"
+],
+"ja": [
+"金の天ぷらうどん",
+"当たりのごほうび",
+"どんぶりも金。どんぶりは返却です。"
+],
+"en": [
+"Golden Tempura",
+"Winners only",
+"The bowl is gold too. We’d like the bowl back."
+]
+}
+],
+"gacha": [
+{
+"id": "g-post",
+"price": 300,
+"hot": false,
+"secret": false,
+"special": false,
+"set": "s-machi",
+"zh": [
+"圓筒郵筒",
+"街角碎片",
+"信投進去會去哪裡，它從來沒說過。"
+],
+"ja": [
+"丸いポスト",
+"まちのかけら",
+"手紙の行き先は、教えてくれません。"
+],
+"en": [
+"Round Postbox",
+"Bits of Town",
+"It has never once said where the letters go."
+]
+},
+{
+"id": "g-pole",
+"price": 300,
+"hot": false,
+"secret": false,
+"special": false,
+"set": "s-machi",
+"zh": [
+"電線桿",
+"街角碎片",
+"抬頭看，到處都是它。"
+],
+"ja": [
+"電柱",
+"まちのかけら",
+"見上げると、だいたいいる。"
+],
+"en": [
+"Utility Pole",
+"Bits of Town",
+"Look up. It’s always there."
+]
+},
+{
+"id": "g-truck",
+"price": 300,
+"hot": false,
+"secret": false,
+"special": false,
+"set": "s-machi",
+"zh": [
+"載高麗菜的小貨車",
+"街角碎片",
+"沒有它，就沒有高麗菜絲。"
+],
+"ja": [
+"キャベツの軽トラ",
+"まちのかけら",
+"とんかつ屋さんの命綱。"
+],
+"en": [
+"Kei Truck with Cabbages",
+"Bits of Town",
+"Every tonkatsu shop depends on it."
+]
+},
+{
+"id": "g-phone",
+"price": 300,
+"hot": false,
+"secret": false,
+"special": false,
+"set": "s-machi",
+"zh": [
+"綠色公共電話",
+"街角碎片",
+"還打得通。問題是你記得誰的號碼。"
+],
+"ja": [
+"みどりの公衆電話",
+"まちのかけら",
+"つながります。番号を覚えていれば。"
+],
+"en": [
+"Green Payphone",
+"Bits of Town",
+"It still works. Do you still know a number by heart?"
+]
+},
+{
+"id": "g-mdrink",
+"price": 400,
+"hot": false,
+"secret": false,
+"special": false,
+"set": "s-jihan",
+"zh": [
+"迷你飲料機",
+"迷你販賣機",
+"裡面一共 24 罐，有數過。"
+],
+"ja": [
+"ちいさい飲みもの自販機",
+"ちいさい自販機",
+"缶は24本。数えました。"
+],
+"en": [
+"Tiny Drink Machine",
+"Tiny Vending Machines",
+"24 cans inside. We counted."
+]
+},
+{
+"id": "g-mice",
+"price": 400,
+"hot": false,
+"secret": false,
+"special": false,
+"set": "s-jihan",
+"zh": [
+"迷你冰淇淋機",
+"迷你販賣機",
+"屋頂融化是設計，不是故障。"
+],
+"ja": [
+"ちいさいアイス自販機",
+"ちいさい自販機",
+"屋根はとけていますが、故障ではありません。"
+],
+"en": [
+"Tiny Ice Cream Machine",
+"Tiny Vending Machines",
+"The roof is melting on purpose."
+]
+},
+{
+"id": "g-mudon",
+"price": 400,
+"hot": false,
+"secret": false,
+"special": false,
+"set": "s-jihan",
+"zh": [
+"迷你烏龍麵機",
+"迷你販賣機",
+"碗很小，一根麵剛好。"
+],
+"ja": [
+"ちいさいうどん自販機",
+"ちいさい自販機",
+"どんぶりには、うどんが1本入ります。"
+],
+"en": [
+"Tiny Noodle Machine",
+"Tiny Vending Machines",
+"Each bowl holds exactly one noodle."
+]
+},
+{
+"id": "g-mgacha",
+"price": 400,
+"hot": false,
+"secret": false,
+"special": false,
+"set": "s-jihan",
+"zh": [
+"迷你扭蛋機",
+"迷你販賣機",
+"從扭蛋機轉出扭蛋機。裡面說不定還有。"
+],
+"ja": [
+"ちいさいガチャ",
+"ちいさい自販機",
+"ガチャからガチャ。中にも、まだあるかも。"
+],
+"en": [
+"Tiny Gacha",
+"Tiny Vending Machines",
+"A gacha from a gacha. There may be another one inside."
+]
+},
+{
+"id": "g-haru",
+"price": 300,
+"hot": false,
+"secret": false,
+"special": false,
+"set": "s-yuki",
+"zh": [
+"春天的雪人",
+"雪人的一年",
+"瘦了一點，但是看到櫻花了。"
+],
+"ja": [
+"春の雪だるま",
+"雪だるまの一年",
+"少しやせたけど、桜は見た。"
+],
+"en": [
+"Snowman in Spring",
+"A Snowman’s Year",
+"Lost some weight. Saw the blossoms."
+]
+},
+{
+"id": "g-natsu",
+"price": 300,
+"hot": false,
+"secret": false,
+"special": false,
+"set": "s-yuki",
+"zh": [
+"夏天的雪人",
+"雪人的一年",
+"他在。你看那頂帽子。"
+],
+"ja": [
+"夏の雪だるま",
+"雪だるまの一年",
+"います。帽子のところに。"
+],
+"en": [
+"Snowman in Summer",
+"A Snowman’s Year",
+"He’s here. That’s his hat."
+]
+},
+{
+"id": "g-aki",
+"price": 300,
+"hot": false,
+"secret": false,
+"special": false,
+"set": "s-yuki",
+"zh": [
+"秋天的雪人",
+"雪人的一年",
+"以為滿月是他的親戚。"
+],
+"ja": [
+"秋の雪だるま",
+"雪だるまの一年",
+"満月を、親戚だと思っている。"
+],
+"en": [
+"Snowman in Autumn",
+"A Snowman’s Year",
+"Thinks the full moon is a relative."
+]
+},
+{
+"id": "g-fuyu",
+"price": 300,
+"hot": false,
+"secret": false,
+"special": false,
+"set": "s-yuki",
+"zh": [
+"冬天的雪人",
+"雪人的一年",
+"本季主角，合照請排隊。"
+],
+"ja": [
+"冬の雪だるま",
+"雪だるまの一年",
+"いよいよ本番。写真は順番に。"
+],
+"en": [
+"Snowman in Winter",
+"A Snowman’s Year",
+"Peak season. Please queue for photos."
+]
+},
+{
+"id": "g-loaf",
+"price": 300,
+"hot": false,
+"secret": false,
+"special": false,
+"set": "s-neko",
+"zh": [
+"把手收好的貓",
+"機器底下的貓",
+"今天沒有要去哪裡。"
+],
+"ja": [
+"香箱ねこ",
+"自販機の下のねこ",
+"どこにも行く予定はない。"
+],
+"en": [
+"Loaf Cat",
+"Cats from Under the Machine",
+"Has no plans to go anywhere."
+]
+},
+{
+"id": "g-nobi",
+"price": 300,
+"hot": false,
+"secret": false,
+"special": false,
+"set": "s-neko",
+"zh": [
+"伸懶腰的貓",
+"機器底下的貓",
+"今天的工作結束了。"
+],
+"ja": [
+"のびねこ",
+"自販機の下のねこ",
+"本日の業務は終了しました。"
+],
+"en": [
+"Stretching Cat",
+"Cats from Under the Machine",
+"That’s work done for today."
+]
+},
+{
+"id": "g-coin",
+"price": 300,
+"hot": false,
+"secret": false,
+"special": false,
+"set": "s-neko",
+"zh": [
+"撿到一百圓的貓",
+"機器底下的貓",
+"原來零錢都是牠拿走的。"
+],
+"ja": [
+"100円ひろったねこ",
+"自販機の下のねこ",
+"小銭がなくなる理由。"
+],
+"en": [
+"Cat with ¥100",
+"Cats from Under the Machine",
+"So that’s where your change goes."
+]
+},
+{
+"id": "g-maru",
+"price": 300,
+"hot": false,
+"secret": false,
+"special": false,
+"set": "s-neko",
+"zh": [
+"捲成一圈的貓",
+"機器底下的貓",
+"頭在哪裡，請自己找。"
+],
+"ja": [
+"まるまりねこ",
+"自販機の下のねこ",
+"どこが頭かは、探してください。"
+],
+"en": [
+"Rolled-Up Cat",
+"Cats from Under the Machine",
+"The head is in there somewhere."
+]
+},
+{
+"id": "g-densha",
+"price": 400,
+"hot": false,
+"secret": false,
+"special": false,
+"set": "s-eki",
+"zh": [
+"一節車廂的電車",
+"月台上",
+"一小時一班，錯過就散步。"
+],
+"ja": [
+"一両電車",
+"駅のホームで",
+"1時間に1本。逃したら、歩く。"
+],
+"en": [
+"One-Car Train",
+"On the Platform",
+"One an hour. Miss it and you walk."
+]
+},
+{
+"id": "g-bento",
+"price": 400,
+"hot": false,
+"secret": false,
+"special": false,
+"set": "s-eki",
+"zh": [
+"鐵路便當",
+"月台上",
+"車還沒開就先打開，是一種禮儀。"
+],
+"ja": [
+"駅弁",
+"駅のホームで",
+"発車前にあけるのが礼儀。"
+],
+"en": [
+"Station Bento",
+"On the Platform",
+"It’s only polite to open it before the train leaves."
+]
+},
+{
+"id": "g-ekimei",
+"price": 400,
+"hot": false,
+"secret": false,
+"special": false,
+"set": "s-eki",
+"zh": [
+"站名牌",
+"月台上",
+"下一站：回家。"
+],
+"ja": [
+"駅名標",
+"駅のホームで",
+"つぎは、おうち。"
+],
+"en": [
+"Station Sign",
+"On the Platform",
+"Next stop: home."
+]
+},
+{
+"id": "g-kaisatsu",
+"price": 400,
+"hot": false,
+"secret": false,
+"special": false,
+"set": "s-eki",
+"zh": [
+"驗票口",
+"月台上",
+"關起來的那一下，全站都在看你。"
+],
+"ja": [
+"改札",
+"駅のホームで",
+"とじた瞬間、みんなが見る。"
+],
+"en": [
+"Ticket Gate",
+"On the Platform",
+"When it shuts, the whole station looks at you."
+]
+},
+{
+"id": "g-medama",
+"price": 300,
+"hot": false,
+"secret": false,
+"special": false,
+"set": "s-gohan",
+"zh": [
+"荷包蛋",
+"小小的飯",
+"醬油還是醬汁，要開家庭會議。"
+],
+"ja": [
+"目玉焼き",
+"ちいさいごはん",
+"しょうゆかソースか。家族会議です。"
+],
+"en": [
+"Fried Egg",
+"Tiny Meals",
+"Soy sauce or brown sauce? Families have split over less."
+]
+},
+{
+"id": "g-onigiri",
+"price": 300,
+"hot": false,
+"secret": false,
+"special": false,
+"set": "s-gohan",
+"zh": [
+"飯糰",
+"小小的飯",
+"包什麼料，咬了才知道。這個請不要咬。"
+],
+"ja": [
+"おにぎり",
+"ちいさいごはん",
+"具は食べてのお楽しみ。でも、これは食べないで。"
+],
+"en": [
+"Rice Ball",
+"Tiny Meals",
+"You only learn the filling by biting it. Please don’t bite it."
+]
+},
+{
+"id": "g-taiyaki",
+"price": 300,
+"hot": false,
+"secret": false,
+"special": false,
+"set": "s-gohan",
+"zh": [
+"鯛魚燒",
+"小小的飯",
+"從頭吃還是從尾巴吃，先想清楚。"
+],
+"ja": [
+"たい焼き",
+"ちいさいごはん",
+"頭からか、しっぽからか。"
+],
+"en": [
+"Taiyaki",
+"Tiny Meals",
+"Head first or tail first? Decide before you start."
+]
+},
+{
+"id": "g-float",
+"price": 300,
+"hot": false,
+"secret": false,
+"special": false,
+"set": "s-gohan",
+"zh": [
+"哈密瓜冰淇淋蘇打",
+"小小的飯",
+"那顆櫻桃，要留到什麼時候？"
+],
+"ja": [
+"クリームソーダ",
+"ちいさいごはん",
+"さくらんぼ、いつ食べる派ですか。"
+],
+"en": [
+"Melon Cream Soda",
+"Tiny Meals",
+"When do you eat the cherry?"
+]
+},
+{
+"id": "g-gasto",
+"price": 400,
+"hot": false,
+"secret": true,
+"special": false,
+"zh": [
+"小樽煤氣燈",
+"地方限定",
+"運河邊有 63 盞，這是第 64 盞。"
+],
+"ja": [
+"小樽のガス灯",
+"ご当地シークレット",
+"運河に63基。これは64基め。"
+],
+"en": [
+"Otaru Gas Lamp",
+"Only in this town",
+"There are 63 along the canal. This is the 64th."
+]
+},
+{
+"id": "g-tako",
+"price": 400,
+"hot": false,
+"secret": true,
+"special": false,
+"zh": [
+"章魚老闆",
+"地方限定",
+"他賣章魚燒。不要想太多。"
+],
+"ja": [
+"たこの大将",
+"ご当地シークレット",
+"たこ焼き屋です。深く考えないこと。"
+],
+"en": [
+"Chef Octopus",
+"Only in this town",
+"He runs a takoyaki stand. Don’t think about it."
+]
+},
+{
+"id": "g-kakashi",
+"price": 400,
+"hot": false,
+"secret": true,
+"special": false,
+"zh": [
+"稻田的稻草人",
+"地方限定",
+"上班風景很好，麻雀都是朋友。"
+],
+"ja": [
+"田んぼのかかし",
+"ご当地シークレット",
+"職場の景色は最高。すずめは友だち。"
+],
+"en": [
+"Rice Field Scarecrow",
+"Only in this town",
+"Great view from work. The sparrows are his friends."
+]
+},
+{
+"id": "g-fune",
+"price": 400,
+"hot": false,
+"secret": true,
+"special": false,
+"zh": [
+"運橘子的渡輪",
+"地方限定",
+"船上的橘子比乘客多。"
+],
+"ja": [
+"みかんの渡し船",
+"ご当地シークレット",
+"お客さんより、みかんが多い。"
+],
+"en": [
+"Mandarin Ferry",
+"Only in this town",
+"More mandarins than passengers."
+]
+},
+{
+"id": "g-air",
+"price": 400,
+"hot": false,
+"secret": true,
+"special": false,
+"zh": [
+"空氣",
+"隱藏款",
+"真的什麼都沒有。恭喜，很難轉到。"
+],
+"ja": [
+"空気",
+"シークレット",
+"ほんとうに、からっぽ。なかなか出ません。"
+],
+"en": [
+"Air",
+"Secret",
+"Truly empty. Congratulations, that’s a rare one."
+]
+},
+{
+"id": "g-kin",
+"price": 400,
+"hot": false,
+"secret": true,
+"special": false,
+"zh": [
+"金色招財貓",
+"隱藏款",
+"右手招財，左手招客人。"
+],
+"ja": [
+"金の招き猫",
+"シークレット",
+"右手はお金、左手はお客さん。"
+],
+"en": [
+"Golden Lucky Cat",
+"Secret",
+"Right paw for money, left paw for customers."
+]
+}
+],
+"omikuji": [
+{
+"id": "o-toshi-dai",
+"price": 100,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"大吉（新年）",
+"新年運勢",
+"想到什麼就去做，今年的紅燈都會等你。"
+],
+"ja": [
+"大吉（今年）",
+"今年の運",
+"思い立ったら動くこと。今年の信号は、だいたい青です。"
+],
+"en": [
+"Great luck (the year)",
+"The Year Ahead",
+"Do it the day you think of it. The lights are mostly green this year."
+]
+},
+{
+"id": "o-toshi-chu",
+"price": 100,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"中吉（新年）",
+"新年運勢",
+"慢一點沒關係，好事都排在後面。"
+],
+"ja": [
+"中吉（今年）",
+"今年の運",
+"ゆっくりでよし。いいことは、列のうしろにいます。"
+],
+"en": [
+"Good luck (the year)",
+"The Year Ahead",
+"Take your time. The good things are further back in the queue."
+]
+},
+{
+"id": "o-toshi-sho",
+"price": 100,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"小吉（新年）",
+"新年運勢",
+"每天有一件小事會很順利。"
+],
+"ja": [
+"小吉（今年）",
+"今年の運",
+"小さないいことが、毎日ひとつ。"
+],
+"en": [
+"Small luck (the year)",
+"The Year Ahead",
+"One small thing goes right every day."
+]
+},
+{
+"id": "o-toshi-kichi",
+"price": 100,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"吉（新年）",
+"新年運勢",
+"跟去年差不多，仔細想想那也不錯。"
+],
+"ja": [
+"吉（今年）",
+"今年の運",
+"去年とほぼ同じ。よく考えると、それは良いこと。"
+],
+"en": [
+"Luck (the year)",
+"The Year Ahead",
+"Much like last year. Think about it: that’s not bad at all."
+]
+},
+{
+"id": "o-toshi-sue",
+"price": 100,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"末吉（新年）",
+"新年運勢",
+"好運已經出門了，還在塞車。"
+],
+"ja": [
+"末吉（今年）",
+"今年の運",
+"運はもう出発しています。ただいま渋滞中。"
+],
+"en": [
+"Luck, later (the year)",
+"The Year Ahead",
+"Your luck has left the house. It’s stuck in traffic."
+]
+},
+{
+"id": "o-toshi-kyo",
+"price": 100,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"凶（新年）",
+"新年運勢",
+"壞的都在今天用完了，明天開始只會變好。"
+],
+"ja": [
+"凶（今年）",
+"今年の運",
+"悪い運は今日で使いきり。明日からは上がるだけ。"
+],
+"en": [
+"Bad luck (the year)",
+"The Year Ahead",
+"The bad luck runs out today. From tomorrow it only goes up."
+]
+},
+{
+"id": "o-koi-dai",
+"price": 100,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"大吉（戀愛）",
+"戀愛運勢",
+"你先說，對方也正好想說。"
+],
+"ja": [
+"大吉（恋）",
+"恋みくじ",
+"先に言うべし。相手も同じことを考えています。"
+],
+"en": [
+"Great luck (love)",
+"Love",
+"Say it first. They were about to say the same thing."
+]
+},
+{
+"id": "o-koi-chu",
+"price": 100,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"中吉（戀愛）",
+"戀愛運勢",
+"一起吃熱的東西，話會變多。"
+],
+"ja": [
+"中吉（恋）",
+"恋みくじ",
+"あたたかいものを一緒に。会話が増えます。"
+],
+"en": [
+"Good luck (love)",
+"Love",
+"Eat something hot together. You’ll talk more."
+]
+},
+{
+"id": "o-koi-sho",
+"price": 100,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"小吉（戀愛）",
+"戀愛運勢",
+"對方記得你上次說過的話。"
+],
+"ja": [
+"小吉（恋）",
+"恋みくじ",
+"このあいだの話を、ちゃんと覚えています。"
+],
+"en": [
+"Small luck (love)",
+"Love",
+"They remember what you said last time."
+]
+},
+{
+"id": "o-koi-kichi",
+"price": 100,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"吉（戀愛）",
+"戀愛運勢",
+"先喜歡自己選的飲料，其他的慢慢來。"
+],
+"ja": [
+"吉（恋）",
+"恋みくじ",
+"まずは自分の選んだ一本を好きになること。"
+],
+"en": [
+"Luck (love)",
+"Love",
+"Start by liking the drink you picked. The rest will follow."
+]
+},
+{
+"id": "o-koi-sue",
+"price": 100,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"末吉（戀愛）",
+"戀愛運勢",
+"現在是溫的，再等一下會變熱。"
+],
+"ja": [
+"末吉（恋）",
+"恋みくじ",
+"今はぬるめ。じきに、あったか〜い。"
+],
+"en": [
+"Luck, later (love)",
+"Love",
+"Lukewarm for now. Warming up soon."
+]
+},
+{
+"id": "o-koi-kyo",
+"price": 100,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"凶（戀愛）",
+"戀愛運勢",
+"今天不要告白，先去吃碗烏龍麵。"
+],
+"ja": [
+"凶（恋）",
+"恋みくじ",
+"今日は告白せず、うどんを食べるべし。"
+],
+"en": [
+"Bad luck (love)",
+"Love",
+"Don’t confess today. Go and eat a bowl of udon."
+]
+},
+{
+"id": "o-shigoto-dai",
+"price": 100,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"大吉（工作）",
+"工作運勢",
+"你今天說的話，明天會變成公司的決定。"
+],
+"ja": [
+"大吉（仕事）",
+"仕事みくじ",
+"今日の一言が、明日の会社の方針になります。"
+],
+"en": [
+"Great luck (work)",
+"Work",
+"What you say today is company policy tomorrow."
+]
+},
+{
+"id": "o-shigoto-chu",
+"price": 100,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"中吉（工作）",
+"工作運勢",
+"有人看到你的努力，只是他很忙。"
+],
+"ja": [
+"中吉（仕事）",
+"仕事みくじ",
+"見ている人はいます。ただ、忙しいだけ。"
+],
+"en": [
+"Good luck (work)",
+"Work",
+"Someone has noticed your work. They’re just busy."
+]
+},
+{
+"id": "o-shigoto-sho",
+"price": 100,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"小吉（工作）",
+"工作運勢",
+"準時下班一次，世界不會停。"
+],
+"ja": [
+"小吉（仕事）",
+"仕事みくじ",
+"一度、定時で帰ってみること。世界は止まりません。"
+],
+"en": [
+"Small luck (work)",
+"Work",
+"Leave on time, once. The world will keep going."
+]
+},
+{
+"id": "o-shigoto-kichi",
+"price": 100,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"吉（工作）",
+"工作運勢",
+"先做最不想做的那件，剩下都是甜點。"
+],
+"ja": [
+"吉（仕事）",
+"仕事みくじ",
+"いちばん嫌な仕事を先に。あとはデザートです。"
+],
+"en": [
+"Luck (work)",
+"Work",
+"Do the worst job first. The rest is dessert."
+]
+},
+{
+"id": "o-shigoto-sue",
+"price": 100,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"末吉（工作）",
+"工作運勢",
+"成果會晚點到，已經在配送中了。"
+],
+"ja": [
+"末吉（仕事）",
+"仕事みくじ",
+"成果は配達中。もう少しお待ちください。"
+],
+"en": [
+"Luck, later (work)",
+"Work",
+"Your results are out for delivery."
+]
+},
+{
+"id": "o-shigoto-kyo",
+"price": 100,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"凶（工作）",
+"工作運勢",
+"今天先存檔，再存一次。"
+],
+"ja": [
+"凶（仕事）",
+"仕事みくじ",
+"今日はまず保存。念のため、もう一度保存。"
+],
+"en": [
+"Bad luck (work)",
+"Work",
+"Save your work today. Then save it again."
+]
+},
+{
+"id": "o-neko-dai",
+"price": 100,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"大吉（貓的）",
+"貓的運勢",
+"紙箱很合身，陽光也剛好。"
+],
+"ja": [
+"大吉（ねこ）",
+"ねこみくじ",
+"箱はぴったり、日差しもちょうどよし。"
+],
+"en": [
+"Great luck (cat)",
+"Cat Fortune",
+"The box fits and the sun is just right."
+]
+},
+{
+"id": "o-neko-chu",
+"price": 100,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"中吉（貓的）",
+"貓的運勢",
+"有人會幫你開門，可是你不一定要出去。"
+],
+"ja": [
+"中吉（ねこ）",
+"ねこみくじ",
+"扉は開けてもらえます。出るとは、言っていませんが。"
+],
+"en": [
+"Good luck (cat)",
+"Cat Fortune",
+"Someone will open the door for you. You don’t have to go through it."
+]
+},
+{
+"id": "o-neko-sho",
+"price": 100,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"小吉（貓的）",
+"貓的運勢",
+"今天推下去的杯子是空的。"
+],
+"ja": [
+"小吉（ねこ）",
+"ねこみくじ",
+"きょう落としたコップは、からでした。"
+],
+"en": [
+"Small luck (cat)",
+"Cat Fortune",
+"The cup you push off the table today is empty."
+]
+},
+{
+"id": "o-neko-kichi",
+"price": 100,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"吉（貓的）",
+"貓的運勢",
+"什麼都沒做，還是被說可愛。"
+],
+"ja": [
+"吉（ねこ）",
+"ねこみくじ",
+"何もしていないのに、かわいいと言われます。"
+],
+"en": [
+"Luck (cat)",
+"Cat Fortune",
+"You did nothing and got called cute."
+]
+},
+{
+"id": "o-neko-sue",
+"price": 100,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"末吉（貓的）",
+"貓的運勢",
+"紅點會再出現，先保留體力。"
+],
+"ja": [
+"末吉（ねこ）",
+"ねこみくじ",
+"赤い点は、また出ます。体力を残すこと。"
+],
+"en": [
+"Luck, later (cat)",
+"Cat Fortune",
+"The red dot will come back. Save your energy."
+]
+},
+{
+"id": "o-neko-kyo",
+"price": 100,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"凶（貓的）",
+"貓的運勢",
+"今天要洗澡，快躲。"
+],
+"ja": [
+"凶（ねこ）",
+"ねこみくじ",
+"きょうはお風呂の日。隠れるべし。"
+],
+"en": [
+"Bad luck (cat)",
+"Cat Fortune",
+"It’s bath day. Hide."
+]
+},
+{
+"id": "o-dd",
+"price": 100,
+"hot": false,
+"secret": true,
+"special": false,
+"zh": [
+"大大吉",
+"隱藏籤",
+"機器自己也嚇了一跳。去買彩券之前，先請朋友喝一罐。"
+],
+"ja": [
+"大大吉",
+"かくれみくじ",
+"自販機も驚いています。まずは友だちに、一本おごるべし。"
+],
+"en": [
+"Absurd luck",
+"Hidden slip",
+"The machine is as surprised as you are. Buy a friend a drink first."
+]
+},
+{
+"id": "o-nil",
+"price": 100,
+"hot": false,
+"secret": true,
+"special": false,
+"zh": [
+"白紙",
+"隱藏籤",
+"什麼都沒印。還沒決定，所以你可以自己寫。"
+],
+"ja": [
+"白紙",
+"かくれみくじ",
+"何も書かれていません。まだ決まっていないので、ご自分でどうぞ。"
+],
+"en": [
+"Blank",
+"Hidden slip",
+"Nothing was printed. It hasn’t been decided, so write your own."
+]
+}
+],
+"gacha_sets": [
+{
+"id": "s-machi",
+"price": 300,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"街角碎片",
+"街角小物",
+"每天經過，從來沒有好好看過。"
+],
+"ja": [
+"まちのかけら",
+"街角ミニチュア",
+"毎日通るのに、ちゃんと見たことがない。"
+],
+"en": [
+"Bits of Town",
+"Street miniatures",
+"You pass them every day and never really look."
+]
+},
+{
+"id": "s-jihan",
+"price": 400,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"迷你販賣機",
+"機器模型",
+"這個街角的機器，縮小給你。"
+],
+"ja": [
+"ちいさい自販機",
+"自販機ミニチュア",
+"このかどの自販機を、てのひらに。"
+],
+"en": [
+"Tiny Vending Machines",
+"Machine miniatures",
+"The machines on this corner, pocket size."
+]
+},
+{
+"id": "s-yuki",
+"price": 300,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"雪人的一年",
+"四季雪人",
+"他一年只上班三個月。"
+],
+"ja": [
+"雪だるまの一年",
+"四季フィギュア",
+"働くのは、一年のうち三か月。"
+],
+"en": [
+"A Snowman’s Year",
+"Four seasons",
+"He only works three months a year."
+]
+},
+{
+"id": "s-neko",
+"price": 300,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"機器底下的貓",
+"貓",
+"眼睛的主人，終於現身。"
+],
+"ja": [
+"自販機の下のねこ",
+"ねこ",
+"あの目の持ち主、ついに登場。"
+],
+"en": [
+"Cats from Under the Machine",
+"Cats",
+"The owners of those eyes, revealed at last."
+]
+},
+{
+"id": "s-eki",
+"price": 400,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"月台上",
+"車站小物",
+"請站在黃線後面轉。"
+],
+"ja": [
+"駅のホームで",
+"駅ミニチュア",
+"黄色い線の内側で、お回しください。"
+],
+"en": [
+"On the Platform",
+"Station miniatures",
+"Please turn the knob from behind the yellow line."
+]
+},
+{
+"id": "s-gohan",
+"price": 300,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"小小的飯",
+"食物模型",
+"看了會餓，不能吃。"
+],
+"ja": [
+"ちいさいごはん",
+"食品サンプル",
+"おなかはすくけど、食べられません。"
+],
+"en": [
+"Tiny Meals",
+"Fake food",
+"Makes you hungry. Not edible."
+]
+}
+],
+"omikuji_sets": [
+{
+"id": "t-toshi",
+"price": 100,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"新年運勢",
+"今年會怎樣",
+"這一年大概是這樣。"
+],
+"ja": [
+"今年の運",
+"新年みくじ",
+"この一年、だいたいこんな感じ。"
+],
+"en": [
+"The Year Ahead",
+"New Year fortune",
+"Roughly how this year is going to go."
+]
+},
+{
+"id": "t-koi",
+"price": 100,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"戀愛運勢",
+"那個人怎麼想",
+"他也在看手機，只是沒說。"
+],
+"ja": [
+"恋みくじ",
+"恋愛運",
+"あの人も、スマホを見ています。"
+],
+"en": [
+"Love",
+"Love fortune",
+"They’re looking at their phone too."
+]
+},
+{
+"id": "t-shigoto",
+"price": 100,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"工作運勢",
+"上班、上學、考試",
+"神明也在上班，而且全年無休。"
+],
+"ja": [
+"仕事みくじ",
+"仕事・勉強運",
+"神さまも、年中無休です。"
+],
+"en": [
+"Work",
+"Work and study fortune",
+"The gods work every day of the year too."
+]
+},
+{
+"id": "t-neko",
+"price": 100,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"貓的運勢",
+"由貓決定",
+"貓說的不一定準，但一定有理由。"
+],
+"ja": [
+"ねこみくじ",
+"ねこが決めた運",
+"当たるとは言っていません。ねこなので。"
+],
+"en": [
+"Cat Fortune",
+"Decided by a cat",
+"Not always right. Always sure of itself."
+]
+}
+]
+}

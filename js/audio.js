@@ -42,6 +42,32 @@ export class Sound {
   found() { [988, 1319].forEach((f, i) => this.tone(f, .5, .05, { when: i * .08, wet: .4 })); this.metal(2700, .25, .04, .02); }
   fresh() { [659, 784, 988, 1319].forEach((f, i) => this.tone(f, .6, .045, { type: 'triangle', when: i * .07, wet: .6 })); }
   meow() { this.tone(620, .16, .07, { type: 'sawtooth', to: 930, wet: .3, atk: .04 }); this.tone(930, .34, .07, { type: 'sawtooth', to: 540, when: .15, wet: .3, atk: .02 }); }
+  rip() { for (let i = 0; i < 7; i++) this.burst(3000 + Math.random() * 2600, .8, .06, .16, 'highpass', i * .045); this.burst(1800, .7, .3, .1, 'bandpass', .3, .5); }
+  munch(soft) { if (!soft) { this.burst(2600, 1.2, .05, .34); this.burst(1500, 1.6, .07, .26, 'bandpass', .05); } for (let i = 0; i < 3; i++) this.burst(soft ? 520 : 1100, 1.4, .08, soft ? .1 : .09, 'bandpass', .16 + i * .15, .7); }
+  /** A proper slurp, wobbling all the way up. */
+  zuzu(long) { const n = long ? 9 : 7; for (let i = 0; i < n; i++) { this.burst(900 + i * 190, 2.2, .1, .17 + (i % 2) * .08, 'bandpass', i * .085, 1.35, .05); this.burst(300 + i * 40, 3, .07, .1, 'bandpass', i * .085 + .03); } this.burst(2600, 1.4, .12, .18, 'bandpass', n * .085, 1.8); }
+  boil(d) { for (let i = 0; i < d * 11; i++) this.tone(130 + Math.random() * 190, .09, .06, { when: Math.random() * d, to: 260 + Math.random() * 260, wet: .1 }); this.burst(480, .6, d, .07, 'lowpass'); }
+  motor(d) { this.tone(70, d, .16, { type: 'sawtooth', to: 190, wet: .05, atk: .3 }); this.burst(620, 1, d, .16, 'bandpass', 0, 2.2); }
+  pour(d) { this.burst(1500, .8, d, .15, 'bandpass', 0, .55, .1); for (let i = 0; i < d * 9; i++) this.tone(420 + Math.random() * 500, .05, .03, { when: Math.random() * d, to: 700 + Math.random() * 500 }); }
+  chin() { this.metal(2093, 1.1, .11); this.metal(2093, .8, .05, .16); }
+  /** The knob: a ratchet, then the heavy half-turn everybody knows. */
+  ratchet(big) { this.burst(big ? 900 : 2200, 2.4, big ? .07 : .025, big ? .5 : .2); if (big) { this.burst(320, 1.4, .1, .4, 'bandpass', .02, .7); this.metal(620, .12, .03, .02); } }
+  rattle() { for (let i = 0; i < 6; i++) this.burst(700 + Math.random() * 700, 3, .04, .16, 'bandpass', i * .05 + Math.random() * .02); }
+  koron() { [0, .19, .32, .41, .47].forEach((t, i) => { this.burst(820 - i * 40, 4, .05, .34 / (1 + i * .6), 'bandpass', t); this.tone(430 - i * 12, .07, .1 / (1 + i * .7), { when: t, to: 300 }); }); }
+  creak(i) { this.tone(240 + i * 60, .2, .06, { type: 'sawtooth', to: 380 + i * 90, wet: .1, atk: .05 }); }
+  pop() { this.tone(300, .1, .3, { to: 1150, wet: .15 }); this.burst(1700, 1, .06, .4); this.burst(4200, .8, .3, .1, 'highpass', .03); }
+  squeak() { this.tone(880, .12, .07, { to: 1500, wet: .15, atk: .02 }); this.tone(1500, .16, .06, { to: 900, when: .12, wet: .15 }); }
+  horn() { for (const [f, w, d] of [[370, 0, .28], [466, 0, .28], [370, .36, .6], [466, .36, .6]]) this.tone(f, d, .05, { type: 'sawtooth', when: w, wet: .4, atk: .03 }); }
+  ring() { for (let i = 0; i < 14; i++) this.metal(i % 2 ? 1240 : 1480, .09, .035, i * .055); }
+  chime() { [1047, 1319, 1568, 2093].forEach((f, i) => this.tone(f, .7, .045, { when: i * .07, wet: .5 })); }
+  /** Two hands, a shrine bell, and a very short festival. */
+  clap() { this.burst(1500, .9, .05, .7, 'bandpass', 0, .8, .35); this.burst(2900, 1.2, .03, .4, 'highpass', .004, 1, .25); }
+  bell() { for (let i = 0; i < 7; i++) this.metal(1050 + Math.random() * 380, .16, .035, i * .07 + Math.random() * .03); }
+  drum(w = 0, g = .5) { this.tone(118, .34, g, { when: w, to: 62, wet: .25 }); this.burst(240, .8, .06, g * .5, 'lowpass', w); }
+  matsuri() { const n = [880, 988, 1175, 988, 880, 784, 880, 1175, 1319, 1175, 988, 1175, 880, 784, 659, 784, 880]; n.forEach((f, i) => { this.tone(f, .2, .05, { type: 'triangle', when: .3 + i * .21, wet: .45, atk: .02 }); this.tone(f * 2, .12, .012, { when: .3 + i * .21, wet: .4 }); }); for (let i = 0; i < 10; i++) this.drum(.3 + i * .42, i % 2 ? .16 : .3); for (let i = 0; i < 9; i++) this.metal(2400, .08, .02, .51 + i * .42); }
+  paper(d = 1) { for (let i = 0; i < d * 16; i++) this.burst(3400 + Math.random() * 2600, .9, .05, .05 + Math.random() * .06, 'highpass', i / 16); }
+  roll(d = 1) { for (let i = 0; i < d * 17; i++) this.drum(i / 17, .05 + i / (d * 17) * .16); }
+  caw() { for (const w of [0, .42]) { this.tone(620, .28, .07, { type: 'sawtooth', to: 430, when: w, wet: .5, atk: .03 }); this.burst(1300, 2, .26, .1, 'bandpass', w, .7, .4); } }
   shutter() { this.burst(4200, 2, .03, .26); this.burst(2300, 2, .05, .2, 'bandpass', .08); }
   swap() { for (let i = 0; i < 14; i++) this.burst(900 + Math.random() * 900, 3, .03, .12, 'bandpass', i * .045); this.jingle(); }
   ui() { this.tone(880, .04, .02, { type: 'triangle', wet: 0 }); }

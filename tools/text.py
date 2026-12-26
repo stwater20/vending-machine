@@ -1,5 +1,7 @@
 """Every word on the page. Order in each list: Chinese (Taiwan), Japanese, English."""
 NAME = ['販賣機模擬器', '自販機シミュレーター', 'Vending Machine Simulator']
+SHORT = ['飲料', '飲みもの', 'Drinks']
+BLURB = ['54 款原創飲料，還能做一罐印著自己名字的。', 'オリジナル飲料54種類。名前入りの缶もつくれます。', '54 original drinks, and you can put your name on a can.']
 H1 = ['販賣機<br>模擬器', '自販機<br>シミュレーター', 'Vending Machine Simulator']
 TITLE = ['販賣機模擬器｜投幣買一罐日本飲料，打開瀏覽器就能玩', '自販機シミュレーター｜ブラウザで小銭を入れて、1本買う', 'Vending Machine Simulator | Buy a drink from a Japanese vending machine in your browser']
 DESC = ['投幣、按鈕，喀咚一聲。小樽雪夜、大阪雨巷、阿蘇盛夏、瀨戶內黃昏，四個地方的日本自動販賣機，54 款原創飲料，還能把一罐連同一句話寄給朋友。免費，不用下載。', 'お金を入れて、ボタンを押すと、ガコン。小樽の雪、大阪の雨、阿蘇の夏、瀬戸内の夕暮れに立つ自動販売機のシミュレーター。オリジナル飲料54種類。1本おごるリンクも送れます。無料、ダウンロード不要。', 'Drop in a coin, press a button, clunk. A Japanese vending machine you can visit in snowy Otaru, rainy Osaka, summer in Aso and dusk by the Seto Inland Sea. 54 original drinks, and you can send one to a friend. Free, nothing to install.']
@@ -61,3 +63,9 @@ BY = ['由 <a href="https://sectools.tw/tools/">SecTools.tw</a> 製作', '制作
 SRCCODE = ['原始碼', 'ソースコード', 'Source code']
 MORESITES = ['更多小網站', 'ほかの小さなサイト', 'More small sites']
 N404 = (['這個巷口沒有販賣機', 'この角に自販機はありません', 'No machine on this corner'], ['可能是轉錯彎了。', '曲がる角をまちがえたのかもしれません。', 'Looks like a wrong turn.'], ['回到那台機器', '自販機へ戻る', 'Back to the machine'])
+
+def SHELVES(D):
+    plain = [d for d in D if not d['secret'] and not d['special']]
+    return [(*SHELF_A, plain[:23] + [d for d in D if d['special']]), (*SHELF_B, plain[23:])]
+OTHERS_H = ['同一個巷口的其他機器', '同じ角にある、ほかの自販機', 'Other machines on this corner']
+OTHERS_P = ['零錢通用，換一台不用重新找錢。', '小銭はどの自販機でも使えます。', 'Your coins work in all of them.']
