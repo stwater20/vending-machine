@@ -36,7 +36,7 @@ FACTS = [
 FAQ = [
     (['真的要等 25 秒嗎？', '本当に25秒待つのですか？', 'Do I really have to wait 25 seconds?'], ['大約 7 秒就好。數字從 25 開始跳，但我們動了一點手腳。', '7秒ほどです。数字は25から減りますが、少しだけ早回しにしてあります。', 'About seven. The numbers start at 25, but we’ve sped the clock up a little.']),
     (['碗底的中獎機率是多少？', '「当」が出る確率は？', 'What are the odds of winning?'], ['大約七碗裡面有一碗。連續十次沒中的話，第十一次一定會中。', 'だいたい7杯に1杯です。10回続けてはずれたら、11回目は必ず当たります。', 'About one bowl in seven. If you miss ten times in a row, the eleventh always wins.']),
-    (['要花真的錢嗎？', '本当のお金はかかりますか？', 'Does it cost real money?'], ['不用。投的是遊戲裡的零錢，跟飲料機、扭蛋機共用，花完了去機器底下找就有。', 'かかりません。使うのはゲームの中の小銭で、飲みものやガチャの自販機と共通です。なくなったら自販機の下へ。', 'No. The coins only exist in the game and work in all the machines. When you run out, look underneath.']),
+    (['要花真的錢嗎？', '本当のお金はかかりますか？', 'Does it cost real money?'], ['不用。投的是遊戲裡的零錢，跟飲料機、扭蛋機共用，花完了去機器底下找，或逛逛 SecTools.tw 的其他小網站，回來就有。', 'かかりません。使うのはゲームの中の小銭で、飲みものやガチャの自販機と共通です。なくなったら自販機の下をのぞくか、SecTools.tw のほかのサイトを見て戻ると増えています。', 'No. The coins only exist in the game and work in all the machines. When you run out, look underneath, or visit another SecTools.tw site and come back.']),
     (['這是哪一台真的機器嗎？', '実在する自販機ですか？', 'Is this a real machine?'], ['不是。外觀參考了昭和年代的復古自動販賣機，但名字、菜單和招牌都是自己畫的。', 'いいえ。昭和のレトロ自販機を参考にしていますが、名前もお品書きも看板も、すべてオリジナルです。', 'No. It borrows the feel of the old roadside machines, but the name, menu and sign are all original.']),
     (['手機可以玩嗎？', 'スマートフォンで遊べますか？', 'Does it work on a phone?'], ['可以，用手機瀏覽器打開就能玩，不用下載，也不用註冊。', '遊べます。ブラウザで開くだけで、ダウンロードも登録もいりません。', 'Yes. Open it in your phone’s browser. Nothing to install, nothing to sign up for.']),
 ]

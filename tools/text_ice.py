@@ -34,7 +34,7 @@ FACTS = [
     (['第 1 台', '1号機', 'No. 1'], ['第一台放在保齡球館', '最初はボウリング場だった', 'The first one stood in a bowling alley'], ['1985 年，新宿的一間保齡球館。現在全日本 47 個都道府縣都找得到。', '1985年、新宿のボウリング場。いまは47都道府県すべてにあります。', 'It was a bowling alley in Shinjuku, in 1985. Now there are machines in all 47 prefectures.'], 'ウォーカープラス', 'https://www.walkerplus.com/article/1147639/'),
 ]
 FAQ = [
-    (['要花真的錢嗎？', '本当のお金はかかりますか？', 'Does it cost real money?'], ['不用。投的是遊戲裡的零錢，每天會多給你一些，花完了去機器底下找就有。', 'かかりません。使うのはゲームの中の小銭です。毎日少しもらえて、なくなったら自販機の下で見つかります。', 'No. The coins only exist in the game. You get a few more each day, and there are always some under the machine.']),
+    (['要花真的錢嗎？', '本当のお金はかかりますか？', 'Does it cost real money?'], ['不用。投的是遊戲裡的零錢，每天會多給你一些，花完了去機器底下找，或逛逛 SecTools.tw 的其他小網站，回來就有。', 'かかりません。使うのはゲームの中の小銭です。毎日少しもらえて、なくなったら自販機の下をのぞくか、SecTools.tw のほかのサイトを見て戻ると増えています。', 'No. The coins only exist in the game. You get a few more each day, there are always some under the machine, and visiting another SecTools.tw site earns you more.']),
     (['中獎的機率是多少？', '当たりの確率は？', 'What are the odds of winning?'], ['大約七支裡面有一支。連續十次沒中的話，第十一次一定會中。', 'だいたい7本に1本です。10回続けてはずれたら、11回目は必ず当たります。', 'About one in seven. If you miss ten times in a row, the eleventh always wins.']),
     (['冰會融化嗎？', 'アイスは溶けますか？', 'Will it melt?'], ['不會，慢慢吃。機器的屋頂倒是已經融化一半了。', '溶けません。ゆっくりどうぞ。自販機の屋根は、もう半分溶けていますが。', 'No, take your time. The roof of the machine is already half melted, though.']),
     (['這些冰真的有在賣嗎？', '実際に売っているアイスですか？', 'Are these real ice creams?'], ['沒有，名字、包裝和口味都是編的。這台機器跟任何一家冰淇淋公司都沒有關係。', 'いいえ。名前も袋も味も、すべて架空です。実在のメーカーとは関係ありません。', 'No. The names, wrappers and flavours are made up, and this machine has nothing to do with any real ice cream company.']),

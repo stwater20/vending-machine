@@ -9,6 +9,7 @@ import { Sound } from './audio.js';
 import { coinMesh, Puffs, COIN_FONTS } from './fx.js';
 import { UI, $, nameOf, noteOf } from './ui.js';
 import { store, save, purse, choose, coinsFor, today, seedOf } from './store.js';
+import { siteOf, leave, collect as paid } from './errands.js';
 import { encode, decode } from './gift.js';
 import { s, cap, L, words } from './i18n.js';
 import { postcard } from './card.js';
@@ -63,6 +64,17 @@ async function pay(need) {
 async function change() {
   if (!store.credit || busy) return; busy = true; M.leverDown = true; snd.clack(); await V.wait(.22); M.leverDown = false; const list = coinsFor(store.credit); store.credit = 0; money(); snd.change(list.length); M.coinFlap = .8;
   await Promise.all(list.map(async (v, i) => { await V.wait(.25 + i * .09); const o = coinMesh(v); V.scene.add(o); const el = $(`.coin[data-v="${v}"]`)?.getBoundingClientRect(), cr = cv.getBoundingClientRect(), b = el ? V.at(el.left + el.width / 2 - cr.left, el.top + el.height / 2 - cr.top, 60) : v3(40, 0, 80), a = M.at.cup.clone().add(v3((rnd() - .5) * 6, 0, 0)); await V.tween(.5, (e) => { o.position.lerpVectors(a, b, e); o.position.z += Math.sin(e * Math.PI) * 14; o.rotation.set(e * 5, e * 7, 0); }, ease.inOut); o.removeFromParent(); store.money[v]++; ui.purse(store.credit); })); busy = false; money();
+}
+
+/* ---------- pocket money ---------- */
+/** Paid on the way back in: a link to one of the other sites was followed, and now this page is in front again. */
+function payday() {
+  if (document.hidden || !ui) return; const n = paid(); if (!n) return; ui.purse(store.credit); if (mode === 'buy') show(); snd.change(Math.min(9, Math.ceil(n / 100))); ui.toast(s('earned', { n }), 3600);
+  if (ui.dlg.open && ui.dlg.classList.contains('errands')) { const b = $('.body', ui.dlg), y = b.scrollTop; ui.errands(); $('.body', ui.dlg).scrollTop = y; }
+}
+function errands() {
+  const out = (e) => { if (e.type === 'auxclick' && e.button !== 1) return; const h = siteOf(e.target.closest?.('a[href]')); if (h && leave(h)) setTimeout(() => { if (document.hasFocus()) payday(); }, 1500); };
+  addEventListener('click', out); addEventListener('auxclick', out); document.addEventListener('visibilitychange', payday); addEventListener('focus', payday); addEventListener('pageshow', payday); payday();
 }
 
 /* ---------- choosing and buying ---------- */
@@ -222,13 +234,13 @@ async function boot() {
   const q0 = new URLSearchParams(location.search), touch = matchMedia('(pointer: coarse)').matches, q = q0.has('q') ? clamp(+q0.get('q') | 0, 0, 2) : touch ? ((navigator.deviceMemory || 4) < 4 || (navigator.hardwareConcurrency || 4) < 6 ? 0 : 1) : (navigator.hardwareConcurrency || 8) < 6 ? 1 : 2;
   K = await kindOf($stage.dataset.kind); words(K.words); const ex = {}; for (const o of [K.fonts, PLACE_FONTS, COIN_FONTS]) for (const k in o) ex[k] = (ex[k] || '') + o[k]; ex.dela = (ex.dela || '') + ($stage.dataset.ink || ''); ex.dot = (ex.dot || '') + '特注缶できましたいつものどうぞ産地直送はいり調整中です' + PLACES.map((p) => JSON.stringify(p.say)).join('') + JSON.stringify(K.idle || ''); gift = decode(K, history.state?.g || location.hash); const list = [...(K.draws || [])]; if (gift?.drink.custom && K.draws) list.push(gift.drink);
   const fonts = loadFonts(list, ex, 5000); V = new View(cv, q); makeStudio(V.r); await fonts;
-  ui = new UI({ ask: () => { cue = 99; M.wave = 0; snd.tick(); }, sound, album: () => { snd.ui(); ui.album(); }, place: visit, kind: swap, change, coin, under: look, shelf, make, toss, pay, buy: () => buy(), gift: () => { snd.ui(); ui.gift(hold.d, linkFor); hold.given = true; back(); }, photo, again: home, focus: (i) => { if (mode === 'buy') select(i); }, key: async (i) => { if (mode === 'hero') await begin(); if (mode !== 'buy') return; select(i); const n = need(M.list[i]); if (n) await pay(n); buy(i); } });
+  ui = new UI({ ask: () => { cue = 99; M.wave = 0; snd.tick(); }, sound, album: () => { snd.ui(); ui.album(); }, errands: () => { snd.ui(); ui.errands(); }, place: visit, kind: swap, change, coin, under: look, shelf, make, toss, pay, buy: () => buy(), gift: () => { snd.ui(); ui.gift(hold.d, linkFor); hold.given = true; back(); }, photo, again: home, focus: (i) => { if (mode === 'buy') select(i); }, key: async (i) => { if (mode === 'hero') await begin(); if (mode !== 'buy') return; select(i); const n = need(M.list[i]); if (n) await pay(n); buy(i); } });
   dress(K); W = new World(V.r, V.scene, q, M, V.post); W.bin.userData.label(K.bin); W.bin.visible = !M.mate; puffs = new Puffs(V.scene); V.pre = (c, h) => W.pre(c, h); V.hooks.push(step); M.credit = store.credit; M.free = store.free; snd.on = !store.muted;
   // The page picked a place before the machine had loaded.
   V.resize(cv.clientWidth, cv.clientHeight); ui.mode('hero'); arrive(gift ? gift.place : Math.max(0, PLACES.findIndex((p) => p.id === $stage.dataset.place))); tagDay(); ui.slots(M.list); ui.idle(0); ui.count(); layout(); V.go(shots.hero(), 0);
   if (store.day !== today()) { if (store.day) { store.money[100] += 5; store.money[500] += 1; setTimeout(() => ui.toast(s('bonus', { n: 1000 })), 1800); } store.day = today(); } ui.purse(store.credit); save();
   if (gift) { $stage.classList.add('gifted'); $('#hero h1').textContent = gift.from ? s('got', { f: gift.from }) : s('gotAnon'); const l = $('#hero .lead'); l.textContent = gift.msg || nameOf(gift.drink); if (gift.to) $('#hero .kick').textContent = s('dear', { t: gift.to }); $('#start span').textContent = s('gotGo'); layout(); V.go(shots.hero(), 0); }
-  hands(); links(); addEventListener('popstate', () => { const id = here(); if (id !== K.id) swap(id, false); }); $('#start').addEventListener('click', begin); $stage.addEventListener('pointerdown', () => { if (!snd.ctx && mode !== 'hero') snd.start(); });
+  hands(); links(); errands(); addEventListener('popstate', () => { const id = here(); if (id !== K.id) swap(id, false); }); $('#start').addEventListener('click', begin); $stage.addEventListener('pointerdown', () => { if (!snd.ctx && mode !== 'hero') snd.start(); });
   let rs; new ResizeObserver(() => { clearTimeout(rs); rs = setTimeout(() => { if (!cv.clientWidth) return; V.shot = null; V.resize(cv.clientWidth, cv.clientHeight); layout(); V.go(shotOf(mode), 0); }, 60); }).observe(cv); let ph = 0; new ResizeObserver(() => { const n = ui.panel.offsetHeight; if (Math.abs(n - ph) > 3 && portrait() && mode !== 'hero') { ph = n; layout(); V.go(shotOf(mode), .5); } }).observe(ui.panel);
   new IntersectionObserver(([e]) => { V.on = e.isIntersecting; if (snd.ctx) snd.hold(!V.on || document.hidden); }, { threshold: .02 }).observe(cv); document.addEventListener('visibilitychange', () => { if (snd.ctx) snd.hold(document.hidden || !V.on); }); addEventListener('hashchange', () => { if (decode(K, location.hash)) location.reload(); });
   // The photo stays up until the first real frame is on the canvas, then one dissolves into the other.

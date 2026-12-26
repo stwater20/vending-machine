@@ -49,7 +49,7 @@ FACTS = [
 SRC = ['來源：', '出典：', 'Source: ']
 FAQ_H = ['常見問題', 'よくある質問', 'Questions']
 FAQ = [
-    (['要花真的錢嗎？', '本当のお金はかかりますか？', 'Does it cost real money?'], ['不用。投的是遊戲裡的零錢，每天會多給你一些，花完了去機器底下找就有。', 'かかりません。使うのはゲームの中の小銭です。毎日少しもらえて、なくなったら自販機の下で見つかります。', 'No. The coins only exist in the game. You get a few more each day, and there are always some under the machine.']),
+    (['要花真的錢嗎？', '本当のお金はかかりますか？', 'Does it cost real money?'], ['不用。投的是遊戲裡的零錢，每天會多給你一些，花完了去機器底下找，或逛逛 SecTools.tw 的其他小網站，回來就有。', 'かかりません。使うのはゲームの中の小銭です。毎日少しもらえて、なくなったら自販機の下をのぞくか、SecTools.tw のほかのサイトを見て戻ると増えています。', 'No. The coins only exist in the game. You get a few more each day, there are always some under the machine, and visiting another SecTools.tw site earns you more.']),
     (['手機可以玩嗎？', 'スマートフォンで遊べますか？', 'Does it work on a phone?'], ['可以，用手機瀏覽器打開就能玩，不用下載。跑不動的時候，畫面會自動降低解析度。', '遊べます。ブラウザで開くだけで、ダウンロードはいりません。重いときは自動で解像度を下げます。', 'Yes. Open it in your phone’s browser, nothing to install. If your phone struggles, the picture gets a little softer to keep up.']),
     (['請朋友喝的那句話，會存在哪裡？', '友だちへのメッセージは、どこに保存されますか？', 'Where does my message to a friend go?'], ['全部寫在連結裡。這個網站沒有資料庫，不會存下來。拿到連結的人都打得開，太私密的話還是當面講。', 'すべてリンクの中に入っています。このサイトにはデータベースがなく、保存もしません。リンクを知っていればだれでも開けるので、大事な話は直接どうぞ。', 'It’s written into the link itself. This site has no database and keeps no copy. Anyone who has the link can open it, so keep the really private things for in person.']),
     (['這些飲料真的有在賣嗎？', '実際に売っている飲みものですか？', 'Are these real drinks?'], ['沒有，名字、標籤和成分都是編的。地名是真的，但那個巷口沒有這台機器。', 'いいえ。名前もラベルも原材料も、すべて架空です。町は実在しますが、そこにこの自販機はありません。', 'No. The names, labels and ingredients are all made up. The towns are real, but this machine isn’t in any of them.']),

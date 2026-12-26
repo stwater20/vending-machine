@@ -1,6 +1,7 @@
 // The paper parts: price tag, coin tray, small dialogs. Everything typed by a person goes through textContent.
 import { s, L } from './i18n.js';
 import { store, purse, VALUES } from './store.js';
+import { ERRANDS, FIRST, AGAIN, TOTAL, urlOf, worth, wentTo, anywhere } from './errands.js';
 import { coinArt, billArt, SIZE } from './fx.js';
 import { KINDS, pathOf } from './kinds.js';
 import { LIMIT } from './gift.js';
@@ -34,7 +35,7 @@ export class UI {
     this.pins = el('div.pins', {}, this.tabs = el('div.pin.p-tabs', {}, el('div.tabs', { role: 'group' })), this.adTag = el('div.pin.p-ad', {}, el('button.pop', { type: 'button', on: () => on.make() }, icon('pen'), this.adT = el('span'))), this.led = el('div.pin.p-led', {}, this.ledT = el('p.cap', { 'aria-live': 'polite' })),
       this.holes = [0, 1].map((i) => el('div.pin.p-hole', {}, el('button.hole', { type: 'button', on: () => on.toss(i) }))), this.names = [0, 1].map((i) => el('div.pin.p-name', {}, el('button.name.n' + i, { type: 'button', tabindex: -1, on: () => on.toss(i) }))));
     this.hand = el('div.pin.p-hand', { 'aria-hidden': 'true' }, el('i.rip'), this.handI = el('span.fing'), this.handT = el('b')); this.handI.innerHTML = HAND; this.tipEl = el('p.tip', { 'aria-hidden': 'true' });
-    this.card = el('div.card'); this.coins = el('div.coins'); this.trayTop = el('div.traytop', {}, el('span', { text: s('tray') }), this.sum = el('b'), this.back = el('button.lever', { type: 'button', on: () => on.change() }, s('change'))); this.tray = el('div.tray', {}, this.trayTop, this.coins);
+    this.card = el('div.card'); this.coins = el('div.coins'); this.trayTop = el('div.traytop', {}, el('span', { text: s('tray') }), this.sum = el('b'), el('button.earn', { type: 'button', text: s('earn'), on: () => this.on.errands() }), this.back = el('button.lever', { type: 'button', on: () => on.change() }, s('change'))); this.tray = el('div.tray', {}, this.trayTop, this.coins);
     this.panel = el('aside.panel', {}, this.card, this.tray); this.list = el('ol.sr', { 'aria-label': s('pick') }); this.toastEl = el('p.toast', { role: 'status' }); this.paper = el('div.memo', { hidden: true });
     this.drag(); st.append(this.pins, this.paper, this.panel, this.hand, this.tipEl, this.list, this.toastEl); this.dlg = el('dialog.sheet', { onclick: (e) => { if (e.target === this.dlg) this.dlg.close(); } }); document.body.append(this.dlg); this.sound(!store.muted);
   }
@@ -70,7 +71,7 @@ export class UI {
   purse(credit = 0) {
     const m = store.money; this.sum.textContent = `¥${purse()}`; this.back.disabled = !credit; this.back.textContent = credit ? `${s('change')} ¥${credit}` : s('change'); const row = [];
     for (const v of [...VALUES].reverse()) { const n = m[v]; const b = el('button.coin' + (v === 1000 ? '.bill' : ''), { type: 'button', 'data-v': v, disabled: !n, 'aria-label': `${s('put', { n: v })} (×${n})`, on: (e) => this.on.coin(v, e.currentTarget) }); if (v !== 1000) b.style.setProperty('--d', SIZE[v] / 26.5); const k = Math.min(n, 3); for (let i = 0; i < Math.max(1, k); i++) { const im = el('img', { src: art(v), alt: '', draggable: 'false' }); im.style.setProperty('--i', i); b.append(im); } b.append(el('i', { text: n > 1 ? `×${n}` : '' })); row.push(b); }
-    this.coins.replaceChildren(...row, purse() + credit < 100 && !store.free ? el('button.under', { type: 'button', on: () => this.on.under() }, el('span', { text: s('broke') }), el('b', { text: s('look') })) : '');
+    this.coins.replaceChildren(...row, purse() + credit < 100 && !store.free ? el('button.under', { type: 'button', on: () => this.on.under() }, el('span', { text: s('broke') }), el('b', { text: s('look') })) : '', purse() + credit < 100 && !store.free ? el('button.under', { type: 'button', on: () => this.on.errands() }, el('span', { text: s('earnOr') }), el('b', { text: s('earnGo') })) : '');
   }
   /** The coins that would settle it stand up. */
   want(list) { const n = {}; for (const v of list || []) n[v] = 1; for (const b of this.coins.querySelectorAll('.coin')) b.classList.toggle('want', !!n[b.dataset.v]); }
@@ -99,6 +100,12 @@ export class UI {
     const n = this.count(), left = K.collect.length - n, cell = (d) => { const k = store.got[d.id] | 0; return el('li' + (k ? '.on' : ''), {}, el('img', { src: K.icon ? K.icon(d) : imgOf(d), alt: '', loading: 'lazy', width: 132, height: 240 }), el('b', { text: k || !d.secret ? nameOf(d) : '？' }), el('small', { text: k ? s('times', { n: k }) : d.secret ? '' : typeOf(d) }), k ? el('p', { text: noteOf(d) }) : null); };
     const sec = (t, l, sub) => [el('h3', { text: t }), sub ? el('p.sub', { text: sub }) : null, el('ul.shelf.k-' + K.id, {}, l.map(cell))];
     this.open('album', s('album'), el('p.lead', { text: left ? s('albumLead', { a: n, b: left }) : s('albumAll') }), store.bins && K.id === 'drink' ? el('p.sub', { text: s('recycled', { n: store.bins }) }) : null, K.album().map((a) => sec(...a)));
+  }
+  /** Where to go for pocket money. Every link here is an ordinary link; main.js notices which ones pay. */
+  errands() {
+    const k = { zh: 1, ja: 2, en: 3 }[L], coin = (n) => el('span.pay', {}, el('img', { src: art(n), alt: '' }), el('b', { text: `¥${n}` })), go = (h, cls, ...kids) => el('a.' + cls, { href: urlOf(h), target: '_blank', rel: 'noopener' }, kids);
+    const job = (x) => { const n = worth(x[0]); return el('li', {}, go(x[0], 'job' + (n ? '' : '.done'), el('span.jt', {}, el('b', { text: x[k] }), el('small', { text: `${x[0]}.sectools.tw` })), n ? coin(n) : el('em', { text: s('earnDone') }))); }, any = anywhere();
+    this.open('errands', s('earnTitle'), el('p.lead', { text: s('earnLead', { a: FIRST, b: AGAIN }) }), any ? go(any, 'btn.main', el('span', { text: s('earnAny') })) : null, el('p.sub.gone', { text: s('earnGone', { n: wentTo(), m: TOTAL }) }), ERRANDS.map(([g, l]) => [el('h3', { text: g[k - 1] }), el('ul.jobs', {}, l.map(job))]));
   }
   field(k, label, max, ph, val, area) { const i = el(area ? 'textarea' : 'input', { id: 'f-' + k, maxlength: max * 2, placeholder: ph, autocomplete: 'off', rows: area ? 2 : null, type: area ? null : 'text' }); i.value = val || ''; i.addEventListener('input', () => { const a = [...i.value]; if (a.length > max && !i.composing) i.value = a.slice(0, max).join(''); }); return [el('label', { for: 'f-' + k, text: label }), i]; }
   gift(d, make) {

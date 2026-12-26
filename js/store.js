@@ -1,6 +1,6 @@
 // What you have in your pocket and what you have tasted. Stays in this browser.
-const KEY = 'corner-vending-1', fresh = () => ({ money: { 1000: 1, 500: 1, 100: 4, 50: 2, 10: 6 }, got: {}, bought: 0, dry: 0, bins: 0, muted: false, place: -1, day: '', under: 0, credit: 0, free: false, seen: {} });
-let st = fresh(); try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && typeof o === 'object') { st = { ...st, ...o, money: { ...st.money, ...o.money }, got: { ...o.got }, seen: { ...o.seen } }; for (const k in st.money) st.money[k] = Math.max(0, Math.min(99, st.money[k] | 0)); st.credit = Math.max(0, Math.min(2000, st.credit | 0)); } } catch {}
+const KEY = 'corner-vending-1', fresh = () => ({ money: { 1000: 6, 500: 4, 100: 16, 50: 4, 10: 20 }, got: {}, bought: 0, dry: 0, bins: 0, muted: false, place: -1, day: '', under: 0, credit: 0, free: false, seen: {}, went: {}, owed: 0 });
+let st = fresh(); try { const o = JSON.parse(localStorage.getItem(KEY)); if (o && typeof o === 'object') { st = { ...st, ...o, money: { ...st.money, ...o.money }, got: { ...o.got }, seen: { ...o.seen }, went: { ...o.went } }; for (const k in st.money) st.money[k] = Math.max(0, Math.min(99, st.money[k] | 0)); st.credit = Math.max(0, Math.min(2000, st.credit | 0)); st.owed = Math.max(0, Math.min(50000, st.owed | 0)); } } catch {}
 export const store = st;
 export const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch {} };
 export const purse = () => Object.entries(st.money).reduce((a, [v, n]) => a + v * n, 0);
