@@ -20,6 +20,7 @@ HOW = [
     ('あったか〜い', ['去取出口拿', '取り出す', 'Collect'], ['喀咚一聲，推開取出口的蓋子，拿起來轉一轉。成分表也有寫字。', 'ガコンと鳴ったら取出口を押して、手に取って回してみてください。成分表にも字があります。', 'Clunk. Push the hatch, take it out, turn it round. Someone did write the ingredients.']),
     ('あったか〜い', ['喝掉，或送人', '飲む、おごる', 'Drink or give'], ['拉開拉環，喝三口，空罐丟進對的洞。也可以附一句話，把這罐寄給朋友。', 'プルタブを開けて三口、空き容器は正しい穴へ。ひとこと添えて友だちに送ることもできます。', 'Open it, take three sips, put the empty in the right hole. Or add a few words and send it to a friend.']),
 ]
+TIPS_H = ['小技巧', 'ちょっとしたコツ', 'Good to know']
 TIPS = [
     ['<b>四個數字都一樣就中獎。</b>可以再選一罐免費的，掉下來的有時候不是你選的那罐。', '<b>数字が4つそろえば当たり。</b>もう1本無料です。選んだものと違う1本が落ちてくることもあります。', '<b>Four matching digits wins.</b> You get another one free, and it isn’t always the one you picked.'],
     ['<b>汽水搖過再開會噴。</b>左右快速拖曳就是搖。', '<b>炭酸をふってから開けると、ふき出します。</b>すばやく左右にドラッグすると、ふれます。', '<b>Shaken soda sprays.</b> Drag it quickly from side to side to shake it.'],
@@ -57,8 +58,9 @@ FAQ = [
     (['喝過的紀錄會不見嗎？', '飲んだ記録は消えますか？', 'Will I lose my collection?'], ['紀錄存在你的瀏覽器裡。換一支手機，或清除瀏覽資料，就會從第一罐重新開始。', '記録はお使いのブラウザの中にあります。機種を変えたり、閲覧データを消したりすると、1本目からになります。', 'It’s kept in your browser. A new phone or clearing your browsing data means starting again from the first can.']),
 ]
 THANKS_H = ['謝謝光臨', 'まいど、ありがとうございます', 'Thank you, come again']
-THANKS_P = ['這台機器免費，也不用註冊。如果它讓你想起某個巷口，可以請做它的人喝一罐。', 'この自販機は無料で、会員登録もいりません。どこかの角を思い出したら、つくった人にも1本おごってください。', 'It’s free, with nothing to sign up for. If it reminded you of a corner somewhere, you can buy the person who made it a drink.']
+THANKS_P = ['這台機器免費，也不用註冊。如果它讓你想起某個巷口，可以請做它的人喝一罐，或到 GitHub 按一顆星星。', 'この自販機は無料で、会員登録もいりません。どこかの角を思い出したら、つくった人にも1本おごってください。GitHubのスターも、うれしいです。', 'It’s free, with nothing to sign up for. If it reminded you of a corner somewhere, you can buy the person who made it a drink, or leave a star on GitHub.']
 SUPPORT = ['小額贊助', '小さな支援', 'Buy me a coffee']
+STAR = ['GitHub 按星星', 'GitHubでスター', 'Star on GitHub']
 BY = ['由 <a href="https://sectools.tw/tools/">SecTools.tw</a> 製作', '制作：<a href="https://sectools.tw/tools/">SecTools.tw</a>', 'Made by <a href="https://sectools.tw/tools/">SecTools.tw</a>']
 SRCCODE = ['原始碼', 'ソースコード', 'Source code']
 MORESITES = ['更多小網站', 'ほかの小さなサイト', 'More small sites']

@@ -38,7 +38,10 @@ def goods():
 GOODS = goods(); D = GOODS['drink']
 FARM = {d['id'] for d in [d for d in D if not d['secret'] and not d['special']][23:]}  # the second shelf: only these link to their site
 ld = lambda o: f'<script type="application/ld+json">{json.dumps(o, ensure_ascii=False)}</script>\n'
-SUPPORT = '<div class="st-support"><a class="st-coffee" href="https://sectools.tw/support" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h14v6a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6ZM17 10h2a3 3 0 0 1 0 6h-2M6 5V3m4 2V2m4 3V3"/></svg><span>%s</span></a></div>'
+SUPPORT = '<div class="st-support"><a class="st-coffee" href="https://sectools.tw/support" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h14v6a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6ZM17 10h2a3 3 0 0 1 0 6h-2M6 5V3m4 2V2m4 3V3"/></svg><span>%s</span></a><a class="st-coffee" href="https://github.com/stwater20/vending-machine" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9Z"/></svg><span>%s</span></a></div>'
+# Ten machines for the 2014 peak, two of them gone: 1.95 million is about a fifth fewer.
+TEN_AT = X.FACTS[0][4]
+TEN = '<svg class="ten" viewBox="0 0 296 48" aria-hidden="true">' + ''.join(f'<g transform="translate({j * 30} 0)"' + (' class="gone"' if j > 7 else '') + '><path class="b" d="M2 1h22a1 1 0 0 1 1 1v43H1V2a1 1 0 0 1 1-1Z"/><path class="w" d="M4 5h18v20H4Z"/><path class="g" d="M4 14.500h18M4 24h18"/><path class="h" d="M4 34h12v5H4Z"/></g>' for j in range(10)) + '</svg>'
 
 SQUARE = {'udon', 'gacha', 'omikuji'}
 INK = ''.join(sorted({c for k in KINDS for t, _, _ in T[k].HOW for c in t}))  # glyphs of the display font used in the page's own labels
@@ -78,13 +81,15 @@ def row(i, kind, cls=''):
 def page(i, kind):
     X = T[kind]; lang, base, _, _, _ = LANGS[i]; k = K[i]; q = lambda p: p[i]; url = SITE + path(i, kind)
     langs = ''.join(f'<a href="{path(j, kind)}" lang="{l[0]}" hreflang="{l[0]}"' + (' aria-current="true"' if j == i else '') + f'>{l[2]}</a>' for j, l in enumerate(LANGS))
-    how = ''.join(f'<li data-t="{t}"><b>{q(h)}</b><p>{q(p)}</p></li>' for t, h, p in X.HOW); tips = ''.join(f'<p>{q(t)}</p>' for t in X.TIPS)
+    pic = lambda n, w, h, alt='': f'<img src="/img/how/{kind}-{n}{"-" + k if os.path.exists(at(f"img/how/{kind}-{n}-{k}.webp")) else ""}.webp" width="{w}" height="{h}" alt="{e(alt)}" loading="lazy" decoding="async">'  # a photo with words in it has one file per language
+    how = ''.join(f'<li data-t="{t}">{pic(j, 640, 800, f"{X.SHORT[i]}｜{q(h)}" if i < 2 else f"{X.SHORT[i]}: {q(h)}")}<b>{q(h)}</b><p>{q(p)}</p></li>' for j, (t, h, p) in enumerate(X.HOW, 1)); tips = ''.join(f'<li>{pic(f"t{j}", 480, 480)}<p>{q(t)}</p></li>' for j, t in enumerate(X.TIPS, 1))
     def item(d):
         n, ty = d[k][:2]; site = f'<a href="https://{d["site"]}.sectools.tw/">{d["site"]}<wbr>.sectools.tw</a>' if d.get('site') and d['id'] in FARM else ''; c = 'q' if d['special'] else 'h' if d['hot'] else ''
         return f'<li{" class=" + c if c else ""}><img src="/img/d/{d["id"]}.webp" width="{160 if kind in SQUARE else 132}" height="{160 if kind in SQUARE else 240}" alt="{e(n)}" loading="lazy" decoding="async"><span class="pr">¥{d["price"]}</span><b>{e(n)}</b>{f'<p>{e(ty)}</p>' if kind != 'gacha' else ''}{site}</li>'
     shelves = ''.join(f'<h3>{q(h)}</h3><p>{q(p)}</p><ul class="shelf k-{kind}">{"".join(map(item, l))}</ul>' for h, p, l in X.SHELVES(GOODS[kind]))
     towns = ''.join(f'<li><button type="button" data-town="{j}"><img src="/img/{t}.webp" width="720" height="960" alt="{e(q(n))}" loading="lazy" decoding="async"><span><b>{q(n)}</b><small>{q(p)}</small></span></button></li>' for j, (t, n, p) in enumerate(X.TOWNS))
-    facts = ''.join(f'<div><dt><span class="big">{q(b)}</span>{q(t)}</dt><dd>{q(p)}<span class="cite">{X.SRC[i]}<a href="{u}" rel="noopener">{s}</a></span></dd></div>' for b, t, p, s, u in X.FACTS)
+    big = lambda b: f'<span class="big">{b}</span>' if '⇄' not in b else '<span class="big two">' + '<i>⇄</i>'.join(f'<span>{h.strip()}</span>' for h in b.split('⇄')) + '</span>'
+    facts = ''.join(f'<div><dt>{big(q(b))}<span class="t">{q(t)}</span></dt><dd>{TEN if u == TEN_AT else ""}{q(p)}<span class="cite">{X.SRC[i]}<a href="{u}" rel="noopener">{s}</a></span></dd></div>' for b, t, p, s, u in X.FACTS)
     faq = ''.join(f'<details><summary>{q(a)}</summary><p>{q(b)}</p></details>' for a, b in X.FAQ)
     others = ''.join(f'<li><a href="{path(i, o)}" data-k="{o}"><img src="/img/m-{o}.webp" width="180" height="300" alt="{e(T[o].NAME[i])}" loading="lazy" decoding="async"><b>{T[o].SHORT[i]}</b><p>{T[o].BLURB[i]}</p></a></li>' for o in KINDS if o != kind)
     more = f'<section class="others" id="others"><h2>{X.OTHERS_H[i]}</h2><p class="lead">{X.OTHERS_P[i]}</p><ul>{others}</ul></section>\n' if others else ''
@@ -98,12 +103,12 @@ def page(i, kind):
 <div id="bar"><a class="brand" href="{base}/"><img src="/icon.svg" width="26" height="26" alt=""><span>{T['drink'].NAME[i]}</span></a><nav class="lang">{langs}</nav></div>
 <div id="hero"><p class="kick">{X.KICK[i]}</p><h1>{X.H1[i]}</h1><p class="lead">{X.LEAD[i]}</p><div class="go"><button id="start" type="button"><i aria-hidden="true">100</i><span>{X.START[i]}</span><em>{X.WAIT[i]}</em></button><a class="more" href="#how">{X.MORE[i]}</a></div><noscript><p class="lead">{X.NOJS[i]}</p></noscript></div>
 <nav id="row" aria-label="{X.OTHERS_H[i]}">{row(i, kind)}</nav></section>
-<section class="how" id="how"><h2>{X.HOW_H[i]}</h2><ol>{how}</ol><div class="tips">{tips}</div></section>
+<section class="how" id="how"><h2>{X.HOW_H[i]}</h2><ol>{how}</ol><h3>{X.TIPS_H[i]}</h3><ul class="tips">{tips}</ul></section>
 {more}<section class="menu" id="menu"><h2>{X.MENU_H[i]}</h2><p class="lead">{X.MENU_P[i]}</p>{shelves}</section>
 <section class="towns" id="towns"><h2>{X.TOWN_H[i]}</h2><p class="lead">{X.TOWN_P[i]}</p><ul>{towns}</ul></section>
-<section class="facts" id="facts"><h2>{X.FACT_H[i]}</h2><dl>{facts}</dl></section>
+<section class="facts" id="facts" data-body="{kind}"><h2>{X.FACT_H[i]}</h2><dl>{facts}</dl></section>
 <section class="faq" id="faq"><h2>{X.FAQ_H[i]}</h2><div>{faq}</div></section>
-<section class="thanks" id="thanks"><h2>{X.THANKS_H[i]}</h2><p class="lead">{X.THANKS_P[i]}</p>{SUPPORT % X.SUPPORT[i]}</section>
+<section class="thanks" id="thanks"><h2>{X.THANKS_H[i]}</h2><p class="lead">{X.THANKS_P[i]}</p>{SUPPORT % (X.SUPPORT[i], X.STAR[i])}</section>
 </main>
 <footer class="foot"><nav>{''.join(f'<a href="{path(i, o)}">{T[o].SHORT[i]}</a>' for o in KINDS)}</nav><nav><a href="https://sectools.tw/tools/">{X.MORESITES[i]}</a><a href="https://github.com/stwater20/vending-machine" rel="noopener">{X.SRCCODE[i]}</a></nav><p>{X.BY[i]}</p></footer>
 <script src="/vendor/three.js?v={V}" defer></script>
