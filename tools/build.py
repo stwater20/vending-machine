@@ -50,7 +50,7 @@ def head(i, title, desc, extra='', index=True, kind='drink'):
     meta = f'<link rel="canonical" href="{url}">{alt}' if index else '<meta name="robots" content="noindex">'
     return f'''<!doctype html>
 <html lang="{lang}" data-mode="hero">
-<head>
+{HUSH}<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>{e(title)}</title>
@@ -67,6 +67,9 @@ def head(i, title, desc, extra='', index=True, kind='drink'):
 '''
 
 # Chooses a town before anything heavy loads, so there is something to look at from the first moment.
+# A gift's names and message sit in the address. Cloudflare puts analytics first thing in <head>, and those read the address, so this runs
+# before <head> and moves the gift into the history entry, where a reload still finds it.
+HUSH = '<script>/^#g=/.test(location.hash)&&history.replaceState({g:location.hash},"",location.pathname+location.search)</script>\n'
 PLACE = '<script>!function(){var p=["snow","rain","rice","sea"],d=new Date,h=d.getHours(),m=d.getMonth(),i=-1;try{i=JSON.parse(localStorage.getItem("corner-vending-1")).place}catch(e){}var q=p.indexOf(new URLSearchParams(location.search).get("place"));if(q>=0)i=q;if(!(i>=0&&i<4))i=h>=6&&h<16?2:h>=16&&h<19?3:m>9||m<3?0:1;document.getElementById("stage").dataset.place=p[i];document.getElementById("poster").style.backgroundImage="url(/img/"+p[i]+".webp)"}()</script>'
 
 def row(i, kind, cls=''):

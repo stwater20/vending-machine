@@ -51,13 +51,13 @@ FAQ_H = ['常見問題', 'よくある質問', 'Questions']
 FAQ = [
     (['要花真的錢嗎？', '本当のお金はかかりますか？', 'Does it cost real money?'], ['不用。投的是遊戲裡的零錢，每天會多給你一些，花完了去機器底下找就有。', 'かかりません。使うのはゲームの中の小銭です。毎日少しもらえて、なくなったら自販機の下で見つかります。', 'No. The coins only exist in the game. You get a few more each day, and there are always some under the machine.']),
     (['手機可以玩嗎？', 'スマートフォンで遊べますか？', 'Does it work on a phone?'], ['可以，用手機瀏覽器打開就能玩，不用下載。跑不動的時候，畫面會自動降低解析度。', '遊べます。ブラウザで開くだけで、ダウンロードはいりません。重いときは自動で解像度を下げます。', 'Yes. Open it in your phone’s browser, nothing to install. If your phone struggles, the picture gets a little softer to keep up.']),
-    (['請朋友喝的那句話，會存在哪裡？', '友だちへのメッセージは、どこに保存されますか？', 'Where does my message to a friend go?'], ['全部寫在連結裡，沒有伺服器會收到，也沒有資料庫。拿到連結的人都打得開，太私密的話還是當面講。', 'すべてリンクの中に入っています。サーバーには送られず、データベースもありません。リンクを知っていればだれでも開けるので、大事な話は直接どうぞ。', 'It’s written into the link itself. No server receives it and there is no database. Anyone who has the link can open it, so keep the really private things for in person.']),
+    (['請朋友喝的那句話，會存在哪裡？', '友だちへのメッセージは、どこに保存されますか？', 'Where does my message to a friend go?'], ['全部寫在連結裡。這個網站沒有資料庫，不會存下來。拿到連結的人都打得開，太私密的話還是當面講。', 'すべてリンクの中に入っています。このサイトにはデータベースがなく、保存もしません。リンクを知っていればだれでも開けるので、大事な話は直接どうぞ。', 'It’s written into the link itself. This site has no database and keeps no copy. Anyone who has the link can open it, so keep the really private things for in person.']),
     (['這些飲料真的有在賣嗎？', '実際に売っている飲みものですか？', 'Are these real drinks?'], ['沒有，名字、標籤和成分都是編的。地名是真的，但那個巷口沒有這台機器。', 'いいえ。名前もラベルも原材料も、すべて架空です。町は実在しますが、そこにこの自販機はありません。', 'No. The names, labels and ingredients are all made up. The towns are real, but this machine isn’t in any of them.']),
     (['中獎的機率是多少？', '当たりの確率は？', 'What are the odds of winning?'], ['每買一罐大約九分之一。連續十次沒中的話，第十一次一定會中。', '1本につき、だいたい9分の1です。10回続けてはずれたら、11回目は必ず当たります。', 'About one in nine per purchase. If you miss ten times in a row, the eleventh always wins.']),
     (['喝過的紀錄會不見嗎？', '飲んだ記録は消えますか？', 'Will I lose my collection?'], ['紀錄存在你的瀏覽器裡。換一支手機，或清除瀏覽資料，就會從第一罐重新開始。', '記録はお使いのブラウザの中にあります。機種を変えたり、閲覧データを消したりすると、1本目からになります。', 'It’s kept in your browser. A new phone or clearing your browsing data means starting again from the first can.']),
 ]
 THANKS_H = ['謝謝光臨', 'まいど、ありがとうございます', 'Thank you, come again']
-THANKS_P = ['這台機器沒有廣告，也不用註冊。如果它讓你想起某個巷口，可以請做它的人喝一罐。', 'この自販機には広告も会員登録もありません。どこかの角を思い出したら、つくった人にも1本おごってください。', 'No ads here and nothing to sign up for. If it reminded you of a corner somewhere, you can buy the person who made it a drink.']
+THANKS_P = ['這台機器免費，也不用註冊。如果它讓你想起某個巷口，可以請做它的人喝一罐。', 'この自販機は無料で、会員登録もいりません。どこかの角を思い出したら、つくった人にも1本おごってください。', 'It’s free, with nothing to sign up for. If it reminded you of a corner somewhere, you can buy the person who made it a drink.']
 SUPPORT = ['小額贊助', '小さな支援', 'Buy me a coffee']
 BY = ['由 <a href="https://sectools.tw/tools/">SecTools.tw</a> 製作', '制作：<a href="https://sectools.tw/tools/">SecTools.tw</a>', 'Made by <a href="https://sectools.tw/tools/">SecTools.tw</a>']
 SRCCODE = ['原始碼', 'ソースコード', 'Source code']

@@ -41,4 +41,4 @@ FAQ = [
     (['可以一直抽嗎？', '何回でも引けますか？', 'Can I draw again?'], ['可以，不用真的錢。不過抽到喜歡的那張就停下來，感覺比較好。', '引けます。本当のお金はかかりません。気に入ったところでやめておくのが、おすすめです。', 'As often as you like, and it never costs real money. Stopping at one you like feels better, though.']),
     (['這是哪一間神社？', 'どこの神社ですか？', 'Which shrine is this?'], ['不是任何一間，是販賣機。名字和圖案都是虛構的。', 'どこの神社でもありません。自販機です。名前も絵柄も架空のものです。', 'None. It’s a vending machine. The name and the pictures are made up.']),
 ]
-THANKS_P = ['這台機器沒有廣告，也不用註冊。如果它說中了什麼，可以請做它的人喝一罐。', 'この自販機には広告も会員登録もありません。もし何か当たっていたら、つくった人に1本おごってください。', 'No ads here and nothing to sign up for. If it got something right, you can buy the person who made it a drink.']
+THANKS_P = ['這台機器免費，也不用註冊。如果它說中了什麼，可以請做它的人喝一罐。', 'この自販機は無料で、会員登録もいりません。もし何か当たっていたら、つくった人に1本おごってください。', 'It’s free, with nothing to sign up for. If it got something right, you can buy the person who made it a drink.']
