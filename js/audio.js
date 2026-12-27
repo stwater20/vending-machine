@@ -69,6 +69,7 @@ export class Sound {
   paper(d = 1) { for (let i = 0; i < d * 16; i++) this.burst(3400 + Math.random() * 2600, .9, .05, .05 + Math.random() * .06, 'highpass', i / 16); }
   roll(d = 1) { for (let i = 0; i < d * 17; i++) this.drum(i / 17, .05 + i / (d * 17) * .16); }
   caw() { for (const w of [0, .42]) { this.tone(620, .28, .07, { type: 'sawtooth', to: 430, when: w, wet: .5, atk: .03 }); this.burst(1300, 2, .26, .1, 'bandpass', w, .7, .4); } }
+  gull() { for (const w of [0, .34, .62]) this.tone(1180, .26, .045, { type: 'sawtooth', to: 820, when: w, wet: .6, atk: .05 }); }
   shutter() { this.burst(4200, 2, .03, .26); this.burst(2300, 2, .05, .2, 'bandpass', .08); }
   swap() { for (let i = 0; i < 14; i++) this.burst(900 + Math.random() * 900, 3, .03, .12, 'bandpass', i * .045); this.jingle(); }
   ui() { this.tone(880, .04, .02, { type: 'triangle', wet: 0 }); }

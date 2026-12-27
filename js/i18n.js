@@ -9,6 +9,7 @@ const S = {
   name: ['販賣機模擬器', '自販機シミュレーター', 'Vending Machine Simulator'],
   cold: ['冰的', 'つめた〜い', 'Cold'], hot: ['熱的', 'あったか〜い', 'Hot'],
   kinds: [['飲料', '冰淇淋', '烏龍麵', '扭蛋', '御神籤', '手搖飲'], ['飲みもの', 'アイス', 'うどん', 'ガチャ', 'おみくじ', '台湾茶'], ['Drinks', 'Ice cream', 'Noodles', 'Gacha', 'Fortunes', 'Bubble tea']], kind: ['換一台機器', '自販機をかえる', 'Try another machine'], dropped: ['掉出來了', '出てきました', 'Something dropped'], unopened: ['打開才知道是什麼', '開けてからのお楽しみ', 'Open it to find out'],
+  walk: ['看看四周', 'まわりを見る', 'Look around'], walkSub: ['左右滑動，發亮的地方都可以點。', '左右に動かして、光っているところをタップ。', 'Slide left or right and tap whatever glows.'], walkSubM: ['左右拖曳，發亮的地方都可以點。', '左右にドラッグして、光っているところをクリック。', 'Drag left or right and click whatever glows.'], walkCue: ['左右滑', '左右にスワイプ', 'Slide'], walkPay: ['撿到 ¥{n}', '¥{n}を見つけた', 'Found ¥{n}'], walkAll: ['這條街都看過了，再給你 ¥{n}', 'この通りはぜんぶ見ました。¥{n}どうぞ', 'That’s the whole street. Here’s ¥{n} more'], walkNew: ['還沒發現', 'まだ見つけていない', 'Not found yet'],
   place: ['換個地方', '場所をかえる', 'Go somewhere else'],
   places: [['小樽', '大阪', '阿蘇', '瀨戶內', '台南'], ['小樽', '大阪', '阿蘇', '瀬戸内', '台南'], ['Otaru', 'Osaka', 'Aso', 'Setouchi', 'Tainan']],
   scenes: [['雪夜', '雨巷', '盛夏', '黃昏', '廟口'], ['雪の夜', '雨の横丁', '夏', '夕暮れ', '廟の前'], ['Snowy night', 'Rainy alley', 'High summer', 'Dusk', 'Temple night']],

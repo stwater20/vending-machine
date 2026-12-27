@@ -13,6 +13,7 @@ import { siteOf, leave, collect as paid } from './errands.js';
 import { encode, decode } from './gift.js';
 import { s, cap, L, words } from './i18n.js';
 import { postcard } from './card.js';
+import { FOUND, ALL } from './around.js';
 
 const snd = new Sound(), $stage = $('#stage'), cv = $('#cv'), portrait = () => cv.clientWidth < cv.clientHeight * .86, rnd = Math.random;
 let K, V, M, W, ui, mode = 'hero', sel = -1, busy = false, tray = null, hold = null, gift = null, place = 0, puffs, daily = 0, quiet = 0, spin = null, cue = 0;
@@ -29,11 +30,12 @@ const shots = {
   port: () => portrait() ? { c: [0, 58, 0], w: 104, h: 76, fov: 30, az: .05, y: 66 } : { c: [0, 44, 0], w: 124, h: 76, fov: 30, az: .05, y: 66 },
   hold: () => { const D = hold?.D || { h: 12.2 }, [w, h] = D.view || [15, D.h]; return { c: [0, 126, 120], w, h: h + (portrait() ? 5 : 7), fov: 26, az: .02, y: 127.4, fr: Math.max(6, (D.view?.[0] || 0) * .8), fs: 1 }; },
   bin: () => ({ c: [91, 60, -8], w: 74, h: 78, fov: 30, az: -.05, y: 74 }),
+  walk: () => ({ c: [pan, 128, 0], w: 60, h: portrait() ? 256 : 262, fov: 32, az: .03, y: 112, fs: .03 }),
   under: () => portrait() ? { c: [-13, 21, 0], w: 62, h: 34, fov: 34, az: -.08, y: 8, fr: 30, fs: .12 } : { c: [-10, 12, 0], w: 84, h: 34, fov: 34, az: -.08, y: 9, fr: 30, fs: .12 },
 };
 let tall = 292; // the panel at its tallest while choosing
 const shotOf = (m) => { const n = m === 'make' ? 'hold' : m, own = M.shots?.[n]; return own ? own(portrait(), M) : shots[n === 'work' ? 'port' : n](); };
-const DUR = { work: 1, hero: 1.5, buy: 1.15, port: .8, hold: .75, bin: .9, under: 1.1 };
+const DUR = { walk: 1.2, work: 1, hero: 1.5, buy: 1.15, port: .8, hold: .75, bin: .9, under: 1.1 };
 function layout() {
   const w = cv.clientWidth, h = cv.clientHeight, pn = ui.panel, p = portrait(), b = 52; let i;
   if (mode === 'hero') i = p ? { l: 0, r: 0, t: $('#hero .lead').offsetTop + $('#hero').offsetTop + $('#hero .lead').offsetHeight + 14, b: h - $('#hero').offsetTop - $('#hero .go').offsetTop + 4 } : { l: Math.min(w * .4, 640), r: w * .04, t: 44, b: h * .06 };
@@ -45,7 +47,7 @@ function go(m, dur) { mode = m; ui.mode(m); ui.tip(''); M.over = -1; cue = 0; if
 
 /* ---------- LED and captions ---------- */
 function say(line, capt) { M.say(Array.isArray(line) ? line[0] : line); ui.caption(capt ?? (Array.isArray(line) ? cap(line) : '')); quiet = 0; }
-const back = () => ui.stage.toggleAttribute('data-back', mode === 'make' || mode === 'under' || mode === 'bin' || (mode === 'hold' && !!hold && !hold.busy && (hold.step > 0 || !!hold.given)));
+const back = () => ui.stage.toggleAttribute('data-back', mode === 'make' || mode === 'walk' || mode === 'under' || mode === 'bin' || (mode === 'hold' && !!hold && !hold.busy && (hold.step > 0 || !!hold.given)));
 function idle(dt) { quiet += dt; if (quiet < 9 || spin || mode === 'hold' || mode === 'make' || mode === 'work') return; const a = [...PLACES[place].say.idle, ...(K.idle || [])]; say(a[rnd() * a.length | 0]); if (mode === 'hero') ui.caption(''); }
 
 /* ---------- money ---------- */
@@ -144,6 +146,25 @@ async function reach() {
   const n = purse() + store.credit < 160 ? [500, 100, 100, 50, 10] : rnd() < .3 ? [500] : rnd() < .5 ? [100, 50] : [100, 10, 10]; dusty = false; store.under = 0; snd.found(); await Promise.all(n.map(async (v, i) => { await V.wait(i * .13); const o = coinMesh(v); V.scene.add(o); const a = v3(-14 + i * 7, 2.2, -8), b = v3(-20 + i * 11, 10, 46); snd.metal(2300 + i * 200, .2, .04); await V.tween(.7, (e) => { o.position.lerpVectors(a, b, e); o.rotation.set((1 - e) * 1.5, e * 6.28, 0); }, ease.out); await V.wait(.9 - i * .1); o.removeFromParent(); store.money[v]++; })); ui.purse(store.credit); save(); ui.tell(s('found', { n: n.reduce((a, b) => a + b) }), '', ui.btn(s('back'), home, 'main')); busy = false;
 }
 
+/* ---------- a look around ---------- */
+let pan = 0, panTo = 0, spotId = '';
+/** How far the camera may slide: the wider the screen, the less there is left to see. */
+const reachOf = () => { const i = V.ins, half = 128 * (V.cw - i.l - i.r) / Math.max(1, V.ch - i.t - i.b); return Math.max(30, 244 - half); };
+const slide = (x) => { const r = reachOf(); panTo = clamp(x, -r, r); };
+const street = () => W.spots.map((q) => q.id);
+function walk() { if (busy || mode !== 'buy') return; snd.ui(); seen('walk'); ui.walkB.classList.remove('new'); sel = -1; M.pick = -1; pan = panTo = 0; spotId = ''; mode = 'walk'; ui.around(street()); go('walk'); }
+function poke(i) {
+  const q = W.spots[i]; if (mode !== 'walk' || busy || !q) return; seen('pan'); cue = 0; W.poke(q, snd); navigator.vibrate?.(10); const first = !store.spots[q.id]; spotId = q.id;
+  if (first) { store.spots[q.id] = 1; const all = W.spots.every((o) => store.spots[o.id]); store.money[100] += FOUND / 100; if (all) store.money[500] += ALL / 500; ui.purse(store.credit); save(); ui.toast(s(all ? 'walkAll' : 'walkPay', { n: all ? ALL : FOUND }), all ? 3600 : 2200); setTimeout(() => { if (all) snd.win(); else snd.found(); }, 500); }
+  ui.around(street(), q.id);
+}
+/** The glowing thing under your finger, if there is one. */
+function spotAt(x, y) { let best = -1, low = Infinity; W.spots.forEach((q, i) => { const p = q.at(V.cam.position), a = V.screen(p), b = V.screen(p.clone().add(v3(0, q.r, 0))), d = Math.hypot(a[0] - x, a[1] - y); if (d < Math.max(34, Math.abs(b[1] - a[1])) && d < low) { low = d; best = i; } }); return best; }
+function stroll(dt) {
+  if (mode !== 'walk') { for (const d of ui.dots) ui.pin(d, null); return; } if (Math.abs(panTo - pan) > .02) { pan = damp(pan, panTo, 9, dt); const b = V.solve(V.shot = shots.walk()); if (V.k < 1) V.b = b; else V.cur = b; }
+  W.spots.forEach((q, i) => { const p = V.k >= 1 && V.screen(q.at(V.cam.position)); ui.pin(ui.dots[i], p && p[0] > 12 && p[0] < V.cw - 12 && p[1] > 74 ? p : null); });
+}
+
 /* ---------- a can with your name on it ---------- */
 function make() { if (busy || mode !== 'buy' || !K.maker) return; sel = -1; M.pick = -1; K.maker(X); layout(); V.reframe(); }
 
@@ -158,7 +179,7 @@ function photo() {
 
 /* ---------- moving about ---------- */
 async function visit(i) {
-  if (busy || i === place) return; busy = true; const fx = V.post.mOut.uniforms.uFx.value; snd.ui(); await V.tween(.32, (e) => { fx.x = e; }); arrive(i); store.place = i; save(); go(mode === 'hero' ? 'hero' : mode, 0); snd.jingle(); await V.wait(.05); await V.tween(.5, (e) => { fx.x = 1 - e; }); busy = false;
+  if (busy || i === place) return; busy = true; const fx = V.post.mOut.uniforms.uFx.value; snd.ui(); await V.tween(.32, (e) => { fx.x = e; }); arrive(i); store.place = i; save(); if (mode === 'walk') { pan = panTo = 0; spotId = ''; ui.around(street()); } go(mode === 'hero' ? 'hero' : mode, 0); snd.jingle(); await V.wait(.05); await V.tween(.5, (e) => { fx.x = 1 - e; }); busy = false;
 }
 /** The station sign steps aside while the title needs the wall. */
 const aside = () => mode === 'hero' && !portrait() ? -300 : 0;
@@ -187,28 +208,29 @@ function links() { for (const b of document.querySelectorAll('main [data-town]')
 
 /* ---------- hands ---------- */
 function hit(x, y) {
-  const p = V.at(x, y, -1); if (!p) return null;
+  if (mode === 'walk') { const i = spotAt(x, y); return i < 0 ? null : { t: 'spot', i }; } const p = V.at(x, y, -1); if (!p) return null;
   if (mode === 'bin') { const q = V.at(x, y, -8); if (q && q.y > 40 && q.y < 82) { if (Math.abs(q.x - 79) < 11.5) return { t: 'hole', i: 0 }; if (Math.abs(q.x - 102) < 11.5) return { t: 'hole', i: 1 }; } return null; }
   return M.hit(p);
 }
 function tap(x, y) {
-  if (mode === 'hero') { begin(); return; } if (mode === 'work') return; const h = hit(x, y); if (mode === 'under') { const q = V.at(x, y, 1.8); if (!busy && !groped && q && q.y < 13 && Math.hypot(q.x + 30, q.y - 4) > 5) reach(); else if (!busy) { snd.meow(); ui.toast(s('cat')); M.eyes.scale.y = .06; } return; } if (mode === 'port') { if (h && (h.t === 'port' || h.t === 'cup')) take(); return; } if (mode === 'bin') { if (h) toss(h.i); return; } if (mode !== 'buy' || !h) { if (mode === 'buy' && !busy) { sel = -1; M.pick = -1; show(); } return; }
+  if (mode === 'hero') { begin(); return; } if (mode === 'work') return; const h = hit(x, y); if (mode === 'walk') { if (h) poke(h.i); else { const p = V.at(x, y, 10); if (p && Math.abs(p.x) < 46 && p.y > 0 && p.y < 185) home(); } return; } if (mode === 'under') { const q = V.at(x, y, 1.8); if (!busy && !groped && q && q.y < 13 && Math.hypot(q.x + 30, q.y - 4) > 5) reach(); else if (!busy) { snd.meow(); ui.toast(s('cat')); M.eyes.scale.y = .06; } return; } if (mode === 'port') { if (h && (h.t === 'port' || h.t === 'cup')) take(); return; } if (mode === 'bin') { if (h) toss(h.i); return; } if (mode !== 'buy' || !h) { if (mode === 'buy' && !busy) { sel = -1; M.pick = -1; show(); } return; }
   if (h.t === 'slot') { if (!h.btn && sel !== h.i) { snd.ui(); select(h.i); } else buy(h.i); } else if (h.t === 'sign') { if (K.shelves.length > 1) shelf(1 - M.set); else snd.ui(); } else if (h.t === 'coin') { const c = choose(sel >= 0 ? Math.max(10, need(M.list[sel])) : 100); c ? coin(c[0], $(`.coin[data-v="${c[0]}"]`)) : look(); } else if (h.t === 'bill') store.money[1000] ? coin(1000, $('.coin.bill')) : ui.toast(s('bill')); else if (h.t === 'lever') store.credit ? change() : snd.clack(); else if (h.t === 'ic') { snd.deny(); say('調整中です', L === 'ja' ? '' : s('ic')); if (L === 'ja') ui.toast(s('ic')); } else if (h.t === 'ad') { if (K.maker) make(); else K.poke?.(X, h); } else if (K.poke?.(X, h)) return; else if (h.t === 'port') { snd.flap(); M.flapT = .7; setTimeout(() => { M.flapT = 0; }, 260); } else if (h.t === 'cup') { snd.clack(); M.coinFlap = .7; } else if (h.t === 'under') look();
 }
 function hands() {
   let d = null; const xy = (e) => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
   const TIP = { sign: () => K.shelves.length > 1 && 'shelf', ad: () => K.maker && 'make', coin: 'tSlot', bill: 'tBill', lever: 'tLever', ic: 'tIc', port: 'tPort', cup: 'tCup', under: 'tUnder' };
   const tipOf = (t) => { const v = K.tips?.[t] ?? TIP[t]; return typeof v === 'function' ? v() : v; };
-  cv.addEventListener('pointerdown', (e) => { cue = 0; ui.tip(''); if (e.button) return; if (mode === 'work') { cv.setPointerCapture(e.pointerId); K.touch?.('down', ...xy(e), X); return; } d = { x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, t: performance.now(), far: 0 }; if (mode === 'hold' || mode === 'make' || mode === 'bin') cv.setPointerCapture(e.pointerId); });
-  cv.addEventListener('pointermove', (e) => { const [x, y] = xy(e); if (e.pointerType === 'mouse') { V.mx = x / cv.clientWidth * 2 - 1; V.my = y / cv.clientHeight * 2 - 1; } if (mode === 'work') { K.touch?.('move', x, y, X); return; } if (d) { const dx = e.clientX - d.lx, dy = e.clientY - d.ly; d.lx = e.clientX; d.ly = e.clientY; d.far += Math.abs(dx) + Math.abs(dy); if (mode === 'buy' && !busy && e.pointerType !== 'mouse' && d.far > 9) { const h = hit(x, y); if (h?.t === 'slot' && h.i !== sel) { navigator.vibrate?.(5); snd.tick(); select(h.i); } } else if (mode === 'bin' && hold && !hold.busy && d.far > 9) { const q = V.at(x, y, 34); if (q) hold.g.position.copy(q); d.carry = true; } if (hold && !hold.busy && (mode === 'hold' || mode === 'make')) { hold.ty = null; if (d.far > 60) seen('turn'); hold.vy = dx * .62; hold.yaw += dx * .0105; hold.pitch = clamp(hold.pitch + dy * .006, hold.rest0 - .7, hold.rest0 + .9); if (!hold.step && K.shake) { const f = Math.abs(dx) + Math.abs(dy); if (f > 26 && Math.sign(dx + dy) !== hold.sg) { hold.sg = Math.sign(dx + dy); hold.shake += .16; snd.shake(); } } } } else if (e.pointerType === 'mouse') { const h = hit(x, y); cv.style.cursor = mode === 'hold' || mode === 'make' || mode === 'work' ? 'grab' : h || mode === 'hero' ? 'pointer' : 'default'; const o = mode === 'buy' && !busy && h?.t === 'slot' ? h.i : -1; M.over = o; ui.tip(o >= 0 ? (o === sel ? '' : `${nameOf(M.list[o])}  ¥${M.list[o].price}`) : mode === 'buy' && h && tipOf(h.t) ? s(tipOf(h.t)) : '', x, y); } }); cv.addEventListener('pointerleave', () => { M.over = -1; ui.tip(''); });
+  cv.addEventListener('pointerdown', (e) => { cue = 0; ui.tip(''); if (e.button) return; if (mode === 'work') { cv.setPointerCapture(e.pointerId); K.touch?.('down', ...xy(e), X); return; } d = { x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, t: performance.now(), far: 0 }; if (mode === 'hold' || mode === 'make' || mode === 'bin' || mode === 'walk') cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', (e) => { const [x, y] = xy(e); if (e.pointerType === 'mouse') { V.mx = x / cv.clientWidth * 2 - 1; V.my = y / cv.clientHeight * 2 - 1; } if (mode === 'work') { K.touch?.('move', x, y, X); return; } if (d) { const dx = e.clientX - d.lx, dy = e.clientY - d.ly; d.lx = e.clientX; d.ly = e.clientY; d.far += Math.abs(dx) + Math.abs(dy); if (mode === 'walk') { if (d.far > 9) { slide(panTo - dx * 256 / Math.max(1, V.ch - V.ins.t - V.ins.b) * 1.15); if (d.far > 60) seen('pan'); } } else if (mode === 'buy' && !busy && e.pointerType !== 'mouse' && d.far > 9) { const h = hit(x, y); if (h?.t === 'slot' && h.i !== sel) { navigator.vibrate?.(5); snd.tick(); select(h.i); } } else if (mode === 'bin' && hold && !hold.busy && d.far > 9) { const q = V.at(x, y, 34); if (q) hold.g.position.copy(q); d.carry = true; } if (hold && !hold.busy && (mode === 'hold' || mode === 'make')) { hold.ty = null; if (d.far > 60) seen('turn'); hold.vy = dx * .62; hold.yaw += dx * .0105; hold.pitch = clamp(hold.pitch + dy * .006, hold.rest0 - .7, hold.rest0 + .9); if (!hold.step && K.shake) { const f = Math.abs(dx) + Math.abs(dy); if (f > 26 && Math.sign(dx + dy) !== hold.sg) { hold.sg = Math.sign(dx + dy); hold.shake += .16; snd.shake(); } } } } else if (e.pointerType === 'mouse') { const h = hit(x, y); cv.style.cursor = mode === 'hold' || mode === 'make' || mode === 'work' || (mode === 'walk' && !h) ? 'grab' : h || mode === 'hero' ? 'pointer' : 'default'; const o = mode === 'buy' && !busy && h?.t === 'slot' ? h.i : -1; M.over = o; ui.tip(o >= 0 ? (o === sel ? '' : `${nameOf(M.list[o])}  ¥${M.list[o].price}`) : mode === 'buy' && h && tipOf(h.t) ? s(tipOf(h.t)) : '', x, y); } }); cv.addEventListener('pointerleave', () => { M.over = -1; ui.tip(''); });
   const up = (e) => { if (mode === 'work') { K.touch?.('up', ...xy(e), X); return; } if (!d) return; const q = d; d = null; if (q.carry && hold && !hold.busy && mode === 'bin') { const h = e.type === 'pointerup' && hit(...xy(e)), a = hold.g.position.clone(), g = hold; if (h) toss(h.i); else V.tween(.3, (k) => { if (!g.busy) g.g.position.lerpVectors(a, g.rest, k); }, ease.out); return; } if (e.type === 'pointercancel') return; if (q.far < 9 && performance.now() - q.t < 700) { if (mode === 'hold' && hold) { act(); } else tap(...xy(e)); } }; cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
-  addEventListener('keydown', (e) => { if (e.key !== 'Escape' || ui.dlg.open) return; if (['hold', 'make', 'bin', 'under'].includes(mode)) home(); });
+  addEventListener('keydown', (e) => { if (mode === 'walk' && !ui.dlg.open && /^Arrow(Left|Right)$/.test(e.key)) { e.preventDefault(); seen('pan'); slide(panTo + (e.key === 'ArrowLeft' ? -46 : 46)); return; } if (e.key !== 'Escape' || ui.dlg.open) return; if (['walk', 'hold', 'make', 'bin', 'under'].includes(mode)) home(); });
 }
 /* ---------- where to touch next ---------- */
 /** The one thing worth pointing at right now. Things you have done before wait much longer before they speak up. */
 function next() {
   if (ui.dlg.open || (busy && mode !== 'work')) return null;
   if (mode === 'buy') { if (sel < 0) return ['pick', M.aim('pick', daily), '']; const d = M.list[sel]; return need(d) ? null : ['push', M.aim('push', sel), s('cPress')]; }
+  if (mode === 'walk') return store.seen.pan ? null : ['pan', v3(pan, 92, 60), s('walkCue'), 'swipe'];
   if (mode === 'port') return tray?.down ? ['take', M.at.hatch, s('cTake')] : null;
   if (mode === 'work') return K.cue?.(X) || null;
   if (mode === 'under') return groped ? null : ['reach', v3(-8, 5, 2), s('reach')];
@@ -226,7 +248,7 @@ function pose(h) { h.body.rotation.x = h.pitch + h.lean; h.k.rotation.y = h.yaw;
 function step(dt, t) {
   if (hold) { const h = hold; if (!h.busy) { h.yaw += h.vy * dt; h.vy = damp(h.vy, 0, 2.6, dt); if (h.ty != null) h.yaw = damp(h.yaw, h.ty + Math.sin(t * .7) * .22, 3, dt); h.shake = Math.max(0, h.shake - dt * .12); } else if (h.step) h.yaw = damp(h.yaw, Math.round(h.yaw / TAU) * TAU, 8, dt); if (mode === 'hold' || mode === 'make') { h.base ||= 0; if (!busy) h.g.position.set(h.lift.x, 126 + h.lift.y + Math.sin(t * 1.3) * .09, 120 + h.lift.z); } const sp = !h.busy || h.step ? K.steam?.(h) : null; if (sp && (h.st = (h.st || 0) + dt) > .11) { h.st = 0; for (const p of [].concat(sp)) puffs.steam(p); } K.live?.(h, dt, t, X); pose(h); }
   if (W.sign) W.sign.position.x = damp(W.sign.position.x, aside(), 2.6, dt);
-  pins(dt); idle(dt); snd.life(dt, t); M.update(dt, t); W.update(dt, t); puffs.update(dt, V.H, V.cam);
+  stroll(dt); pins(dt); idle(dt); snd.life(dt, t); M.update(dt, t); W.update(dt, t); puffs.update(dt, V.H, V.cam);
 }
 
 /* ---------- opening time ---------- */
@@ -234,7 +256,7 @@ async function boot() {
   const q0 = new URLSearchParams(location.search), touch = matchMedia('(pointer: coarse)').matches, q = q0.has('q') ? clamp(+q0.get('q') | 0, 0, 2) : touch ? ((navigator.deviceMemory || 4) < 4 || (navigator.hardwareConcurrency || 4) < 6 ? 0 : 1) : (navigator.hardwareConcurrency || 8) < 6 ? 1 : 2;
   K = await kindOf($stage.dataset.kind); words(K.words); const ex = {}; for (const o of [K.fonts, PLACE_FONTS, COIN_FONTS]) for (const k in o) ex[k] = (ex[k] || '') + o[k]; ex.dela = (ex.dela || '') + ($stage.dataset.ink || ''); ex.dot = (ex.dot || '') + '特注缶できましたいつものどうぞ産地直送はいり調整中です' + PLACES.map((p) => JSON.stringify(p.say)).join('') + JSON.stringify(K.idle || ''); gift = decode(K, history.state?.g || location.hash); const list = [...(K.draws || [])]; if (gift?.drink.custom && K.draws) list.push(gift.drink);
   const fonts = loadFonts(list, ex, 5000); V = new View(cv, q); makeStudio(V.r); await fonts;
-  ui = new UI({ ask: () => { cue = 99; M.wave = 0; snd.tick(); }, sound, album: () => { snd.ui(); ui.album(); }, errands: () => { snd.ui(); ui.errands(); }, place: visit, kind: swap, change, coin, under: look, shelf, make, toss, pay, buy: () => buy(), gift: () => { snd.ui(); ui.gift(hold.d, linkFor); hold.given = true; back(); }, photo, again: home, focus: (i) => { if (mode === 'buy') select(i); }, key: async (i) => { if (mode === 'hero') await begin(); if (mode !== 'buy') return; select(i); const n = need(M.list[i]); if (n) await pay(n); buy(i); } });
+  ui = new UI({ ask: () => { cue = 99; M.wave = 0; snd.tick(); }, sound, album: () => { snd.ui(); ui.album(); }, errands: () => { snd.ui(); ui.errands(); }, place: visit, kind: swap, change, coin, under: look, walk, poke, shelf, make, toss, pay, buy: () => buy(), gift: () => { snd.ui(); ui.gift(hold.d, linkFor); hold.given = true; back(); }, photo, again: home, focus: (i) => { if (mode === 'buy') select(i); }, key: async (i) => { if (mode === 'hero') await begin(); if (mode !== 'buy') return; select(i); const n = need(M.list[i]); if (n) await pay(n); buy(i); } });
   dress(K); W = new World(V.r, V.scene, q, M, V.post); W.bin.userData.label(K.bin); W.bin.visible = !M.mate; puffs = new Puffs(V.scene); V.pre = (c, h) => W.pre(c, h); V.hooks.push(step); M.credit = store.credit; M.free = store.free; snd.on = !store.muted;
   // The page picked a place before the machine had loaded.
   V.resize(cv.clientWidth, cv.clientHeight); ui.mode('hero'); arrive(gift ? gift.place : Math.max(0, PLACES.findIndex((p) => p.id === $stage.dataset.place))); tagDay(); ui.slots(M.list); ui.idle(0); ui.count(); layout(); V.go(shots.hero(), 0);
@@ -244,7 +266,7 @@ async function boot() {
   let rs; new ResizeObserver(() => { clearTimeout(rs); rs = setTimeout(() => { if (!cv.clientWidth) return; V.shot = null; V.resize(cv.clientWidth, cv.clientHeight); layout(); V.go(shotOf(mode), 0); }, 60); }).observe(cv); let ph = 0; new ResizeObserver(() => { const n = ui.panel.offsetHeight; if (Math.abs(n - ph) > 3 && portrait() && mode !== 'hero') { ph = n; layout(); V.go(shotOf(mode), .5); } }).observe(ui.panel);
   new IntersectionObserver(([e]) => { V.on = e.isIntersecting; if (snd.ctx) snd.hold(!V.on || document.hidden); }, { threshold: .02 }).observe(cv); document.addEventListener('visibilitychange', () => { if (snd.ctx) snd.hold(document.hidden || !V.on); }); addEventListener('hashchange', () => { if (decode(K, location.hash)) location.reload(); });
   // The photo stays up until the first real frame is on the canvas, then one dissolves into the other.
-  let shown = 0; const first = () => { if (++shown === 3) { V.hooks.splice(V.hooks.indexOf(first), 1); $stage.classList.add('ready'); } }; V.hooks.push(first); V.loop(); if (q0.has('dev')) Object.assign(window, { V, M, W, ui, store, G: { get mode() { return mode; }, get sel() { return sel; }, get hold() { return hold; }, get busy() { return busy; }, get tray() { return tray; }, X, begin, buy, take, act, finish, swap, get K() { return K; }, toBin, toss, home, look, make, visit, pay, coin, change, shelf, photo, select, roulette, reach, shots, snd, layout, go } });
+  let shown = 0; const first = () => { if (++shown === 3) { V.hooks.splice(V.hooks.indexOf(first), 1); $stage.classList.add('ready'); } }; V.hooks.push(first); V.loop(); if (q0.has('dev')) Object.assign(window, { V, M, W, ui, store, G: { get mode() { return mode; }, get sel() { return sel; }, get hold() { return hold; }, get busy() { return busy; }, get tray() { return tray; }, X, begin, buy, take, act, finish, swap, get K() { return K; }, toBin, toss, home, look, walk, poke, slide, make, visit, pay, coin, change, shelf, photo, select, roulette, reach, shots, snd, layout, go } });
 }
 function sound() { store.muted = !store.muted; snd.mute(store.muted); if (!store.muted) snd.start(); ui.sound(!store.muted); save(); }
 boot().catch((e) => { console.error(e); $stage.classList.add('ready', 'dead'); const p = document.createElement('p'); p.className = 'dead-note'; p.textContent = s('error'); $stage.append(p); });

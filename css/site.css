@@ -78,6 +78,15 @@ a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}
 .menu-towns{position:absolute;left:0;top:46px;width:272px;flex-wrap:wrap;padding:8px;background:rgba(16,17,20,.86);border-radius:12px;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .18s,transform .22s,visibility 0s .2s}.menu-towns.on{opacity:1;visibility:visible;transform:none;transition:opacity .18s,transform .22s}
 .backchip{display:none;font-weight:900;padding:0 13px 0 7px;gap:3px}[data-back] .backchip{display:inline-flex}
 
+.walkchip{display:none;font-weight:900;padding:0 13px 0 10px}[data-mode=buy] .walkchip{display:inline-flex}[data-mode=walk] .wherebox:not(.whatbox){display:block}.walkchip.new{position:relative}.walkchip.new:after{content:"";position:absolute;right:-3px;top:-3px;width:11px;height:11px;border-radius:50%;background:var(--yel);box-shadow:0 0 0 2px rgba(16,17,20,.75)}
+
+/* ---------- a look around ---------- */
+.p-dot{pointer-events:none}.pin.p-dot.on button{pointer-events:none}
+.dot{left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;padding:0;border:0;border-radius:50%;background:radial-gradient(circle,#fff 0 5px,var(--yel) 6px 9px,rgba(16,17,20,.6) 10px 11px,rgba(255,210,46,.4) 12px,transparent 21px)}
+.dot:before{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid var(--yel);animation:rip 1.9s ease-out infinite}
+.been .dot{background:radial-gradient(circle,rgba(255,255,255,.9) 0 4px,rgba(16,17,20,.45) 5px 7px,transparent 8px)}.been .dot:before{display:none}
+.finds{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none}.finds li{padding:5px 10px 6px;border-radius:6px;background:var(--paper2);color:var(--soft);font-size:13px;font-weight:700;line-height:1.3}.finds .on{color:var(--ink)}.finds .now{background:var(--yel)}
+
 /* ---------- things pinned to the machine ---------- */
 .pins{position:absolute;inset:0;z-index:4;pointer-events:none;overflow:hidden}
 .pin{position:absolute;left:0;top:0;width:0;height:0;visibility:hidden;opacity:0;transition:opacity .22s,visibility 0s .22s;will-change:transform}.pin.on{visibility:visible;opacity:1;transition:opacity .22s}.pin.on button{pointer-events:auto}
@@ -264,6 +273,7 @@ main>section.list:not(#stage){max-width:none;padding:clamp(56px,7vw,96px) max(cl
   html:not([data-mode=hero]) .lang{display:none}html:not([data-mode=hero]) .tools{margin-left:auto}:lang(zh) #hero h1 br{display:none}:lang(zh) #hero h1{font-size:min(14.2vw,64px)!important;white-space:nowrap}
   #hero{left:22px;right:22px;top:calc(var(--sat) + 60px);bottom:calc(var(--sab) + 142px);transform:none;max-width:none;display:flex;flex-direction:column;align-items:flex-start;pointer-events:none}#hero .kick{margin-bottom:12px;font-size:13px;padding:6px 9px}#hero h1{font-size:clamp(34px,11.4vw,58px)}:lang(en) #hero h1{font-size:clamp(32px,9.6vw,50px)}:lang(ja) #hero h1{font-size:clamp(32px,11vw,56px)}#hero .lead{margin-top:10px;font-size:15.5px;line-height:1.65}
   #stage:after{background:linear-gradient(rgba(9,11,20,.6),rgba(9,11,20,.3) 34%,transparent 48%)}
+  .walkchip{padding:0 9px}.walkchip span:not(.ic){display:none}
   .go{margin:auto 0 0;align-self:center;pointer-events:auto}
   #hero .more{display:none}
   #stage:not([data-mode=hero]) #hero{transform:translateY(-20px)}
@@ -282,6 +292,8 @@ main>section.list:not(#stage){max-width:none;padding:clamp(56px,7vw,96px) max(cl
   .memo{left:14px;top:calc(var(--sat) + 56px);transform:rotate(-2.5deg);width:min(230px,58vw);font-size:16px;padding:16px 16px 10px;line-height:28px;background-image:repeating-linear-gradient(transparent 0 27px,#cfe0ee 27px 28px)}.memo:before{width:70px;height:20px;top:-10px}
   .toast{top:calc(var(--sat) + 54px);font-size:15px}
 }
+/* the narrowest phones: the eye gets a place of its own under the bar */
+@media (max-width:389px){#bar .walkchip{position:absolute;right:0;top:48px}}@media (max-width:399px){:lang(en) #bar .walkchip{position:absolute;right:0;top:48px}}@media (max-width:345px){#bar .wide .ic{display:none}}
 @media (max-width:760px){
   body{font-size:16px}.how ol{grid-template-columns:1fr}.how ol>li{display:grid;grid-template-columns:38% minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:16px;padding:0 16px 0 0}
   .how ol img{grid-row:1/4;grid-column:1;width:100%;height:100%;min-height:190px;margin:0;aspect-ratio:auto}.how ol>li:before{grid-column:2;margin:0 -16px 0 -16px;padding:3px 16px 5px;font-size:16px}.how ol :is(b,p){grid-column:2}.how ol b{margin:12px 0 2px;font-size:19px}.how ol p{padding-bottom:16px;font-size:15px}
