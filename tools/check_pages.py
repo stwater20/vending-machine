@@ -8,7 +8,7 @@ import xml.etree.ElementTree as ET
 root = Path(__file__).resolve().parents[1]
 site = 'https://vending-machine.sectools.tw'
 langs = {'zh-Hant-TW':'', 'en':'/en', 'ja':'/ja'}
-towns = ('sapporo', 'kyoto', 'okinawa')
+towns = ('sapporo', 'kyoto', 'okinawa', 'fuji', 'nara')
 pages = ['', 'ice/', 'udon/', 'gacha/', 'tea/', 'omikuji/', 'pudding/', 'flowers/', 'museum/', 'guide/']
 pages += [town + '/' for town in towns]
 expected = {site + path + '/' + page for path in langs.values() for page in pages}

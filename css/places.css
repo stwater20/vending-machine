@@ -1,5 +1,7 @@
 /* Photo essays. Keep each Commons photograph fully visible in its original aspect ratio. */
 .journal{--night:#162a48;--acid:#ffce53;--accent:#205582;--muted:#d2ddeb}
+.journal.fuji{--night:#13365a;--acid:#ffbd56;--accent:#9e2c20;--muted:#e3f3ff}
+.journal.nara{--night:#274c3d;--acid:#ffcebf;--accent:#7c4227;--muted:#f3eddc}
 .journal.kyoto{--night:#421f2b;--acid:#ffbf72;--accent:#953d26;--muted:#f3d3c9}
 .journal.okinawa{--night:#004d55;--acid:#ffdb75;--accent:#00645c;--muted:#bfebe6}
 .journal :where(.mast,.opening,.notebook,.onward){width:min(1120px,91%);margin-inline:auto}
@@ -23,8 +25,8 @@
 .journal .stroll b{font:24px/1 Arial}
 .journal figure{margin-inline:auto;min-width:0;width:100%}
 .journal figure img{display:block;width:100%;border:6px solid #fffdf4;box-shadow:0 7px 22px #120c1229}
-.kyoto .opening{grid-template-columns:minmax(0,5fr) minmax(0,4fr)}
-.kyoto .opening figure{max-width:350px}
+:is(.kyoto,.fuji) .opening{grid-template-columns:minmax(0,5fr) minmax(0,4fr)}
+:is(.kyoto,.fuji) .opening figure{max-width:350px}
 .journal figcaption{font-size:13px;line-height:1.65;overflow-wrap:anywhere;color:var(--soft);margin-top:14px}
 .journal header figcaption{color:var(--muted)}
 .journal .notebook>*{padding-block:clamp(42px,5.5vw,82px)}
@@ -52,3 +54,10 @@
   .journal .headline p{line-height:1.72}
   .journal .stroll{margin-top:19px}
 }
+
+.journal .local-bottle{display:flex;gap:clamp(14px,4vw,52px);padding:18px clamp(16px,4vw,64px);align-items:center;color:var(--paper);background:var(--night);border-radius:12px;text-decoration:none;margin-bottom:40px}
+.local-bottle img{width:clamp(78px,19vw,155px);flex-shrink:0}
+.local-bottle strong{font-weight:900;font-size:clamp(20px,2.6vw,33px);line-height:1.2;color:var(--acid)}
+.local-bottle:hover strong{text-decoration:underline}
+.local-bottle p{margin-top:10px;max-width:42em;font-size:clamp(15px,1.5vw,19px);line-height:1.65}
+@media(max-width:820px){.journal:is(.kyoto,.fuji) .opening{grid-template-columns:minmax(0,1fr)}}

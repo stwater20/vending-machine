@@ -7,6 +7,7 @@ export const HOME = ['/', '/ja/', '/en/'][K];
 
 const S = {
   realTown: ['實拍與故事', '街の写真と物語', 'Street photos'],
+  localReward: ['回飲料機按「？？？」就有{d}！', '自販機の「？？？」で{d}が出るよ！', 'Choose “???” for {d}!'],
   stamps: ['散步集章冊', 'おさんぽスタンプ帳', 'Stamp book'],
   kick: ['踹一腳', '蹴る', 'Kick'],
   swallowed: ['咕嚕！它吃了 ¥{n}', 'ごくん！ ¥{n} が飲み込まれた', 'Gulp! It ate ¥{n}'],
@@ -25,8 +26,8 @@ const S = {
   kinds: [['飲料', '冰淇淋', '烏龍麵', '扭蛋', '御神籤', '手搖飲', '布丁', '花束'], ['飲みもの', 'アイス', 'うどん', 'ガチャ', 'おみくじ', '台湾茶', 'プリン', '花束'], ['Drinks', 'Ice cream', 'Noodles', 'Gacha', 'Fortunes', 'Bubble tea', 'Pudding', 'Flowers']], kind: ['換一台機器', '自販機をかえる', 'Try another machine'], dropped: ['掉出來了', '出てきました', 'Something dropped'], unopened: ['打開才知道是什麼', '開けてからのお楽しみ', 'Open it to find out'],
   walk: ['看看四周', 'まわりを見る', 'Look around'], walkSub: ['左右滑動，發亮的地方都可以點。', '左右に動かして、光っているところをタップ。', 'Slide left or right and tap whatever glows.'], walkSubM: ['左右拖曳，發亮的地方都可以點。', '左右にドラッグして、光っているところをクリック。', 'Drag left or right and click whatever glows.'], walkCue: ['左右滑', '左右にスワイプ', 'Slide'], walkPay: ['撿到 ¥{n}', '¥{n}を見つけた', 'Found ¥{n}'], walkAll: ['蓋上紀念章！再拿 ¥{n}', 'スタンプ獲得！ さらに ¥{n}', 'Street stamped! A bonus ¥{n}'], walkNew: ['還沒發現', 'まだ見つけていない', 'Not found yet'],
   place: ['換個地方', '場所をかえる', 'Go somewhere else'],
-  places: [['小樽', '大阪', '阿蘇', '瀨戶內', '台南', '東京', '札幌', '京都', '沖繩'], ['小樽', '大阪', '阿蘇', '瀬戸内', '台南', '東京', '札幌', '京都', '沖縄'], ['Otaru', 'Osaka', 'Aso', 'Setouchi', 'Tainan', 'Tokyo', 'Sapporo', 'Kyoto', 'Okinawa']],
-  scenes: [['雪夜', '雨巷', '盛夏', '黃昏', '廟口', '停車場', '大通公園', '東山', '紅瓦海岸'], ['雪の夜', '雨の横丁', '夏', '夕暮れ', '廟の前', '駐車場', '大通公園', '東山', '赤瓦の海辺'], ['Snowy night', 'Rainy alley', 'High summer', 'Dusk', 'Temple night', 'Coin parking', 'Odori Park', 'Higashiyama', 'Red tile coast']],
+  places: [['小樽', '大阪', '阿蘇', '瀨戶內', '台南', '東京', '札幌', '京都', '沖繩', '富士山', '奈良'], ['小樽', '大阪', '阿蘇', '瀬戸内', '台南', '東京', '札幌', '京都', '沖縄', '富士山', '奈良'], ['Otaru', 'Osaka', 'Aso', 'Setouchi', 'Tainan', 'Tokyo', 'Sapporo', 'Kyoto', 'Okinawa', 'Mt. Fuji', 'Nara']],
+  scenes: [['雪夜', '雨巷', '盛夏', '黃昏', '廟口', '停車場', '大通公園', '東山', '紅瓦海岸', '河口湖', '櫻花季'], ['雪の夜', '雨の横丁', '夏', '夕暮れ', '廟の前', '駐車場', '大通公園', '東山', '赤瓦の海辺', '河口湖', '桜の季節'], ['Snowy night', 'Rainy alley', 'High summer', 'Dusk', 'Temple night', 'Coin parking', 'Odori Park', 'Higashiyama', 'Red tile coast', 'Kawaguchiko', 'Cherry blossom']],
   shelfA: ['定番', '定番', 'Regulars'], shelfB: ['產地直送', '産地直送', 'Site specials'], shelf: ['換一櫃飲料', '商品を入れかえる', 'Swap the shelves'],
   soundOn: ['開聲音', '音を出す', 'Sound on'], soundOff: ['關聲音', '音を消す', 'Sound off'],
   album: ['喝過的', '飲んだもの', 'My drinks'], albumLead: ['喝過 {a} 款，還有 {b} 款沒喝到。', '{a}種類飲みました。あと{b}種類。', '{a} tasted, {b} to go.'], albumAll: ['全部喝過了。你比補貨的人還熟這台機器。', '全種類制覇。補充の人より詳しいです。', 'You’ve had every single one. The restocking guy knows less than you.'],

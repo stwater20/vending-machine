@@ -229,10 +229,13 @@ textarea{resize:none}input::placeholder,textarea::placeholder{color:#8b8577}.mis
 [data-mode=busted] .card{border-top:7px solid transparent;background:linear-gradient(var(--paper),var(--paper)) padding-box,repeating-linear-gradient(115deg,#dd4330 0 26px,#fff2da 26px 32px,#1673bc 32px 58px,#fff2da 58px 64px) border-box}
 [data-mode=jam] .card h2{color:#9c3517}
 .walk-links{display:flex;gap:0 14px;justify-content:flex-end;flex-wrap:wrap}
-.menu-towns button{width:calc(50% - 4px)}
+.menu-towns .stamp-link{display:grid;align-content:center;text-align:center;height:84px;line-height:1.16;padding-inline:4px;border-radius:8px;font-size:14px;font-weight:900;text-decoration:none;color:#5e2718;background:var(--yel)}
+.menu-towns .stamp-link strong{font-size:26px}
+.street .reward{margin-top:9px;font-size:14px;line-height:1.45;font-weight:900;color:#185340}
+.menu-towns :is(button,.stamp-link){width:calc(50% - 4px)}
 @media(min-width:760px),(max-aspect-ratio:43/50){
   .menu-towns{width:min(412px,calc(100vw - 20px))}
-  .menu-towns button{width:calc((100% - 16px)/3)}
+  .menu-towns :is(button,.stamp-link){width:calc((100% - 16px)/3)}
 }
 @media(max-width:430px){.menu-towns small{display:block}.menu-towns span{padding-inline:7px}}
 .street .book{display:block;color:#923818;text-align:right;font-size:14px;font-weight:900;margin-top:10px;text-underline-offset:4px}

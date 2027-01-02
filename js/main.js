@@ -36,7 +36,7 @@ const shots = {
   bin: () => ({ c: [91, 60, -8], w: 74, h: 78, fov: 30, az: -.05, y: 74 }),
   walk: () => {
     const scenic = PLACES[place].walkStart != null;
-    if (scenic && portrait()) return { c: [pan, 118, 0], w: 226, h: 268, fov: 46, az: .014, y: 108, fs: .008 };
+    if (scenic && portrait()) return { c: [pan, 118, 0], w: 226, h: 268, fov: 46, az: .014, y: 108, fs: .008, ...PLACES[place].walkLens };
     return { c: [pan, 128, 0], w: 60, h: portrait() ? 256 : 262, fov: 32, az: .03, y: 112, fs: scenic ? .008 : .03 };
   },
   under: () => portrait() ? { c: [-13, 21, 0], w: 62, h: 34, fov: 34, az: -.08, y: 8, fr: 30, fs: .12 } : { c: [-10, 12, 0], w: 84, h: 34, fov: 34, az: -.08, y: 9, fr: 30, fs: .12 },

@@ -1,5 +1,6 @@
 // The house menu, the secrets, and the made-to-order templates.
 import { W, TAU, t, vt, fill, grad, metal, circ, elli, rect, poly, rnd, seal, back, fillWave } from './label.js';
+import { SPECIALS } from './local-drinks.js';
 import { SITES } from './sites.js';
 
 /* ---------- the drinks ---------- */
@@ -230,7 +231,7 @@ const D = [
 ];
 
 for (const [k, v] of Object.entries({ ramune: 'marble-run', mukuchi: 'coffee', bito: 'coffee', zangyo: 'cant-write-my-paper', orange: 'city-soundscape', sanji: 'sunlight', mizu: 'central-mountain-range', nazo: 'gacha-sho' })) D.find((d) => d.id === k).site = v;
-export const DRINKS = [...D, ...SITES];
+export const DRINKS = [...D, ...SITES, ...SPECIALS];
 export const byId = Object.fromEntries(DRINKS.map((d) => [d.id, d]));
 export const SHELVES = [D.filter((d) => !d.secret), SITES];
 export const COLLECT = DRINKS.filter((d) => !d.special);
@@ -247,4 +248,3 @@ export const TEMPLATES = [
 ];
 
 export const custom = (tpl, name, flavor, hot) => { const T = TEMPLATES[tpl] || TEMPLATES[0]; return { id: 'custom', kind: 'can', price: 300, vol: '350ml', hot: hot ? 1 : 0, fizz: hot ? 0 : 1, metal: T.metal || .15, custom: { tpl, name, flavor }, zh: [name, flavor, ''], ja: [name, flavor, ''], en: [name, flavor, ''], draw(c, H) { T.draw(c, H, name, flavor); } }; };
-

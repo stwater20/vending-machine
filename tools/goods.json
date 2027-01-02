@@ -1245,6 +1245,52 @@
 "Bonito broth",
 "“Your parcel could not be del—” Don’t click."
 ]
+},
+{
+"id": "fuji-soda",
+"price": 100,
+"hot": false,
+"secret": true,
+"special": false,
+"place": "fuji",
+"zh": [
+"逆富士汽水",
+"河口湖限定",
+"一座富士山在瓶肩，另一座倒映在湖裡。別搖，會下雪。"
+],
+"ja": [
+"さかさ富士サイダー",
+"河口湖限定",
+"ボトルの肩に富士山、湖には逆さ富士。振ると雪が降ります。"
+],
+"en": [
+"Fuji Reflection Soda",
+"Kawaguchiko only",
+"One peak on the bottle, one in the lake. Shake for a snowstorm."
+]
+},
+{
+"id": "fawn-tea",
+"price": 100,
+"hot": false,
+"secret": true,
+"special": false,
+"place": "nara",
+"zh": [
+"小鹿鞠躬奶茶",
+"奈良限定",
+"轉開瓶蓋前，小鹿先跟你鞠個躬。"
+],
+"ja": [
+"おじぎミルクティー",
+"奈良限定",
+"ふたをひねる前に、子鹿がぺこり。"
+],
+"en": [
+"Bowing Fawn Milk Tea",
+"Nara only",
+"The fawn on the cap bows before you twist it off."
+]
 }
 ],
 "ice": [

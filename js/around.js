@@ -47,6 +47,16 @@ const streets = {
     hibiscus: { zh: ['朱槿花叢', '沒有零錢掉出來，只有花粉。哈啾！'], ja: ['ハイビスカス', '落ちてきたのは小銭じゃなくて花粉。ハクション！'], en: ['Hibiscus', 'You shake out some pollen. Achoo! Still no loose change.'] },
     islandBoat: { zh: ['海上的白帆', '船長向你鳴笛，問你要不要幫忙送冰。'], ja: ['白い帆', '船長の汽笛だ。氷の配達、手伝ってくれる？'], en: ['A white sail', 'A toot from the skipper. Can you help with the ice delivery?'] },
   },
+  fuji: {
+    maple: { zh: ['紅葉雨', '伸手想接一片，結果口袋裡多了五片。'], ja: ['もみじの雨', '一枚つかむつもりが、ポケットに五枚入っていた。'], en: ['A shower of maple leaves', 'You reached for one leaf. Five more landed in your pocket.'] },
+    lookout: { zh: ['湖畔望遠鏡', '望遠鏡自己轉向富士山，拍照比我還熟練。'], ja: ['湖畔の望遠鏡', '自分で富士山を見つけた。撮影は任せてよさそう。'], en: ['Lakeside telescope', 'It found Mount Fuji all by itself. Maybe it can take my photo too.'] },
+    swan: { zh: ['天鵝腳踏船', '一聽到要踩踏板，船長就假裝自己是真天鵝。'], ja: ['スワンボート', 'ペダルをこぐ番になったら、船長は本物の白鳥のふり。'], en: ['Swan pedal boat', 'The skipper pretends to be a real swan when it’s time to pedal.'] },
+  },
+  nara: {
+    bowDeer: { zh: ['很有禮貌的小鹿', '你也鞠了一躬。現在誰先抬頭？'], ja: ['おじぎする鹿', 'こちらもぺこり。さて、どっちが先に顔を上げる？'], en: ['A very polite deer', 'You bow back. Now who looks up first?'] },
+    sakura: { zh: ['櫻吹雪', '花瓣落在小鹿耳邊。牠今天打扮過了。'], ja: ['桜吹雪', '耳もとに花びらをひとひら。今日の鹿はおしゃれさん。'], en: ['Cherry blossom shower', 'A petal by one ear. The deer is dressed up for the occasion.'] },
+    stoneLamp: { zh: ['石燈籠', '才點一盞，後面整排都跟著醒了。'], ja: ['石灯籠', 'ひとつ灯すと、奥の灯籠まで順番に目を覚ました。'], en: ['Stone lanterns', 'Light one and the whole row wakes up, one by one.'] },
+  },
 };
 const N = Object.assign({}, ...Object.values(streets));
 export const TOWN = Object.keys(streets);

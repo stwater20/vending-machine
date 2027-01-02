@@ -24,6 +24,14 @@ async function render(page,kind) {
       const cv=canvas(w,h),ctx=cv.getContext('2d');ctx.imageSmoothingQuality='high';ctx.drawImage(r.domElement,0,0,w,h);
       o.removeFromParent(); if(parent)parent.add(o);return cv;
     }
+    if(kind==='drink'){
+      for (const d of K.all.filter(d=>['fuji','nara'].includes(d.place))) {
+        const g=K.make(d,{fine:true,glow:.055});
+        save('img/d/'+d.id+'.webp',icon(g,448,640,11.2,7.1,.115,-.1));
+        K.scrap(g);
+      }
+      r.dispose();return files;
+    }
     const icons=K.all.map(d=>{
       const g=K.make(d,{fine:true,glow:.04});
       if (!pudding) for(const head of g.userData.parts.heads)head.children[0].morphTargetInfluences[0]=0;
@@ -150,12 +158,12 @@ async function parking(browser) {
     const shot=(w,h,x,y,span,high,az=.1)=>V.capture(w,h,{c:[x,y,0],w:span,h:high,fov:33,az,y:98}).toDataURL('image/webp',.91).split(',')[1];
     const files={'parking':shot(720,960,23,112,236,281),'s-parking':shot(240,180,16,114,310,228),'parking-wide':shot(1440,810,28,110,449,246,.09)};
     const bg=V.capture(1200,630,{c:[-91,112,0],w:575,h:300,fov:32,az:.06,y:104});
-    const titles=[['散步集章冊','九條街，二十七個小發現。'],['おさんぽ|スタンプ帳','9つの町、27のしかけ。'],['Street stamp|book','9 streets • 27 hidden surprises']];
+    const titles=[['散步集章冊','十一條街，三十三個小發現。'],['おさんぽ|スタンプ帳','11の町、33のしかけ。'],['Street stamp|book','11 streets • 33 hidden surprises']];
     for (const [i,[name,sub]] of titles.entries()){
       const cv=document.createElement('canvas');cv.width=1200;cv.height=630;
       const c=cv.getContext('2d');c.drawImage(bg,0,0);
       const shade=c.createLinearGradient(0,0,670,0);shade.addColorStop(0,'#0c1828fa');shade.addColorStop(.69,'#0c1828ee');shade.addColorStop(1,'#0c182800');c.fillStyle=shade;c.fillRect(0,0,670,630);
-      c.fillStyle='#fbd332';c.font='900 27px Arial';c.fillText('VENDING MACHINE  /  01 – 09',49,125,451);
+      c.fillStyle='#fbd332';c.font='900 27px Arial';c.fillText('VENDING MACHINE  /  01 – 11',49,125,451);
       c.fillStyle='#fff9e8';c.font='900 88px "Helvetica Neue","PingFang TC","Hiragino Sans",sans-serif';
       const lines=name.split('|');
       lines.forEach((line,index)=>c.fillText(line,46,(lines.length===1?329:273)+index*94,458));
@@ -171,9 +179,12 @@ async function places(browser) {
   const titles={
     sapporo:['札幌的販賣機','札幌の自動販売機','Vending Machines|in Sapporo','ODORI PARK','#ffbd56'],
     kyoto:['京都的販賣機','京都の自動販売機','Vending Machines|in Kyoto','HIGASHIYAMA','#ff9471'],
-    okinawa:['沖繩的販賣機','沖縄の自動販売機','Vending Machines|in Okinawa','OKINAWA','#7ee4dc']
+    okinawa:['沖繩的販賣機','沖縄の自動販売機','Vending Machines|in Okinawa','OKINAWA','#7ee4dc'],
+    fuji:['富士山的販賣機','富士山の自動販売機','Vending Machines|near Mt. Fuji','KAWAGUCHIKO','#ffc653'],
+    nara:['奈良的販賣機','奈良の自動販売機','Vending Machines|in Nara','NARA PARK','#f7bbba']
   };
   for(const [id,labels] of Object.entries(titles)){
+    if(process.argv.includes('--new')&&!['fuji','nara'].includes(id))continue;
     const p=await browser.newPage({viewport:{width:1280,height:800}});
     await load(p,'/?dev&place='+id+'&q=2');
     const shots=await p.evaluate(({id,labels})=>{
@@ -210,6 +221,11 @@ module.exports={launch,load,origin};
 if(require.main===module)(async()=>{
   const browser=await launch();
   try {
+    if(process.argv.includes('--drinks')) {
+      const page=await browser.newPage();
+      await load(page,'/?dev&q=1&place=rice');
+      return await render(page,'drink');
+    }
     if(process.argv.includes('--posters')) return await posters(browser);
     if(process.argv.includes('--places')) return await places(browser);
     if(process.argv.includes('--parking')) return await parking(browser);

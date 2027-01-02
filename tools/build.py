@@ -4,7 +4,9 @@ import re, datetime, glob, hashlib, html, importlib, json, os, subprocess, sys
 sys.dont_write_bytecode = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import text as X, text_museum as Z, text_guide as B
-from text_places import CITIES
+from text_places import CITIES as FIRST_CITIES
+from text_lakes import CITIES as SPRING_AUTUMN
+CITIES = {**FIRST_CITIES, **SPRING_AUTUMN}
 
 class Words:
     """One machine's words. Anything it does not say itself, the drink machine says for it."""
@@ -80,6 +82,8 @@ HUSH = '<script>/^#g=/.test(location.hash)&&history.replaceState({g:location.has
 PLACE = '<script>!function(){var p=' + json.dumps([town for town, _, _ in X.TOWNS]) + ',d=new Date,h=d.getHours(),m=d.getMonth(),i=-1;try{i=JSON.parse(localStorage.getItem("corner-vending-1")).place}catch(e){}var q=p.indexOf(new URLSearchParams(location.search).get("place"));if(q>=0)i=q;if(!(i>=0&&i<p.length))i=h>=6&&h<16?2:h>=16&&h<19?3:m>9||m<3?0:1;document.getElementById("stage").dataset.place=p[i];document.getElementById("poster").style.backgroundImage="url(/img/"+p[i]+".webp)"}()</script>'
 
 CITY_ALT = {
+    'fuji': ['遊戲中的河口湖，紅葉下的販賣機背後有天鵝船與雪頂富士山', 'ゲームの河口湖。紅葉の下の自販機、スワンボートと雪化粧の富士山', 'A maple tree, a red machine and a swan boat against Mount Fuji in the 3D game'],
+    'nara': ['遊戲中的奈良，斑點小鹿站在櫻花樹下，旁邊是深褐色販賣機和石燈籠', 'ゲームの奈良。桜の下に子鹿、濃茶色の自販機、石灯籠', 'A fawn, a brown vending machine and stone lanterns under cherry trees in the 3D Nara scene'],
     'sapporo': ['札幌雪夜的 3D 場景，雪白的小鳥坐在電視塔旁的長椅上', '雪の札幌を描いた3Dゲーム。ベンチのシマエナガと時計の光るテレビ塔', 'A snowy vending machine, a long-tailed tit and the glowing TV Tower in the 3D Sapporo scene'],
     'kyoto': ['京都東山的 3D 茶屋街角，金魚風鈴、紙傘與遠方的五重塔', '3Dゲームの東山。茶屋の金魚の風鈴と和傘、遠くに五重塔', 'A goldfish wind chime, a paper parasol and a distant pagoda in the 3D Kyoto scene'],
     'okinawa': ['沖繩海岸的 3D 販賣機，朱槿、紅瓦和看海的風獅爺', '3Dゲームの沖縄。赤瓦とハイビスカス、海を眺めるシーサー', 'A seaside vending machine, hibiscus flowers, red tiles and a shisa in the 3D Okinawa scene'],
@@ -119,6 +123,13 @@ def city(i, town):
         photos.append(f"""<figure><img src="{src}" width="{w}" height="{h}" alt="{q(alt)}" {load}>
 <figcaption>{e(author)} · <a href="{e(source)}">{e(title)}</a> · <a rel="license" href="{e(license_url)}">{e(name)}</a><br>{photo_note}</figcaption></figure>""")
         chapters.append(f'<div class="observation"><p class="tag">{j+1:02}　{(tab, area)[j]}</p><h2>{q(subhead)}</h2><p>{q(paragraph)}</p></div>')
+    bottle = next((d for d in GOODS['drink'] if d.get('place') == town), None)
+    reward = ''
+    if bottle:
+        product_name = e(bottle[K[i]][0])
+        prompt = q(B.STAMP_DRINK)
+        reward = f"""<a class="local-bottle" href="{play_url}"><img src="/img/d/{bottle['id']}.webp" width="448" height="640" alt="{product_name}" loading="lazy">
+<div><strong>{product_name} →</strong><p>{prompt}</p></div></a>"""
     article = ld({'@context':'https://schema.org','@type':'Article','headline':data['h1'][i], 'description':data['desc'][i],
                   'url':url,'inLanguage':lang,'mainEntityOfPage':url,'image':images + [{'@type':'ImageObject','contentUrl':SITE + shot,'caption':CITY_ALT[town][i]}],
                   'author':{'@type':'Organization','name':'SecTools.tw','url':'https://sectools.tw/'},
@@ -137,7 +148,7 @@ def city(i, town):
 <section class="setting">{photos[1]}<div>{chapters[1]}<a class="more-info" href="{e(info_url)}">{q(info)} ↗</a></div></section>
 <section class="game-scene"><img src="{shot}" width="1440" height="810" alt="{q(CITY_ALT[town])}" loading="lazy">
 <div><p class="tag">03　{game_label}</p><h2>{jump}</h2><p>{q(data['play'])}</p>
-<div class="paths">{walk}<a href="{play_url}">{buy} →</a></div></div></section>
+<div class="paths">{walk}<a href="{play_url}">{buy} →</a></div></div></section>{reward}
 </div></article>
 <div class="onward">{city_links(i,town)}<a class="guide-link" href="{path(i,'guide')}#{town}">{q(B.PROMO)} →</a></div>
 </main><footer class="foot"><nav>{''.join(f'<a href="{path(i, k)}">{q(T[k].SHORT)}</a>' for k in KINDS)}</nav><p>{X.BY[i]}</p></footer></body></html>
@@ -232,7 +243,8 @@ def guide(i):
             href = f'{path(i, k)}?place={town}'
             product = e(item[K[i]][0])
             finds.append(f'<li><a href="{href}"><img src="/img/d/{item["id"]}.webp" width="88" height="110" alt="{product}" loading="lazy"><b>{product}</b><small>{q(T[k].SHORT)} · {e(routes[k])}</small></a></li>')
-        spoilers = f'<details><summary>{q(B.SHOW)} ({len(finds)})</summary><p>{q(B.CHANCE)}</p><ul>{"".join(finds)}</ul></details>' if finds else ''
+        extra_tip = f'<p>{q(B.STAMP_DRINK)}</p>' if any(d.get('place') == town for d in GOODS['drink']) else ''
+        spoilers = f'<details><summary>{q(B.SHOW)} ({len(finds)})</summary><p>{q(B.CHANCE)}</p>{extra_tip}<ul>{"".join(finds)}</ul></details>' if finds else ''
         story = f'<a class="story" href="{path(i, town)}">{e(q(CITIES[town]["h1"]))} →</a>' if town in CITIES else ''
         cards.append(f"""<article class="stop" id="{town}">
 <img class="street-photo" src="/img/{town}.webp" alt="{e(q(name))}" width="720" height="960" loading="lazy">

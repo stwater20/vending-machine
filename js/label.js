@@ -1,7 +1,7 @@
 // Drawing kit for the labels. Canvas 2D: x = 0 is the front of the can, y runs down.
 export const TAU = Math.PI * 2;
 export const W = 1024;
-export const KINDS = { can: 572, short: 592, slim: 764, pet: 430, bcan: 545, spet: 410 };
+export const KINDS = { can: 572, short: 592, slim: 764, pet: 430, bcan: 545, spet: 410, peakpet: 351, fawnpet: 324 };
 
 /* ---------- type ---------- */
 const F = {
@@ -46,7 +46,7 @@ export function back(c, H, d, ink = '#222', bg = null) {
     const px = Math.min(19, h / 17); let y = y0 + px * 1.4; const line = (a, b) => { t(c, a, -156, y, px * .8, 'kaku', ink, { al: 'left', w: 700 }); t(c, b, -156 + px * 4.6, y, px * .8, 'kaku', ink, { al: 'left', w: 500, mw: 312 - px * 4.6 }); y += px * 1.36; };
     line('品名', d.ja[1]); line('原材料名', d.raw || '水、砂糖、気持ち／香料'); line('内容量', d.vol); line('賞味期限', '思い出したときに'); line('保存方法', '人にあげないこと'); line('販売者', '角の自販機');
     y += px * .3; c.fillStyle = bg ? '#fff' : 'rgba(255,255,255,.92)'; c.fillRect(-156, y, 176, Math.min(64, y0 + h - y - 10)); c.fillStyle = '#111'; const r = rnd(d.id.length * 977 + d.price); let x = -148; while (x < 8) { const w = 1.6 + Math.floor(r() * 3) * 1.8; c.fillRect(x, y + 6, w, Math.min(50, y0 + h - y - 24)); x += w + 2 + r() * 4; }
-    c.strokeStyle = ink; c.lineWidth = 3.4; c.beginPath(); c.arc(88, y + 32, 24, .5, TAU - .3); c.stroke(); poly(c, [[106, y + 6], [118, y + 26], [98, y + 24]], ink); t(c, d.kind === 'pet' || d.kind === 'spet' ? 'PET' : d.kind === 'short' ? 'スチール' : 'アルミ', 88, y + 33, d.kind === 'short' ? 10 : 13, 'kaku', ink);
+    c.strokeStyle = ink; c.lineWidth = 3.4; c.beginPath(); c.arc(88, y + 32, 24, .5, TAU - .3); c.stroke(); poly(c, [[106, y + 6], [118, y + 26], [98, y + 24]], ink); t(c, d.kind.endsWith('pet') ? 'PET' : d.kind === 'short' ? 'スチール' : 'アルミ', 88, y + 33, d.kind === 'short' ? 10 : 13, 'kaku', ink);
     c.restore();
   }
   c.restore();

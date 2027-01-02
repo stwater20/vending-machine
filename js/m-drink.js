@@ -1,5 +1,7 @@
 // The drink machine: cans and bottles, two shelves, a lucky draw and a can with your name on it.
 import { T, TAU, v3, lerp, ease, clamp } from './gfx.js';
+import { fujiAd, naraAd } from './local-drinks.js';
+import { stampBook } from './around.js';
 import { sapporoAd } from './ad-sapporo.js';
 import { kyotoAd } from './ad-kyoto.js';
 import { okinawaAd } from './ad-okinawa.js';
@@ -11,7 +13,7 @@ import { strip, LIMIT } from './gift.js';
 import { s, L } from './i18n.js';
 
 const RED = '#c5301c', $ = (q) => document.querySelector(q), rnd = Math.random;
-const isPet = (d) => d.kind === 'pet' || d.kind === 'spet', top = (h) => h.body.localToWorld(v3(0, h.D.h / 2, 0));
+const isPet = (d) => d.kind.endsWith('pet'), top = (h) => h.body.localToWorld(v3(0, h.D.h / 2, 0));
 const cabinet = {
   cols: 8, rows: 3, scale: 1.16, paint: RED, shelves: SHELVES, item: makeDrink, scrap: disposeDrink,
   sign: (c, W, H) => { c.fillStyle = '#fff6e2'; c.fillRect(0, 0, W, H); const s = (t, x, a, f, col, z) => { c.font = fontOf(f, z); c.fillStyle = col; c.textAlign = a; c.textBaseline = 'middle'; c.fillText(t, x, H / 2 + 4); }; s('かどの自販機', W / 2, 'center', 'dela', RED, 92); s('つめた〜い', 44, 'left', 'dela', '#1b6fc0', 50); s('あったか〜い', W - 44, 'right', 'dela', '#d8402b', 50); c.fillStyle = '#1b6fc0'; c.fillRect(0, H - 9, W / 2, 9); c.fillStyle = '#d8402b'; c.fillRect(W / 2, H - 9, W / 2, 9); },
@@ -22,6 +24,8 @@ const cabinet = {
 };
 
 const localPaint = {
+  fuji: { paint:'#cc3727', ink:'#9c2d25', light:'#fff4d5', word:'河口湖', sign:'富士山　湖畔売店', ad:fujiAd },
+  nara: { paint:'#533327', ink:'#1c583e', light:'#fff5dc', word:'鹿のまち', sign:'奈良　木かげの店', ad:naraAd },
   sapporo: { paint:'#124876', ink:'#1c548b', light:'#fff7d9', word:'さっぽろ', sign:'札幌　雪の売店', ad:sapporoAd },
   kyoto: { paint:'#f1ddce', ink:'#a63258', light:'#fff3d8', word:'東山茶屋', sign:'京の茶屋　東山', ad:kyotoAd },
   okinawa: { paint:'#098e8d', ink:'#007474', light:'#fff4cb', word:'めんそーれ', sign:'島のソーダ屋', ad:okinawaAd }
@@ -62,6 +66,9 @@ class DrinkCabinet extends Cabinet {
 /** Pull the tab or twist the cap. A shaken soda has its own opinion. */
 async function open(h, X) {
   const { V, snd, puffs } = X, u = h.k.userData.parts, d = h.d, burst = d.fizz && h.shake > 1; h.ty = 0; X.seen('turn'); V.tween(.35, (e) => { h.pitch = e * .5; }); await V.wait(.32);
+  if (d.kind === 'fawnpet') {
+    await V.tween(.68, e => { u.cap.rotation.x = .45 * Math.sin(Math.PI*e); }, ease.inOut);
+  }
   if (u.tab) { snd.tab(d.fizz); await V.tween(.16, (e) => { u.tab.rotation.x = -e * 1.15; u.tab.position.y = h.k.userData.h - .33 + e * .35; }); u.mouth.visible = true; if (d.fizz) puffs.fizz(top(h).add(v3(0, 0, 1.6)), burst ? 120 : 26, burst ? 1.7 : 1); await V.tween(.3, (e) => { u.tab.rotation.x = -1.15 + e * 1.05; u.tab.position.y = h.k.userData.h + .02 - e * .33; }); }
   else { snd.cap(); const y = u.cap.position.y; await V.tween(.55, (e) => { u.cap.rotation.y = e * 9; u.cap.position.y = y + e * .9; }, ease.lin); if (d.fizz) puffs.fizz(top(h), burst ? 120 : 20, burst ? 1.7 : 1); await V.tween(.42, (e) => { u.cap.position.set(e * 9, y + .9 + Math.sin(e * 2.6) * 3 - e * e * 13, e * 5); u.cap.rotation.z = -e * 4; }, ease.lin); u.cap.visible = false; }
   if (burst) { X.ui.toast(s('shaken')); h.level = .55; navigator.vibrate?.([60, 30, 90]); } V.tween(.5, (e) => { h.pitch = .5 - e * .36; }); if (burst) { X.collect(); return 2; }
@@ -83,9 +90,11 @@ export default {
   rig: (r, q) => new DrinkCabinet(r, q, cabinet), make: makeDrink, scrap: disposeDrink, dim: (d) => DIM[d.kind],
   tagged: (n) => n % 23,
   /** What actually comes out. Mostly what you asked for. */
-  fate(d, free, { got, town }) {
+  fate(d, free, { got, town, store }) {
+    const local = d.special && DRINKS.find(x => x.place === town);
+    if (local && !got[local.id] && stampBook(store.spots).towns.some(t => t.town === town && t.done)) return local;
     if (free && (!got.kin || rnd() < .22)) return byId.kin; if (!d.special) return d;
-    const local = DRINKS.find((x) => x.place === town), hid = [byId.purin, byId.mu], r = rnd(); if (local && (!got[local.id] ? r < .6 : r < .22)) return local; const fresh = hid.filter((x) => !got[x.id]); if (fresh.length && r < .92) return fresh[rnd() * fresh.length | 0]; if (r < .45) return hid[rnd() * 2 | 0]; const any = DRINKS.filter((x) => !x.secret && !x.special); return any[rnd() * any.length | 0];
+    const hid = [byId.purin, byId.mu], r = rnd(); if (local && (!got[local.id] ? r < .6 : r < .22)) return local; const fresh = hid.filter((x) => !got[x.id]); if (fresh.length && r < .92) return fresh[rnd() * fresh.length | 0]; if (r < .45) return hid[rnd() * 2 | 0]; const any = DRINKS.filter((x) => !x.secret && !x.special); return any[rnd() * any.length | 0];
   },
   hello(h) { const lq = h.k.userData.parts.liquid; h.level = 1; if (lq) { h.plane = new T.Plane(v3(0, -1, 0), 1e4); lq.material.clippingPlanes = [h.plane]; lq.material.side = T.DoubleSide; } },
   steps: (d) => [{ k: 'open', t: isPet(d) || d.kind === 'bcan' ? 'twist' : 'open', run: open }, { k: 'sip', t: 'sip', bite: 1, run: sip }, { k: 'sip', t: 'sip2', bite: 1, run: sip }, { k: 'sip', t: 'last', bite: 1, run: sip }], grip: top, done: { t: 'toss', bin: (d) => isPet(d) ? 1 : 0 },

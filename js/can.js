@@ -3,6 +3,7 @@ import { T, lin, merge, TAU, lerp } from './gfx.js';
 import { paint, KINDS } from './label.js';
 
 export const DIM = { // centimetres: radius, height, label from/to
+  peakpet: { r: 3.58, h: 14.2, y0: 1.6, y1: 8.75 }, fawnpet: { r: 3.3, h: 13.8, y0: 1.1, y1: 7.6 },
   can: { r: 3.3, h: 12.2, y0: .55, y1: 11.7 }, short: { r: 2.65, h: 10.5, y0: .42, y1: 10.02 }, slim: { r: 2.65, h: 13.3, y0: .5, y1: 12.85 },
   pet: { r: 3.3, h: 20.8, y0: 6.5, y1: 15.2 }, bcan: { r: 3.3, h: 16.6, y0: .6, y1: 11.7 }, spet: { r: 2.9, h: 15.6, y0: 3.9, y1: 11.2 },
 };
@@ -39,6 +40,29 @@ function geos(kind, fine) {
   } else if (kind === 'bcan') {
     o.label = lathe([[r - .2, y0], [r - .03, y0 + .24], [r, y0 + .5], [r, y1]], L); o.neck = lathe(curve(0, 0, 14, (t) => [lerp(r, 1.55, sm(t)), lerp(y1, 14.3, t)]), { seg });
     o.alu = lathe([[.01, .5], [r * .66, .4], [r * .74, .05], [r * .8, 0], [r * .86, .08], [r - .2, y0]], { seg }); o.finish = lathe([[1.55, 14.3], [1.6, 14.4], [1.6, 14.7], [1.4, 14.8], [1.4, 16.2], [1.3, 16.3], [1.18, 16.25], [1.1, 15.6]], { seg }); o.cap = lathe([[1.84, 0], [1.88, .1], [1.88, 1.7], [1.8, 1.9], [.01, 1.95]], { seg: fine ? 120 : 48, mod: (a) => 1 + .012 * Math.sign(Math.sin(a * 30)) }); o.capY = 14.75; o.top = h;
+  } else if (kind === 'peakpet' || kind === 'fawnpet') {
+    // Sculpted PET. The two bottles have different shoulders, feet and closures.
+    const peak=kind==='peakpet';
+    const profile=peak ?
+      [[.01,.48],[2.52,.26],[3.05,.04],[3.42,.15],[r,.4],[r,1],[3.41,1.2],[3.47,1.38],[3.38,y0],[2.94,y1],[2.93,9],[2.61,9.62],[1.52,12.05],[1.34,12.25]] :
+      [[.01,.43],[2.3,.17],[2.61,.04],[3,.11],[3.21,.5],[3.25,y0],[3.25,y1],[r,7.75],[3.17,8.25],[2.88,8.63],[2.22,9.03],[1.73,9.18],[1.68,9.45]];
+    const neck=profile.at(-1)[0], ny=profile.at(-1)[1];
+    o.shell=lathe([...profile,[neck+.14,ny+.1],[neck+.14,ny+.25],[neck,ny+.32],[neck,ny+.91],[neck-.2,ny+.94]],{seg});
+    o.liquid=lathe([...profile.map(([a,b])=>[Math.max(.01,a-.11),b+.06]),[.01,ny+.07]],{seg});
+    o.label=lathe([[peak?3.42:3.31,y0],[peak?2.99:3.31,y1]],L);
+    o.capY=ny+.34;
+    o.cap=lathe(peak ? [[1.57,0],[1.62,.18],[1.6,1.23],[1.47,1.51],[.01,1.53]] :
+      [[1.95,0],[2.14,.2],[2.18,.85],[2.1,1.55],[1.81,2.16],[1.23,2.54],[.01,2.71]],{seg,mod:a=>1+.015*Math.sin(a*32)});
+    if(peak){
+      const frost=lathe([[2.24,10.67],[1.45,12.4],[1.31,12.59]],{seg});
+      const pos=frost.attributes.position;
+      for(let i=0;i<pos.count;i++) if(pos.getY(i)<11){
+        const a=Math.atan2(pos.getX(i),pos.getZ(i)),drop=.43*Math.sin(a*9)+.19*Math.cos(a*15);
+        pos.setXYZ(i,pos.getX(i)*(1+drop*.2),10.67-drop,pos.getZ(i)*(1+drop*.2));
+      }
+      frost.computeVertexNormals();o.snow=frost;
+    }else o.face=new T.SphereGeometry(1, fine?24:12, fine?16:8);
+    o.top=h;
   } else {
     const nr = 1.32, neckY = h - 2.6, s = kind === 'pet' ? 1 : .86, ribs = kind === 'pet' ? 3 : 2;
     const wall = (k) => { const p = [[.01, .7], [r * .5, .6], [r * .74, .12], [r * .84, 0], [r * .95, .22], [r, .9]]; for (let i = 1; i <= ribs * 12; i++) { const t = i / (ribs * 12); p.push([r - .13 * (.5 - .5 * Math.cos(t * ribs * TAU)), lerp(.9, y0 - .15, t)]); } p.push([r - .06, y0], [r - .06, y1]); for (let i = 1; i <= 16; i++) { const t = i / 16; p.push([lerp(r, nr, Math.pow(sm(t), 1.12)) + .05 * Math.sin(t * 20) * (1 - t) * s, lerp(y1 + .1, neckY, t)]); } return p.map(([a, y]) => [Math.max(.01, a - k), y + (k ? k * .8 : 0)]); };
@@ -80,6 +104,25 @@ export function makeDrink(d, { fine = false, glow = 0, res = fine ? 2048 : 512 }
   if (k.shell) { const c0 = lin(d.liquid), hs = c0.getHSL({}); c0.setHSL(hs.h, Math.min(1, hs.s * 1.12), hs.l * .92); const lq = own({ color: c0, emissive: c0.clone().multiplyScalar(.1 + glow * .34), roughness: .3, envMapIntensity: .25, transparent: !!d.clear, opacity: d.clear ? .55 : 1 }); u.liq = lq;
     lq.onBeforeCompile = (s) => { s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', 'float ed = pow(1. - abs(dot(normalize(normal), normalize(vViewPosition))), 1.6); outgoingLight *= mix(1.12, .5, ed);\n#include <opaque_fragment>'); }; lq.customProgramCacheKey = () => 'liq'; add(k.liquid, lq, 'liquid'); const s = add(k.shell, m.shell, 'shell'); s.renderOrder = 3; s.castShadow = false; if (fine) g.children.find((x) => x === s).castShadow = false; }
   if (k.cap) { const c = add(k.cap, plain(d.cap || '#ffffff', .42), 'cap'); c.position.y = k.capY; }
+  if (k.snow) add(k.snow,plain('#effbff',.3));
+  if (k.face) {
+    const chestnut=plain('#b65c30'), cream=plain('#fff2cb'), pink=plain('#faaca2'), dark=plain('#341611');
+    const detail=(m,x,y,z,w,h,d,tilt=0)=>{
+      const mesh=add(k.face,m);u.parts.cap.add(mesh);mesh.position.set(x,y,z);mesh.scale.set(w,h,d);mesh.rotation.z=tilt;
+    };
+    for(const s of [-1,1]){
+      detail(chestnut,1.92*s,2.42,0,.54,1.14,.36,-.91*s);
+      detail(pink,2.02*s,2.53,.27,.32,.8,.13,-.91*s);
+      detail(cream,1.01*s,.81,1.65,.81,.71,.34);
+      detail(dark,.9*s,1.04,2,.21,.24,.17);
+      detail(cream,.9*s-.05,1.13,2.15,.057,.057,.04);
+      detail(pink,1.42*s,.58,1.87,.23,.11,.08);
+      detail(cream,.34*s,1.99,1.84,.17,.12,.08);
+      detail(cream,.66*s,1.73,1.88,.15,.1,.08);
+    }
+    detail(cream,0,.53,2.08,1,.6,.42);
+    detail(dark,0,.74,2.49,.32,.2,.15);
+  }
   return g;
 }
 export function disposeDrink(g) { g.removeFromParent(); for (const m of g.userData.mats) { if (g.userData.d.id === 'custom' && m.map) m.map.dispose(); m.dispose(); } }

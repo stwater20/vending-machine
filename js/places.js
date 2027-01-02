@@ -2,7 +2,9 @@ import { PARKING } from './parking.js';
 import { SAPPORO } from './sapporo.js';
 import { KYOTO } from './kyoto.js';
 import { OKINAWA } from './okinawa.js';
-// Eight corners of Japan and one of Taiwan. Same machine, different weather. Everything is generated: no photos, no models.
+import { FUJI } from './fuji.js';
+import { NARA } from './nara.js';
+// Ten corners of Japan and one of Taiwan. Same machine, different weather. Everything is generated: no photos, no models.
 import { T, lin, std, glow, weather, Kit, canvasTex, clamp, lerp, damp, ease, ENV, rng, bake, TAU, dispose, v3, NOISE } from './gfx.js';
 import { fontOf } from './label.js';
 
@@ -266,7 +268,7 @@ export const PLACES = [
     sky: SEASKY.replace('return c; }', 'vec2 p = d.xz / (y + .09); float a = nf(p * vec2(.55, 1.5) + vec2(uTime * .006, 0.)), b = nf(p * vec2(1.2, 3.4) + 5.); float k = smoothstep(.46, .74, a * .72 + b * .3) * smoothstep(.015, .12, y) * (1. - smoothstep(.55, .95, y)); vec3 lit = mix(vec3(1.3, .44, .18), vec3(.52, .2, .32), smoothstep(.04, .3, y)); c = mix(c, lit * (.72 + .5 * pow(sd, 3.)), k * .78); c += vec3(6., 3.4, 1.5) * smoothstep(.99925, .99965, dot(d, s)); return c; }'), panels: [['#ff9a55', 9, 3, 1, -8, 3, 2], ['#ffd9b0', 1.4, 0, 1, 7, 7, 4]] },
   { id: 'temple', say: { hello: ['人來就好！今仔日誠熱', '人來就好！今天真的很熱（台語）', 'You came, that’s plenty. Hot today! (Taiwanese)', 'よう来たね。今日はほんとに暑い（台湾語）'], thanks: ['多謝！閣來坐', '謝謝！再來坐坐', 'Thanks! Come sit again', 'ありがとう。また寄ってね'], need: ['猶差一點仔', '還差一點點', 'Just a little short', 'あとちょっと足りない'], win: ['著獎矣！閣一罐！', '中獎了！再來一罐！', 'You won! One more!', '当たった！もう1本！'], idle: [['慢慢仔揀，免趕緊', '慢慢挑，不用趕', 'Take your time picking', 'ゆっくり選んで、急がなくていい'], ['食飽未？', '吃飽了嗎？', 'Have you eaten yet?', 'ごはん食べた？'], ['廟口彼攤豆花真好食', '廟口那攤豆花很好吃', 'The tofu pudding by the temple is good', '廟の前の豆花、おいしいよ']] }, build: tainan, addr: ['台南市 中西區', '廟口的轉角'], snow: 0, wet: 0, fog: ['#1c2a44', 900, 9000], dof: .05, thr: .85, exp: 1.12, bloom: .1, sat: 1.12, shade: [.88, .97, 1.16, .9], light: [1.05, 1.0, .92, .9], hemi: ['#6a86c8', '#5a3a28', .8], sun: ['#8fa6e6', .55, [-240, 560, 420]], lampA: ['#ff7a3a', 12000, [-250, 210, 40]], lampB: ['#ffb060', 11000, [250, 250, 20]], env: .5, m: { can: .34, back: .8, tube: 1.5, sign: .66, ad: .46, rail: .55, spill: 6500, glass: '#3a5a80' },
     sky: 'vec3 sky(vec3 d){ float y = max(d.y, 0.); float n = nf(d.xz / max(d.y + .22, .1) * 1.8 + uTime * .008); vec3 c = mix(vec3(.17, .23, .33), vec3(.022, .055, .16), smoothstep(-.02, .6, y)); c += vec3(.34, .15, .06) * pow(1. - clamp(y * 2.6, 0., 1.), 3.) * .7; c = mix(c, c * .5 + vec3(.07, .06, .085), smoothstep(.42, .75, n) * .75); vec3 m = normalize(vec3(.34, .46, -.82)); float s = max(dot(d, m), 0.); c += vec3(1.7, 1.6, 1.35) * smoothstep(.99965, .9998, s) + vec3(.35, .36, .4) * pow(s, 260.) * .5; return c; }', panels: [['#cfe0ff', 2, 0, 1, 6, 5, 6], ['#ff6a3a', 6, -6, 2, 1, 3, 2], ['#ffc070', 5, 6, 2.5, -2, 3, 3]] },
-  PARKING, SAPPORO, KYOTO, OKINAWA,
+  PARKING, SAPPORO, KYOTO, OKINAWA, FUJI, NARA,
 ];
 export const PLACE_FONTS = { tc: '天有好茶夜亮著燈出入平安冬瓜牛肉湯杏仁豆腐鹽酥雞機車行西藥房宮深花台南市中區廟口的轉角', yuji: '酒場まる串かつ運河硝子店にしんゆ', shippo: '純喫茶', kaku: '時刻表日曜はお休み0123456789:あき缶ペット飲みもの以外は入れないでください（気持ちも）ミナミバスのりば自販機前次は2時間後しおまち汐待Shiomachiひなたゆうなぎクロ（3才）お魚で来ます', maru: 'スナック夜更けカラオケ湯朝4時まで', dela: '二度づけ禁止お好み焼麻雀ラーメン探していますまずは一杯' };
 

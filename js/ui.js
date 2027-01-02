@@ -31,7 +31,9 @@ export class UI {
     const towns = (cls, done) => el('div.' + cls, { role: 'group', 'aria-label': s('place') }, s('places').map((n, i) => el('button', { type: 'button', 'data-i': i, on: () => { done?.(); on.place(i); } }, el('img', { src: `/img/s-${TOWN[i]}.webp`, alt: '', width: 240, height: 180 }), el('span', {}, el('b', { text: n }), el('small', { text: s('scenes')[i] })))));
     this.row = $('#row'); this.shop = el('div.menu-kinds', { role: 'group', 'aria-label': s('kind') }, [...this.row.children].map((a) => a.cloneNode(true))); for (const a of [...this.row.children, ...this.shop.children]) a.addEventListener('click', (e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); this.where(false); this.which(false); on.kind(a.dataset.k); });
     this.whatB = el('button.chip.where', { type: 'button', 'aria-expanded': 'false', on: () => { this.where(false); this.which(); } }, this.whatN = el('b'), icon('down'));
-    this.menu = towns('menu-towns', () => this.where(false)); this.whereB = el('button.chip.where', { type: 'button', 'aria-expanded': 'false', 'aria-label': s('place'), on: () => { this.which(false); this.where(); } }, icon('pin'), this.whereN = el('b'), icon('down'));
+    this.menu = towns('menu-towns', () => this.where(false));
+    this.menu.append(el('a.stamp-link', { href: pathOf('guide') }, el('strong', { text: '✦' }), s('stamps') + ' →'));
+    this.whereB = el('button.chip.where', { type: 'button', 'aria-expanded': 'false', 'aria-label': s('place'), on: () => { this.which(false); this.where(); } }, icon('pin'), this.whereN = el('b'), icon('down'));
     this.backB = el('button.chip.backchip', { type: 'button', on: () => on.again() }, icon('back'), el('span', { text: s('toM') })); $('#bar .brand').after(this.backB, el('div.wherebox.whatbox', {}, this.whatB, this.shop), el('div.wherebox', {}, this.whereB, this.menu)); addEventListener('pointerdown', (e) => { if (!e.target.closest?.('.wherebox')) { this.where(false); this.which(false); } }); addEventListener('keydown', (e) => { if (e.key === 'Escape') { this.where(false); this.which(false); } });
     this.pins = el('div.pins', {}, this.tabs = el('div.pin.p-tabs', {}, el('div.tabs', { role: 'group' })), this.adTag = el('div.pin.p-ad', {}, el('button.pop', { type: 'button', on: () => on.make() }, icon('pen'), this.adT = el('span'))), this.led = el('div.pin.p-led', {}, this.ledT = el('p.cap', { 'aria-live': 'polite' })),
       this.holes = [0, 1].map((i) => el('div.pin.p-hole', {}, el('button.hole', { type: 'button', on: () => on.toss(i) }))), this.names = [0, 1].map((i) => el('div.pin.p-name', {}, el('button.name.n' + i, { type: 'button', tabindex: -1, on: () => on.toss(i) }))));
@@ -55,7 +57,7 @@ export class UI {
   mode(m) { this.stage.dataset.mode = m; document.documentElement.dataset.mode = m; }
   sound(v) { this.snd.classList.toggle('off', !v); this.snd.setAttribute('aria-label', s(v ? 'soundOff' : 'soundOn')); this.snd.title = s(v ? 'soundOff' : 'soundOn'); }
   count() { const n = K.collect.filter((d) => store.got[d.id]).length; this.albN.textContent = `${n}/${K.collect.length}`; return n; }
-  placed(i) { for (const g of [this.menu]) for (const b of g.children) b.setAttribute('aria-pressed', b.dataset.i == i); this.whereN.textContent = s('places')[i]; }
+  placed(i) { for (const b of this.menu.querySelectorAll('button')) b.setAttribute('aria-pressed', b.dataset.i == i); this.whereN.textContent = s('places')[i]; }
   where(v = this.whereB.getAttribute('aria-expanded') !== 'true') { this.whereB.setAttribute('aria-expanded', v); this.menu.classList.toggle('on', v); if (v) this.toastEl.classList.remove('on'); }
   shelfOn(n) { [...this.tabs.firstChild.children].forEach((b, i) => b.setAttribute('aria-pressed', i === n)); }
   /** What the display just said, in your language. It leaves on its own. */
@@ -98,8 +100,10 @@ export class UI {
     this.card.replaceChildren(el('div.txt', {}, el('h2', { text: id ? nameAt(id) : s('walk') }), el('p', { text: id ? lineAt(id) : s(matchMedia('(pointer: coarse)').matches ? 'walkSub' : 'walkSubM') })), el('ul.finds', { 'aria-label': `${n}/${list.length}` }, list.map((q) => el('li' + (known(q) ? '.on' : '') + (q === id ? '.now' : ''), { text: known(q) ? nameAt(q) : '？', 'aria-label': known(q) ? null : s('walkNew') }))));
     const book = stampBook(store.spots);
     const town = this.stage.dataset.place;
+    const local = K.id === 'drink' && n === list.length && K.all.find(d => d.place === town);
+    if (local && !store.got[local.id]) this.card.append(el('p.reward', { text: s('localReward', { d: nameOf(local) }) }));
     this.card.append(el('div.walk-links', {},
-      ['sapporo', 'kyoto', 'okinawa'].includes(town) ? el('a.book', { href: pathOf(town), text: s('realTown') + ' →' }) : null,
+      document.querySelector('.city-links a[href="' + pathOf(town) + '"]') ? el('a.book', { href: pathOf(town), text: s('realTown') + ' →' }) : null,
       el('a.book', { href: pathOf('guide') + '#' + town, text: s('stamps') + '  ' + book.count + '/' + book.towns.length + ' →' })));
   }
   btn(text, fn, cls = 'main', ic) { return el('button.btn.' + cls, { type: 'button', on: fn }, ic ? icon(ic) : null, el('span', { text })); }

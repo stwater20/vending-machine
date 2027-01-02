@@ -99,9 +99,9 @@ const debug = process.argv.includes('--screens');
     await snap('tokyo-walk');
     await p.locator('a.book').click();
     await p.waitForSelector('#parking.stamped');await snap('passport');
-    assert.equal(await p.locator('#progress').innerText(),'1 / 9');
-    assert.equal(await p.locator('.stop').count(),9);
-    assert.equal(await p.locator('.stop li a').count(),21);
+    assert.equal(await p.locator('#progress').innerText(),'1 / 11');
+    assert.equal(await p.locator('.stop').count(),11);
+    assert.equal(await p.locator('.stop li a').count(),23);
     await p.locator('#temple summary').click();
     assert.equal(await p.locator('#temple li a').getAttribute('href'),'/ja/tea/?place=temple');
     await p.goto(origin+'/guide/',{waitUntil:'domcontentloaded'});
@@ -127,7 +127,9 @@ const debug = process.argv.includes('--screens');
     const cities=[
       ['sapporo','',['clockTower','fairyLights','enaga']],
       ['kyoto','/ja',['noren','furin','wagasa']],
-      ['okinawa','/en',['shisa','hibiscus','islandBoat']]
+      ['okinawa','/en',['shisa','hibiscus','islandBoat']],
+      ['fuji','',['maple','lookout','swan']],
+      ['nara','/ja',['bowDeer','stoneLamp','sakura']]
     ];
     const saved=()=>p.evaluate(()=>{
       const {money,credit,spots}=JSON.parse(localStorage.getItem('corner-vending-1'));
@@ -146,11 +148,15 @@ const debug = process.argv.includes('--screens');
           await img.evaluate(async el=>{el.loading='eager';await el.decode()});
           assert.ok(await img.isVisible(),path+file);
         }
+        if (town === 'fuji' || town === 'nara') {
+          await p.locator('.local-bottle img').evaluate(async el=>{el.loading='eager';await el.decode()});
+          assert.equal(await p.locator('.local-bottle').getAttribute('href'),prefix+'/?place='+town);
+        }
         await p.evaluate(()=>document.fonts.ready.then(()=>true));
         assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),path+' overflows phone viewport');
         assert.ok(await p.locator('a[href="'+prefix+'/?place='+town+'#walk"]').count(),path);
-        if (debug && path==='/sapporo/') {
-          await p.screenshot({path:'dev/sapporo-article.jpg',quality:88,fullPage:true});
+        if (debug && prefix==='' && ['sapporo','fuji','nara'].includes(town)) {
+          await p.screenshot({path:'dev/'+town+'-article.jpg',quality:88,fullPage:true});
         }
       }
       await p.setViewportSize({width:1470,height:760});
@@ -171,14 +177,38 @@ const debug = process.argv.includes('--screens');
       }
     }
     const final=await saved();
-    assert.equal(Object.keys(final.spots).length,27);
-    assert.equal(final.wallet,streetMoney+7200);
+    assert.equal(Object.keys(final.spots).length,33);
+    assert.equal(final.wallet,streetMoney+8800);
     await p.goto(origin+'/en/guide/',{waitUntil:'domcontentloaded'});
     await p.waitForSelector('#parking.stamped');
-    assert.equal(await p.locator('.stamped').count(),9);
+    assert.equal(await p.locator('.stamped').count(),11);
     assert.ok(await p.locator('#progress').evaluate(el=>el.textContent===el.dataset.complete));
     await p.locator('#rain summary').click();await snap('guide-en');
-    console.log('9 articles, 27 discoveries, coin rewards, stamp book, languages and game links OK');
+    console.log('15 articles, 33 discoveries, coin rewards, stamp book, languages and game links OK');
+    for (const [town,drink] of [['fuji','fuji-soda'],['nara','fawn-tea']]){
+      await p.setViewportSize({width:375,height:812});
+      await p.goto(origin+'/?place='+town+'&dev&q=1#walk',{waitUntil:'domcontentloaded'});
+      await p.waitForSelector('#stage.ready[data-mode="walk"]'); await fast();
+      assert.equal(await p.locator('.menu-towns button').count(),11);
+      assert.equal(await p.locator('.stamp-link').getAttribute('href'),'/guide/');
+      await p.waitForSelector('.card .reward');
+      await snap(town+'-walk');
+      await p.locator('.backchip').click(); await wait('buy');
+      // A random value outside the regular drop chance should still pay out after the stamp.
+      await p.evaluate(async()=>{Math.random=()=>.81;G.select(23);if(store.credit<100)await G.pay(100-store.credit);await G.buy(23)});
+      await p.waitForFunction(()=>G.tray?.down&&!G.busy);
+      await p.evaluate(()=>G.take());await wait('hold');
+      assert.equal(await p.evaluate(()=>G.hold.d.id),drink);
+      await snap(town+'-bottle');
+      await p.evaluate(async()=>{for(let n=0;n<4;n++)await G.act()});
+      assert.ok(await p.evaluate(id=>store.got[id],drink));
+      await p.evaluate(()=>G.finish());await wait('bin');
+      await p.evaluate(()=>G.toss(1));await wait('buy');
+    }
+    await p.reload({waitUntil:'domcontentloaded'});
+    await p.waitForSelector('#stage.ready');
+    assert.ok(await p.evaluate(()=>store.got['fuji-soda'] && store.got['fawn-tea']));
+    console.log('Two stamped drinks, opening, drinking, collection, recycling and persistence OK');
     assert.deepEqual(errors,[]);
   } finally {await browser.close()}
 })().catch(e=>{console.error(e); process.exitCode=1});
