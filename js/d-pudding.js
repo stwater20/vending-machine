@@ -1,0 +1,30 @@
+// A caramel cap, a custard and something on top. The saucer is a surprise.
+const pudding = (id, price, custard, sauce, accent, zh, ja, en) => ({
+  id: 'p-' + id, price, custard, sauce, accent, zh, ja, en,
+});
+export const ITEMS = [
+  pudding('classic', 240, '#ffcb64', '#9b3511', '#a6331d',
+    ['昭和布丁', '焦糖雞蛋布丁', '稍微苦了一點。原來小時候說的大人味，就是這個。'],
+    ['昭和プリン', 'ほろ苦カラメル', '少しだけ苦い。子どもの頃に言っていた大人の味は、これだった。'],
+    ['Kissaten Classic', 'Caramel custard', 'Just bitter enough. So this is what they meant by a grown-up taste.']),
+  pudding('berry', 280, '#ffadb0', '#b91133', '#ae2043',
+    ['草莓雪兔', '草莓牛奶布丁', '牠說可以吃，但請先把耳朵留給牠。'],
+    ['いちごうさぎ', 'いちごミルク', '耳だけは最後にしてね、と頼まれた。'],
+    ['Strawberry Bunny', 'Strawberry milk', 'The bunny asks that you save the ears for last.']),
+  pudding('tea', 280, '#a5be58', '#fff9de', '#466836',
+    ['抹茶富士山', '抹茶紅豆布丁', '山頂下的是牛奶雪，山腳的紅豆還很暖。'],
+    ['抹茶富士', '抹茶あずき', '山頂にはミルクの雪。ふもとの小豆はまだ温かい。'],
+    ['Matcha Fuji', 'Matcha and red beans', 'Milk snow at the summit. The red beans at the foot are still warm.']),
+  pudding('cocoa', 260, '#a55a39', '#3c160e', '#743412',
+    ['可可蒸汽火車', '濃巧克力布丁', '開往胃袋的末班車，餅乾車輪請先吃。'],
+    ['チョコ機関車', '濃厚チョコ', 'おなか行きの最終列車。ビスケットの車輪からどうぞ。'],
+    ['Cocoa Express', 'Dark chocolate', 'Last train to your tummy. Biscuit wheels first.']),
+  pudding('orange', 260, '#ff8922', '#ee610f', '#a4470e',
+    ['一整顆夕陽', '柑橘鮮奶布丁', '窗邊那桌的人，把夕陽點走了。'],
+    ['まるごと夕日', 'みかんミルク', '窓際の席の人が、夕日を注文してしまった。'],
+    ['Tangerine Sunset', 'Citrus and milk', 'The couple by the window ordered the last of the sunset.']),
+  pudding('soda', 300, '#3ebbc9', '#2650ae', '#145b88',
+    ['蘇打土星', '蘇打牛奶布丁', '一顆流星掉進來，許願要快一點。'],
+    ['ソーダの土星', 'ソーダミルク', '流れ星が落っこちた。お願いはお早めに。'],
+    ['Soda Saturn', 'Cream soda', 'A shooting star just landed on your pudding. Make a wish, quick.']),
+];

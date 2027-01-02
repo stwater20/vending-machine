@@ -542,6 +542,7 @@
 "hot": false,
 "secret": true,
 "special": false,
+"place": "snow",
 "zh": [
 "玉米牛奶",
 "小樽限定",
@@ -564,6 +565,7 @@
 "hot": false,
 "secret": true,
 "special": false,
+"place": "rain",
 "zh": [
 "綜合果汁",
 "大阪限定",
@@ -586,6 +588,7 @@
 "hot": false,
 "secret": true,
 "special": false,
+"place": "rice",
 "zh": [
 "晚白柚汽水",
 "熊本限定",
@@ -608,6 +611,7 @@
 "hot": false,
 "secret": true,
 "special": false,
+"place": "sea",
 "zh": [
 "小島檸檬水",
 "瀨戶內限定",
@@ -1580,6 +1584,7 @@
 "hot": false,
 "secret": true,
 "special": false,
+"place": "snow",
 "zh": [
 "小樽初雪",
 "雪味霜淇淋",
@@ -1602,6 +1607,7 @@
 "hot": false,
 "secret": true,
 "special": false,
+"place": "rain",
 "zh": [
 "很像章魚燒的冰",
 "香草冰棒",
@@ -1624,6 +1630,7 @@
 "hot": false,
 "secret": true,
 "special": false,
+"place": "rice",
 "zh": [
 "阿蘇娟珊牛",
 "娟珊牛奶霜淇淋",
@@ -1646,6 +1653,7 @@
 "hot": false,
 "secret": true,
 "special": false,
+"place": "sea",
 "zh": [
 "坡道檸檬",
 "檸檬冰棒",
@@ -1868,6 +1876,7 @@
 "hot": false,
 "secret": true,
 "special": false,
+"place": "snow",
 "zh": [
 "小樽味噌奶油玉米",
 "味噌拉麵",
@@ -1890,6 +1899,7 @@
 "hot": false,
 "secret": true,
 "special": false,
+"place": "rain",
 "zh": [
 "大阪紅薑炸物",
 "紅薑天婦羅烏龍麵",
@@ -1912,6 +1922,7 @@
 "hot": false,
 "secret": true,
 "special": false,
+"place": "rice",
 "zh": [
 "阿蘇紅牛配高菜",
 "紅牛高菜烏龍麵",
@@ -1934,6 +1945,7 @@
 "hot": false,
 "secret": true,
 "special": false,
+"place": "sea",
 "zh": [
 "瀨戶內檸檬拉麵",
 "檸檬鹽味拉麵",
@@ -2576,6 +2588,7 @@
 "hot": false,
 "secret": true,
 "special": false,
+"place": "snow",
 "zh": [
 "小樽煤氣燈",
 "地方限定",
@@ -2598,6 +2611,7 @@
 "hot": false,
 "secret": true,
 "special": false,
+"place": "rain",
 "zh": [
 "章魚老闆",
 "地方限定",
@@ -2620,6 +2634,7 @@
 "hot": false,
 "secret": true,
 "special": false,
+"place": "rice",
 "zh": [
 "稻田的稻草人",
 "地方限定",
@@ -2642,6 +2657,7 @@
 "hot": false,
 "secret": true,
 "special": false,
+"place": "sea",
 "zh": [
 "運橘子的渡輪",
 "地方限定",
@@ -3614,6 +3630,7 @@
 "hot": true,
 "secret": true,
 "special": false,
+"place": "snow",
 "zh": [
 "薑母奶茶",
 "小樽限定・熱",
@@ -3636,6 +3653,7 @@
 "hot": false,
 "secret": true,
 "special": false,
+"place": "rain",
 "zh": [
 "喫茶店綜合果汁",
 "大阪限定",
@@ -3658,6 +3676,7 @@
 "hot": false,
 "secret": true,
 "special": false,
+"place": "rice",
 "zh": [
 "玄米抹茶鮮奶",
 "阿蘇限定",
@@ -3680,6 +3699,7 @@
 "hot": false,
 "secret": true,
 "special": false,
+"place": "sea",
 "zh": [
 "夕陽橘子綠",
 "瀨戶內限定",
@@ -3702,6 +3722,7 @@
 "hot": false,
 "secret": true,
 "special": false,
+"place": "temple",
 "zh": [
 "椪糖鮮奶",
 "台南限定",
@@ -3782,6 +3803,274 @@
 "Golden Bubble Tea",
 "Winners only",
 "For winning receipts. The pearls are gold. They chew the same."
+]
+}
+],
+"pudding": [
+{
+"id": "p-classic",
+"price": 240,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"昭和布丁",
+"焦糖雞蛋布丁",
+"稍微苦了一點。原來小時候說的大人味，就是這個。"
+],
+"ja": [
+"昭和プリン",
+"ほろ苦カラメル",
+"少しだけ苦い。子どもの頃に言っていた大人の味は、これだった。"
+],
+"en": [
+"Kissaten Classic",
+"Caramel custard",
+"Just bitter enough. So this is what they meant by a grown-up taste."
+]
+},
+{
+"id": "p-berry",
+"price": 280,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"草莓雪兔",
+"草莓牛奶布丁",
+"牠說可以吃，但請先把耳朵留給牠。"
+],
+"ja": [
+"いちごうさぎ",
+"いちごミルク",
+"耳だけは最後にしてね、と頼まれた。"
+],
+"en": [
+"Strawberry Bunny",
+"Strawberry milk",
+"The bunny asks that you save the ears for last."
+]
+},
+{
+"id": "p-tea",
+"price": 280,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"抹茶富士山",
+"抹茶紅豆布丁",
+"山頂下的是牛奶雪，山腳的紅豆還很暖。"
+],
+"ja": [
+"抹茶富士",
+"抹茶あずき",
+"山頂にはミルクの雪。ふもとの小豆はまだ温かい。"
+],
+"en": [
+"Matcha Fuji",
+"Matcha and red beans",
+"Milk snow at the summit. The red beans at the foot are still warm."
+]
+},
+{
+"id": "p-cocoa",
+"price": 260,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"可可蒸汽火車",
+"濃巧克力布丁",
+"開往胃袋的末班車，餅乾車輪請先吃。"
+],
+"ja": [
+"チョコ機関車",
+"濃厚チョコ",
+"おなか行きの最終列車。ビスケットの車輪からどうぞ。"
+],
+"en": [
+"Cocoa Express",
+"Dark chocolate",
+"Last train to your tummy. Biscuit wheels first."
+]
+},
+{
+"id": "p-orange",
+"price": 260,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"一整顆夕陽",
+"柑橘鮮奶布丁",
+"窗邊那桌的人，把夕陽點走了。"
+],
+"ja": [
+"まるごと夕日",
+"みかんミルク",
+"窓際の席の人が、夕日を注文してしまった。"
+],
+"en": [
+"Tangerine Sunset",
+"Citrus and milk",
+"The couple by the window ordered the last of the sunset."
+]
+},
+{
+"id": "p-soda",
+"price": 300,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"蘇打土星",
+"蘇打牛奶布丁",
+"一顆流星掉進來，許願要快一點。"
+],
+"ja": [
+"ソーダの土星",
+"ソーダミルク",
+"流れ星が落っこちた。お願いはお早めに。"
+],
+"en": [
+"Soda Saturn",
+"Cream soda",
+"A shooting star just landed on your pudding. Make a wish, quick."
+]
+}
+],
+"flowers": [
+{
+"id": "f-rose",
+"price": 500,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"末班車的玫瑰",
+"紅玫瑰",
+"月台還有一個人，手裡也拿著花。"
+],
+"ja": [
+"終電のバラ",
+"赤いバラ",
+"ホームにもうひとり。あの人の手にも、花。"
+],
+"en": [
+"Last Train Roses",
+"Red roses",
+"Someone else is waiting on the platform. They have flowers too."
+]
+},
+{
+"id": "f-sun",
+"price": 400,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"借你一點太陽",
+"向日葵",
+"這一小束晴天，留給下雨的時候。"
+],
+"ja": [
+"おすそわけ",
+"ひまわり",
+"小さな晴れ間。雨の日まで、とっておいて。"
+],
+"en": [
+"Borrowed Sun",
+"Sunflowers",
+"Save this little patch of sunshine for the next rainy day."
+]
+},
+{
+"id": "f-anemone",
+"price": 450,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"半夜的風",
+"紫色銀蓮花",
+"夜風把花瓣吹開，順便把煩惱吹遠了。"
+],
+"ja": [
+"夜の風",
+"アネモネ",
+"花びらをひらいた夜風が、心配ごとも吹き飛ばした。"
+],
+"en": [
+"Night Breeze",
+"Violet anemones",
+"A breeze opened the petals and carried a worry away."
+]
+},
+{
+"id": "f-daisy",
+"price": 350,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"早安小雛菊",
+"白色雛菊",
+"鬧鐘還沒響，窗台先醒了。"
+],
+"ja": [
+"おはよう",
+"白いデイジー",
+"目覚ましより先に、窓辺が起きた。"
+],
+"en": [
+"Early Risers",
+"White daisies",
+"The windowsill woke up before the alarm."
+]
+},
+{
+"id": "f-tulip",
+"price": 450,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"口袋裡的春天",
+"橘色鬱金香",
+"剛好三朵。一朵給你，一朵給我，一朵給明天。"
+],
+"ja": [
+"春のポケット",
+"チューリップ",
+"ちょうど3本。きみと、ぼくと、明日の分。"
+],
+"en": [
+"Pocket Spring",
+"Coral tulips",
+"Just three. One for you, one for me and one for tomorrow."
+]
+},
+{
+"id": "f-cosmos",
+"price": 400,
+"hot": false,
+"secret": false,
+"special": false,
+"zh": [
+"風的明信片",
+"粉紅波斯菊",
+"這張明信片不用貼郵票，風會送到。"
+],
+"ja": [
+"風のはがき",
+"コスモス",
+"切手はいりません。風が届けます。"
+],
+"en": [
+"Air Mail",
+"Pink cosmos",
+"No stamp needed. The wind will take it from here."
 ]
 }
 ],

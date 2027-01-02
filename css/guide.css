@@ -1,0 +1,45 @@
+/* A fold-out street guide in the colours of the enamel coin tray. */
+.passport header{color:var(--paper);background:#152e43;background-image:radial-gradient(#2c465e 1px,transparent 1.5px);background-size:10px 10px}
+.passport :is(.cover,.intro,.stops,aside){width:min(1100px,92%);margin-inline:auto}
+.passport .cover{display:flex;align-items:center;padding:18px 0}
+.passport .brand{display:flex;white-space:normal;text-wrap:balance}
+.passport .lang{flex-shrink:0}
+.passport .intro{display:grid;grid-template-columns:4fr 5fr;align-items:center;gap:4%;padding:24px 0 58px}
+.passport h1{font-size:clamp(36px,4.65vw,66px);font-weight:900;line-height:1.1;letter-spacing:-.04em;text-wrap:balance}
+.passport .intro p{margin-block:18px 8px}
+.passport .intro small{display:block;color:#b8ccdb}
+#progress:not(:empty){display:inline-block;padding:3px 16px;margin-top:14px;border-radius:4px;background:var(--yel);color:var(--ink);font-size:19px;font-weight:900}
+.passport .intro img{width:100%;height:auto;transform:rotate(1.6deg);border:7px solid var(--paper);box-shadow:0 8px 16px #0006}
+.stops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;padding:48px 0;align-items:start}
+.stop{display:grid;grid-template-columns:36% 1fr;overflow:hidden;border-radius:12px;background:#fffcf5;border:1px solid #dfd2b4;box-shadow:0 3px 0 #dbcaad;scroll-margin-top:16px}
+.stop:target{outline:3px solid #ab462e;outline-offset:4px}
+.stop .street-photo{width:100%;height:100%;object-fit:cover}
+.stop .route{padding:24px;min-width:0}
+.stop .mark:not(:empty){float:right;border:2px dashed #968f7d;color:#725d47;border-radius:50%;padding:5px 13px;margin:0 0 5px 6px;transform:rotate(-8deg);font-weight:900;font-size:14px}
+.stop.stamped .mark{color:#b63725;border:3px double currentColor;box-shadow:0 0 0 2px #b63725}
+.stop .number{color:#a4422d;font:26px/1.4 var(--num)}
+.passport h2{font-size:clamp(21px,2vw,27px);line-height:1.27;font-weight:900;text-wrap:balance;margin:10px 0}
+.passport .route p,.passport details{font-size:15px;line-height:1.62}
+.found:not(:empty){margin-top:10px;color:#974431;font-weight:700}
+.visit{display:inline-flex;color:white;background:#234663;padding:10px 16px;font-size:15px;font-weight:900;text-decoration:none;border-radius:8px;margin-top:18px}
+.visit:hover,.visit:focus-visible{background:#0e2a44}
+.passport details{grid-column:1/-1;border-top:1px dashed #c6ac81;padding-inline:22px;overflow-wrap:anywhere}
+.passport summary{cursor:pointer;font-weight:900;padding:16px 0}
+.passport details p{color:var(--soft)}
+.passport ul{padding:12px 0 22px}
+.stop ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:14px 10px;text-align:center}
+.stop li a{display:flex;height:100%;flex-direction:column;align-items:center;line-height:1.4;text-decoration:none}
+.stop li a:hover b{text-decoration:underline}
+.stop li img{display:block;object-fit:contain;width:92px;height:114px;margin-bottom:8px}
+.stop li small{font-size:13px;margin-top:4px;color:#764326}
+.passport aside details{margin-top:24px;padding:0}
+.passport aside a{color:#184d79;text-underline-offset:3px}
+.passport .souvenirs{display:grid;grid-template-columns:minmax(160px,31%) 1fr;gap:6%;align-items:center;border-block:1px dashed #c6ac81;padding:32px 0;margin-bottom:34px}
+.souvenirs img{display:block;width:100%;height:auto;box-shadow:0 4px 10px #462d1b33;border-radius:4px}
+.souvenirs p{max-width:35em}
+.passport .souvenirs a.visit{color:#fff;min-width:96px;justify-content:center}
+.souvenirs .visit:first-child{background:#a33122}
+.passport .souvenirs .download{display:inline-block;margin-top:22px;font-size:15px;font-weight:700}
+@media(max-width:580px){.passport .souvenirs{display:flex;flex-direction:column;gap:14px}.souvenirs img{max-width:360px}}
+@media(max-width:960px){.stops{grid-template-columns:1fr}.stop{grid-template-columns:28% 1fr}.stop .street-photo{max-height:335px}.passport .intro{grid-template-columns:1fr 1fr}}
+@media(max-width:690px){.passport .intro{display:flex;flex-direction:column;gap:24px;padding:14px 0 28px}.passport .brand{font-size:13px;max-width:42%}.stops{padding:28px 0}.stop{grid-template-columns:33% 1fr}.stop .route{padding:15px}.passport details{padding-inline:16px}.passport .lang a{padding-inline:7px}.passport .route p{font-size:14px}.stop .mark:not(:empty){padding:4px 9px}}

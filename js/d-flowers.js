@@ -1,0 +1,30 @@
+// Petal tips, throat, tissue paper and satin ribbon.
+const bunch = (id, price, petal, throat, paper, ribbon, zh, ja, en) => ({
+  id: 'f-' + id, price, petal, throat, paper, ribbon, zh, ja, en,
+});
+export const ITEMS = [
+  bunch('rose', 500, '#ff4659', '#870625', '#ffdfbe', '#a41232',
+    ['末班車的玫瑰', '紅玫瑰', '月台還有一個人，手裡也拿著花。'],
+    ['終電のバラ', '赤いバラ', 'ホームにもうひとり。あの人の手にも、花。'],
+    ['Last Train Roses', 'Red roses', 'Someone else is waiting on the platform. They have flowers too.']),
+  bunch('sun', 400, '#ffca23', '#ee6414', '#e3eabb', '#246b53',
+    ['借你一點太陽', '向日葵', '這一小束晴天，留給下雨的時候。'],
+    ['おすそわけ', 'ひまわり', '小さな晴れ間。雨の日まで、とっておいて。'],
+    ['Borrowed Sun', 'Sunflowers', 'Save this little patch of sunshine for the next rainy day.']),
+  bunch('anemone', 450, '#bca2ff', '#592f9b', '#d2e7ff', '#4a368d',
+    ['半夜的風', '紫色銀蓮花', '夜風把花瓣吹開，順便把煩惱吹遠了。'],
+    ['夜の風', 'アネモネ', '花びらをひらいた夜風が、心配ごとも吹き飛ばした。'],
+    ['Night Breeze', 'Violet anemones', 'A breeze opened the petals and carried a worry away.']),
+  bunch('daisy', 350, '#fffef1', '#ffe59e', '#b7dfcf', '#b77914',
+    ['早安小雛菊', '白色雛菊', '鬧鐘還沒響，窗台先醒了。'],
+    ['おはよう', '白いデイジー', '目覚ましより先に、窓辺が起きた。'],
+    ['Early Risers', 'White daisies', 'The windowsill woke up before the alarm.']),
+  bunch('tulip', 450, '#ff8a54', '#cd2040', '#ffdfdb', '#c4344b',
+    ['口袋裡的春天', '橘色鬱金香', '剛好三朵。一朵給你，一朵給我，一朵給明天。'],
+    ['春のポケット', 'チューリップ', 'ちょうど3本。きみと、ぼくと、明日の分。'],
+    ['Pocket Spring', 'Coral tulips', 'Just three. One for you, one for me and one for tomorrow.']),
+  bunch('cosmos', 400, '#ffa1cd', '#c41764', '#f8e4fe', '#873766',
+    ['風的明信片', '粉紅波斯菊', '這張明信片不用貼郵票，風會送到。'],
+    ['風のはがき', 'コスモス', '切手はいりません。風が届けます。'],
+    ['Air Mail', 'Pink cosmos', 'No stamp needed. The wind will take it from here.']),
+];

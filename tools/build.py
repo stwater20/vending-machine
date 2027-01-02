@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 """Generates every HTML page, the sitemap and the manifest. Edit tools/text.py, then run: python3 tools/build.py"""
-import datetime, glob, hashlib, html, importlib, json, os, subprocess, sys
+import re, datetime, glob, hashlib, html, importlib, json, os, subprocess, sys
 sys.dont_write_bytecode = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(ROOT, 'tools'))
-import text as X, text_museum as Z
+import text as X, text_museum as Z, text_guide as B
+from text_places import CITIES
 
 class Words:
     """One machine's words. Anything it does not say itself, the drink machine says for it."""
     def __init__(s, kind): s.kind = kind; s.own = X if kind == 'drink' else importlib.import_module('text_' + kind)
     def __getattr__(s, n): return getattr(s.own, n) if hasattr(s.own, n) else getattr(X, n)
-KINDS = ['drink'] + [k for k in ['ice', 'udon', 'gacha', 'omikuji', 'tea'] if os.path.exists(os.path.join(ROOT, 'tools', f'text_{k}.py'))]
+KINDS = ['drink'] + [k for k in ['ice', 'udon', 'gacha', 'omikuji', 'tea', 'pudding', 'flowers'] if os.path.exists(os.path.join(ROOT, 'tools', f'text_{k}.py'))]
 T = {k: Words(k) for k in KINDS}
 
 SITE = 'https://vending-machine.sectools.tw'
@@ -28,7 +29,7 @@ def goods():
     cache, jsc = at('tools/goods.json'), '/System/Library/Frameworks/JavaScriptCore.framework/Versions/Current/Helpers/jsc'
     if os.path.exists(jsc):
         mods = {'drink': ('drinks', 'DRINKS'), **{k: ('d-' + k, 'ITEMS') for k in KINDS[1:]}, 'gacha_sets': ('d-gacha', 'SERIES'), 'omikuji_sets': ('d-omikuji', 'TOPICS')}; tmp = at('tools/.dump.js')
-        open(tmp, 'w', encoding='utf8').write('Promise.all([' + ','.join(f"import('{ROOT}/js/{f}.js').then((m)=>['{k}',m.{n}.map(({{id,price,hot,secret,special,site,set,zh,ja,en}})=>({{id,price,hot:!!hot,secret:!!secret,special:!!special,site,set,zh,ja,en}}))])" for k, (f, n) in mods.items()) + ']).then((a)=>print(JSON.stringify(Object.fromEntries(a))),(e)=>print("!"+e+e.stack))')
+        open(tmp, 'w', encoding='utf8').write('Promise.all([' + ','.join(f"import('{ROOT}/js/{f}.js').then((m)=>['{k}',m.{n}.map(({{id,price,hot,secret,special,site,set,place,zh,ja,en}})=>({{id,price,hot:!!hot,secret:!!secret,special:!!special,site,set,place,zh,ja,en}}))])" for k, (f, n) in mods.items()) + ']).then((a)=>print(JSON.stringify(Object.fromEntries(a))),(e)=>print("!"+e+e.stack))')
         try:
             r = subprocess.run([jsc, tmp], capture_output=True, text=True, timeout=30)
             if not r.stdout.startswith('{'): sys.exit('goods: ' + r.stdout + r.stderr)
@@ -43,14 +44,16 @@ SUPPORT = '<div class="st-support"><a class="st-coffee" href="https://sectools.t
 TEN_AT = X.FACTS[0][4]
 TEN = '<svg class="ten" viewBox="0 0 296 48" aria-hidden="true">' + ''.join(f'<g transform="translate({j * 30} 0)"' + (' class="gone"' if j > 7 else '') + '><path class="b" d="M2 1h22a1 1 0 0 1 1 1v43H1V2a1 1 0 0 1 1-1Z"/><path class="w" d="M4 5h18v20H4Z"/><path class="g" d="M4 14.500h18M4 24h18"/><path class="h" d="M4 34h12v5H4Z"/></g>' for j in range(10)) + '</svg>'
 
-SQUARE = {'udon', 'gacha', 'omikuji'}
+SQUARE = {'udon', 'gacha', 'omikuji', 'pudding'}
 INK = ''.join(sorted({c for k in KINDS for t, _, _ in T[k].HOW for c in t}))  # glyphs of the display font used in the page's own labels
 path = lambda i, k='drink': f'{LANGS[i][1]}/' + ('' if k == 'drink' else k + '/')
 ogimg = lambda i, k='drink': LANGS[i][4] if k == 'drink' else f'og/{k}-{K[i]}.jpg'
 def head(i, title, desc, extra='', index=True, kind='drink'):
-    lang, base, _, loc, _ = LANGS[i]; url = SITE + path(i, kind); og = ogimg(i, kind); share = Z.NAME[i] if kind == 'museum' else X.NAME[i] if kind == 'drink' else T[kind].NAME[i]
+    lang, base, _, loc, _ = LANGS[i]; url = SITE + path(i, kind); og = ogimg(i, kind)
+    image_alt = CITY_ALT[kind][i] if kind in CITIES else (Z if kind == 'museum' else B if kind == 'guide' else T[kind]).CANVAS[i]
+    locales = ''.join(f'<meta property="og:locale:alternate" content="{m[3]}">' for m in LANGS if m[3] != loc)
     alt = ''.join(f'<link rel="alternate" hreflang="{l[0]}" href="{SITE}{path(j, kind)}">' for j, l in enumerate(LANGS)) + f'<link rel="alternate" hreflang="x-default" href="{SITE}{path(0, kind)}">'
-    meta = f'<link rel="canonical" href="{url}">{alt}' if index else '<meta name="robots" content="noindex">'
+    meta = f'<meta name="robots" content="max-image-preview:large"><link rel="canonical" href="{url}">{alt}' if index else '<meta name="robots" content="noindex">'
     return f'''<!doctype html>
 <html lang="{lang}" data-mode="hero">
 {HUSH}<head>
@@ -60,8 +63,9 @@ def head(i, title, desc, extra='', index=True, kind='drink'):
 <meta name="description" content="{e(desc)}">
 {meta}
 <meta name="theme-color" content="#101318">
-<meta property="og:type" content="website"><meta property="og:site_name" content="{e(X.NAME[i])}"><meta property="og:title" content="{e(share)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/{og}"><meta property="og:image:alt" content="{e(title)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="{loc}">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="{'article' if kind in CITIES else 'website'}"><meta property="og:site_name" content="{e(X.NAME[i])}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/{og}"><meta property="og:image:alt" content="{e(image_alt)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="{loc}">
+{locales}
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(title)}"><meta name="twitter:description" content="{e(desc)}"><meta name="twitter:image" content="{SITE}/{og}"><meta name="twitter:image:alt" content="{e(image_alt)}">
 <link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="{FONTS[i]}">
 <link rel="stylesheet" href="/css/site.css?v={V}">
@@ -73,10 +77,76 @@ def head(i, title, desc, extra='', index=True, kind='drink'):
 # A gift's names and message sit in the address. Cloudflare puts analytics first thing in <head>, and those read the address, so this runs
 # before <head> and moves the gift into the history entry, where a reload still finds it.
 HUSH = '<script>/^#g=/.test(location.hash)&&history.replaceState({g:location.hash},"",location.pathname+location.search)</script>\n'
-PLACE = '<script>!function(){var p=["snow","rain","rice","sea","temple"],d=new Date,h=d.getHours(),m=d.getMonth(),i=-1;try{i=JSON.parse(localStorage.getItem("corner-vending-1")).place}catch(e){}var q=p.indexOf(new URLSearchParams(location.search).get("place"));if(q>=0)i=q;if(!(i>=0&&i<5))i=h>=6&&h<16?2:h>=16&&h<19?3:m>9||m<3?0:1;document.getElementById("stage").dataset.place=p[i];document.getElementById("poster").style.backgroundImage="url(/img/"+p[i]+".webp)"}()</script>'
+PLACE = '<script>!function(){var p=' + json.dumps([town for town, _, _ in X.TOWNS]) + ',d=new Date,h=d.getHours(),m=d.getMonth(),i=-1;try{i=JSON.parse(localStorage.getItem("corner-vending-1")).place}catch(e){}var q=p.indexOf(new URLSearchParams(location.search).get("place"));if(q>=0)i=q;if(!(i>=0&&i<p.length))i=h>=6&&h<16?2:h>=16&&h<19?3:m>9||m<3?0:1;document.getElementById("stage").dataset.place=p[i];document.getElementById("poster").style.backgroundImage="url(/img/"+p[i]+".webp)"}()</script>'
 
-def row(i, kind, cls=''):
-    return ''.join(f'<a href="{path(i, k)}" data-k="{k}"{" aria-current=true" if k == kind else ""}><img src="/img/m-{k}.webp" width="180" height="300" alt=""><span>{T[k].SHORT[i]}</span></a>' for k in KINDS)
+CITY_ALT = {
+    'sapporo': ['札幌雪夜的 3D 場景，雪白的小鳥坐在電視塔旁的長椅上', '雪の札幌を描いた3Dゲーム。ベンチのシマエナガと時計の光るテレビ塔', 'A snowy vending machine, a long-tailed tit and the glowing TV Tower in the 3D Sapporo scene'],
+    'kyoto': ['京都東山的 3D 茶屋街角，金魚風鈴、紙傘與遠方的五重塔', '3Dゲームの東山。茶屋の金魚の風鈴と和傘、遠くに五重塔', 'A goldfish wind chime, a paper parasol and a distant pagoda in the 3D Kyoto scene'],
+    'okinawa': ['沖繩海岸的 3D 販賣機，朱槿、紅瓦和看海的風獅爺', '3Dゲームの沖縄。赤瓦とハイビスカス、海を眺めるシーサー', 'A seaside vending machine, hibiscus flowers, red tiles and a shisa in the 3D Okinawa scene'],
+}
+PHOTO_LABEL = ['日本街角實拍', '日本の街角写真', 'Street photos of Japan']
+
+def city_links(i, current=None):
+    links = ''.join(f'<a href="{path(i, town)}">{e(data["h1"][i])} →</a>' for town, data in CITIES.items() if town != current)
+    return f'<nav class="city-links"><strong>{PHOTO_LABEL[i]}</strong>{links}</nav>'
+
+def city(i, town):
+    """Static, readable with scripts off. Photography and game artwork have separate credits."""
+    data = CITIES[town]
+    lang = LANGS[i][0]
+    url = SITE + path(i, town)
+    q = lambda words: e(words[i])
+    heading = q(data['h1'])
+    langs = ''.join(f'<a href="{path(j, town)}" lang="{l[0]}" hreflang="{l[0]}"' + (' aria-current="true"' if j == i else '') + f'>{l[2]}</a>' for j, l in enumerate(LANGS))
+    photo_note = ['取自 Wikimedia Commons，沿用原縮圖', 'Wikimedia Commons の縮小画像をそのまま掲載', 'Unmodified thumbnail from Wikimedia Commons'][i]
+    jump = ['走進 3D 街景', '3D の街を歩く', 'Take a 3D walk'][i]
+    buy = ['到這裡買飲料', 'この町で飲みものを買う', 'Buy a drink in the game'][i]
+    game_label = ['遊戲場景', 'ゲームの風景', 'In the game'][i]
+    info_url, info = data['info']
+    tab = ['販賣機實拍', '自販機の写真', 'The machine'][i]
+    area = ['當地風景', '街の風景', 'The setting'][i]
+    number = list(CITIES).index(town) + 1
+    play_url = f'{path(i)}?place={town}'
+    walk = f'<a class="stroll" href="{play_url}#walk">{jump} <b>→</b></a>'
+    shot = f'/img/places/{town}-wide.webp'
+    images, photos, chapters = [], [], []
+    for j, (filename, w, h, title, author, source, name, license_url, alt, subhead, paragraph) in enumerate(data['photos']):
+        src = '/img/places/' + filename
+        images.append({'@type': 'ImageObject', 'name': title, 'caption': alt[i], 'creator': {'@type':'Person', 'name':author},
+                       'creditText': f'{author} / Wikimedia Commons', 'contentUrl': SITE + src, 'url': source, 'license': license_url,
+                       'acquireLicensePage': source, 'width': w, 'height': h})
+        load = 'loading="lazy"' if j else 'fetchpriority="high"'
+        photos.append(f"""<figure><img src="{src}" width="{w}" height="{h}" alt="{q(alt)}" {load}>
+<figcaption>{e(author)} · <a href="{e(source)}">{e(title)}</a> · <a rel="license" href="{e(license_url)}">{e(name)}</a><br>{photo_note}</figcaption></figure>""")
+        chapters.append(f'<div class="observation"><p class="tag">{j+1:02}　{(tab, area)[j]}</p><h2>{q(subhead)}</h2><p>{q(paragraph)}</p></div>')
+    article = ld({'@context':'https://schema.org','@type':'Article','headline':data['h1'][i], 'description':data['desc'][i],
+                  'url':url,'inLanguage':lang,'mainEntityOfPage':url,'image':images + [{'@type':'ImageObject','contentUrl':SITE + shot,'caption':CITY_ALT[town][i]}],
+                  'author':{'@type':'Organization','name':'SecTools.tw','url':'https://sectools.tw/'},
+                  'citation': [info_url] + [img['url'] for img in images], 'isPartOf':{'@id':SITE+'/#site'}})
+    crumbs = ld({'@context':'https://schema.org','@type':'BreadcrumbList','itemListElement':[
+        {'@type':'ListItem','position':j,'name':label,'item': SITE + path(i, target)}
+        for j,(label,target) in enumerate([(X.NAME[i],'drink'),(B.NAME[i],'guide'),(data['h1'][i],town)],1)]})
+    extra = f'<link rel="stylesheet" href="/css/places.css?v={V}">\n{article}{crumbs}'
+    return head(i, data['title'][i], data['desc'][i], extra, kind=town) + f"""<main class="journal {town}">
+<article>
+<header><div class="mast"><a class="brand" href="{path(i)}"><img src="/icon.svg" width="26" height="26" alt="">{q(X.NAME)}</a><nav class="lang">{langs}</nav></div>
+<div class="opening"><div class="headline"><a class="volume" href="{path(i,'guide')}#{town}">{PHOTO_LABEL[i]}　/　{number:02}</a>
+<h1>{heading}</h1><p>{q(data['lead'])}</p>{walk}</div>{photos[0]}</div></header>
+<div class="notebook">
+{chapters[0]}
+<section class="setting">{photos[1]}<div>{chapters[1]}<a class="more-info" href="{e(info_url)}">{q(info)} ↗</a></div></section>
+<section class="game-scene"><img src="{shot}" width="1440" height="810" alt="{q(CITY_ALT[town])}" loading="lazy">
+<div><p class="tag">03　{game_label}</p><h2>{jump}</h2><p>{q(data['play'])}</p>
+<div class="paths">{walk}<a href="{play_url}">{buy} →</a></div></div></section>
+</div></article>
+<div class="onward">{city_links(i,town)}<a class="guide-link" href="{path(i,'guide')}#{town}">{q(B.PROMO)} →</a></div>
+</main><footer class="foot"><nav>{''.join(f'<a href="{path(i, k)}">{q(T[k].SHORT)}</a>' for k in KINDS)}</nav><p>{X.BY[i]}</p></footer></body></html>
+"""
+
+def row(i, kind):
+    featured = ['drink','pudding','flowers']
+    order = featured + [k for k in KINDS if k not in featured]
+    return ''.join(f'<a href="{path(i, k)}" data-k="{k}"{" aria-current=true" if k == kind else ""}><img src="/img/m-{k}.webp" width="180" height="300" alt=""><span>{T[k].SHORT[i]}</span></a>' for k in order)
 
 def page(i, kind):
     X = T[kind]; lang, base, _, _, _ = LANGS[i]; k = K[i]; q = lambda p: p[i]; url = SITE + path(i, kind)
@@ -89,13 +159,16 @@ def page(i, kind):
     shelves = ''.join(f'<h3>{q(h)}</h3><p>{q(p)}</p><ul class="shelf k-{kind}">{"".join(map(item, l))}</ul>' for h, p, l in X.SHELVES(GOODS[kind]))
     towns = ''.join(f'<li><button type="button" data-town="{j}"><img src="/img/{t}.webp" width="720" height="960" alt="{e(q(n))}" loading="lazy" decoding="async"><span><b>{q(n)}</b><small>{q(p)}</small></span></button></li>' for j, (t, n, p) in enumerate(X.TOWNS))
     big = lambda b: f'<span class="big">{b}</span>' if '⇄' not in b else '<span class="big two">' + '<i>⇄</i>'.join(f'<span>{h.strip()}</span>' for h in b.split('⇄')) + '</span>'
-    facts = ''.join(f'<div><dt>{big(q(b))}<span class="t">{q(t)}</span></dt><dd>{TEN if u == TEN_AT else ""}{q(p)}<span class="cite">{X.SRC[i]}<a href="{u}" rel="noopener">{s}</a></span></dd></div>' for b, t, p, s, u in X.FACTS)
+    facts = ''.join(f'<div><dt>{big(q(b))}<span class="t">{q(t)}</span></dt><dd>{TEN if u == TEN_AT else ""}{q(p)}{f'<span class="cite">{X.SRC[i]}<a href="{u}" rel="noopener">{s}</a></span>' if u else ''}</dd></div>' for b, t, p, s, u in X.FACTS)
     faq = ''.join(f'<details><summary>{q(a)}</summary><p>{q(b)}</p></details>' for a, b in X.FAQ)
     others = ''.join(f'<li><a href="{path(i, o)}" data-k="{o}"><img src="/img/m-{o}.webp" width="180" height="300" alt="{e(T[o].NAME[i])}" loading="lazy" decoding="async"><b>{T[o].SHORT[i]}</b><p>{T[o].BLURB[i]}</p></a></li>' for o in KINDS if o != kind) + f'<li><a href="{path(i, "museum")}"><img src="/img/m-museum.webp" width="180" height="300" alt="{e(Z.NAME[i])}" loading="lazy" decoding="async"><b>{Z.SHORT[i]}</b><p>{Z.BLURB[i]}</p></a></li>'
     more = f'<section class="others" id="others"><h2>{X.OTHERS_H[i]}</h2><p class="lead">{X.OTHERS_P[i]}</p><ul>{others}</ul></section>\n' if others else ''
-    game = {'@context': 'https://schema.org', '@type': 'VideoGame', 'name': X.NAME[i], 'description': X.DESC[i], 'url': url, 'image': f'{SITE}/{ogimg(i, kind)}', 'inLanguage': lang, 'gamePlatform': 'Web browser', 'applicationCategory': 'Game', 'operatingSystem': 'Any', 'genre': 'Simulation', 'playMode': 'SinglePlayer', 'isAccessibleForFree': True, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'TWD'}, 'author': {'@type': 'Organization', 'name': 'SecTools.tw', 'url': 'https://sectools.tw'}}
-    if kind != 'drink': game['isPartOf'] = {'@type': 'VideoGame', 'name': T['drink'].NAME[i], 'url': SITE + path(i)}
+    game = {'@context': 'https://schema.org', '@type': 'VideoGame', 'name': X.NAME[i], 'description': X.DESC[i], 'url': url, 'image': f'{SITE}/{ogimg(i, kind)}', 'inLanguage': lang, 'gamePlatform': 'Web browser', 'applicationCategory': 'GameApplication', 'operatingSystem': 'Any', 'genre': 'Simulation', 'playMode': 'SinglePlayer', 'isAccessibleForFree': True, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'TWD'}, 'author': {'@type': 'Organization', 'name': 'SecTools.tw', 'url': 'https://sectools.tw'}}
+    game['isPartOf'] = {'@id': SITE + '/#site'}
+    game['screenshot'] = [SITE + '/img/how/' + kind + '-' + str(j) + (f'-{k}' if os.path.exists(at(f'img/how/{kind}-{j}-{k}.webp')) else '') + '.webp' for j in range(1, len(X.HOW)+1)]
     data = ld(game) + ld({'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q(a), 'acceptedAnswer': {'@type': 'Answer', 'text': q(b)}} for a, b in X.FAQ]})
+    if kind == 'drink' and i == 0:
+        data += ld({'@context': 'https://schema.org', '@type': 'WebSite', '@id': SITE + '/#site', 'name': X.NAME[0], 'alternateName': X.NAME[1:], 'url': SITE + '/', 'inLanguage': [m[0] for m in LANGS]})
     if kind != 'drink': data += ld({'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': 1, 'name': T['drink'].NAME[i], 'item': SITE + path(i)}, {'@type': 'ListItem', 'position': 2, 'name': X.NAME[i], 'item': url}]})
     extra = f'<link rel="preload" as="script" href="/vendor/three.js?v={V}">\n{IMPORTMAP}<link rel="modulepreload" href="/js/main.js?v={V}"><link rel="modulepreload" href="/js/m-{kind}.js?v={V}">\n{data}'
     return head(i, X.TITLE[i], X.DESC[i], extra, kind=kind) + f'''<main>
@@ -105,12 +178,12 @@ def page(i, kind):
 <nav id="row" aria-label="{X.OTHERS_H[i]}">{row(i, kind)}</nav></section>
 <section class="how" id="how"><h2>{X.HOW_H[i]}</h2><ol>{how}</ol><h3>{X.TIPS_H[i]}</h3><ul class="tips">{tips}</ul></section>
 {more}<section class="menu" id="menu"><h2>{X.MENU_H[i]}</h2><p class="lead">{X.MENU_P[i]}</p>{shelves}</section>
-<section class="towns" id="towns"><h2>{X.TOWN_H[i]}</h2><p class="lead">{X.TOWN_P[i]}</p><ul>{towns}</ul></section>
+<section class="towns" id="towns"><h2>{X.TOWN_H[i]}</h2><p class="lead">{X.TOWN_P[i]}</p><ul>{towns}</ul>{city_links(i)}<a class="guide-link" href="{path(i, 'guide')}">{B.PROMO[i]} →</a></section>
 <section class="facts" id="facts" data-body="{kind}"><h2>{X.FACT_H[i]}</h2><dl>{facts}</dl></section>
 <section class="faq" id="faq"><h2>{X.FAQ_H[i]}</h2><div>{faq}</div></section>
 <section class="thanks" id="thanks"><h2>{X.THANKS_H[i]}</h2><p class="lead">{X.THANKS_P[i]}</p>{SUPPORT % (X.SUPPORT[i], X.STAR[i])}</section>
 </main>
-<footer class="foot"><nav>{''.join(f'<a href="{path(i, o)}">{T[o].SHORT[i]}</a>' for o in KINDS)}<a href="{path(i, 'museum')}">{Z.SHORT[i]}</a></nav><nav><a href="https://sectools.tw/tools/">{X.MORESITES[i]}</a><a href="https://github.com/stwater20/vending-machine" rel="noopener">{X.SRCCODE[i]}</a></nav><p>{X.BY[i]}</p></footer>
+<footer class="foot"><nav>{''.join(f'<a href="{path(i, o)}">{T[o].SHORT[i]}</a>' for o in KINDS)}<a href="{path(i, 'museum')}">{Z.SHORT[i]}</a><a href="{path(i, 'guide')}">{B.NAME[i]}</a></nav><nav><a href="https://sectools.tw/tools/">{X.MORESITES[i]}</a><a href="https://github.com/stwater20/vending-machine" rel="noopener">{X.SRCCODE[i]}</a></nav><p>{X.BY[i]}</p></footer>
 <script src="/vendor/three.js?v={V}" defer></script>
 <script type="module" src="/js/main.js?v={V}"></script>
 </body>
@@ -135,21 +208,93 @@ def museum(i):
 <section class="others" id="others"><h2>{Z.HOME_H[i]}</h2><p class="lead">{Z.HOME_P[i]}</p><ul>{shops}</ul></section>
 <section class="thanks" id="thanks"><h2>{T['drink'].THANKS_H[i]}</h2><p class="lead">{T['drink'].THANKS_P[i]}</p>{SUPPORT % (T['drink'].SUPPORT[i], T['drink'].STAR[i])}</section>
 </main>
-<footer class="foot"><nav>{''.join(f'<a href="{path(i, o)}">{T[o].SHORT[i]}</a>' for o in KINDS)}<a href="{path(i, 'museum')}">{Z.SHORT[i]}</a></nav><nav><a href="https://sectools.tw/tools/">{T['drink'].MORESITES[i]}</a><a href="https://github.com/stwater20/vending-machine" rel="noopener">{T['drink'].SRCCODE[i]}</a></nav><p>{T['drink'].BY[i]}</p></footer>
+<footer class="foot"><nav>{''.join(f'<a href="{path(i, o)}">{T[o].SHORT[i]}</a>' for o in KINDS)}<a href="{path(i, 'museum')}">{Z.SHORT[i]}</a><a href="{path(i, 'guide')}">{B.NAME[i]}</a></nav><nav><a href="https://sectools.tw/tools/">{T['drink'].MORESITES[i]}</a><a href="https://github.com/stwater20/vending-machine" rel="noopener">{T['drink'].SRCCODE[i]}</a></nav><p>{T['drink'].BY[i]}</p></footer>
 <script src="/vendor/three.js?v={V}" defer></script>
 <script type="module" src="/js/museum.js?v={V}"></script>
 </body>
 </html>
 '''
 
+def guide(i):
+    """Render all routes and clues in HTML. JavaScript adds the player's own stamps."""
+    lang = LANGS[i][0]
+    kind = 'guide'
+    q = lambda words: words[i]
+    url = SITE + path(i, kind)
+    langs = ''.join(f'<a href="{path(j, kind)}" lang="{l[0]}" hreflang="{l[0]}"' + (' aria-current="true"' if j == i else '') + f'>{l[2]}</a>' for j, l in enumerate(LANGS))
+    stock = [(k, d) for k in KINDS for d in GOODS[k] if d.get('place')]
+    routes = {k: next((d[K[i]][0] for d in GOODS[k] if d['special']), q(B.RACK)) for k in KINDS}
+    cards = []
+    for index, (town, name, _) in enumerate(X.TOWNS, 1):
+        finds = []
+        for k, item in stock:
+            if item['place'] != town: continue
+            href = f'{path(i, k)}?place={town}'
+            product = e(item[K[i]][0])
+            finds.append(f'<li><a href="{href}"><img src="/img/d/{item["id"]}.webp" width="88" height="110" alt="{product}" loading="lazy"><b>{product}</b><small>{q(T[k].SHORT)} · {e(routes[k])}</small></a></li>')
+        spoilers = f'<details><summary>{q(B.SHOW)} ({len(finds)})</summary><p>{q(B.CHANCE)}</p><ul>{"".join(finds)}</ul></details>' if finds else ''
+        story = f'<a class="story" href="{path(i, town)}">{e(q(CITIES[town]["h1"]))} →</a>' if town in CITIES else ''
+        cards.append(f"""<article class="stop" id="{town}">
+<img class="street-photo" src="/img/{town}.webp" alt="{e(q(name))}" width="720" height="960" loading="lazy">
+<div class="route"><div class="mark"></div><span class="number">{index:02}</span>
+<h2>{q(name)}</h2><p>{q(B.CLUES[town])}</p><p class="found"></p>
+<a class="visit" href="{path(i)}?place={town}#walk">{q(B.WALK)} →</a>{story}</div>{spoilers}</article>""")
+    sources = []
+    for title, author, license_name, license_url in B.SOURCES:
+        ref = 'https://commons.wikimedia.org/wiki/File:' + title.replace(' ', '_')
+        license_link = f'<a href="{license_url}">{license_name}</a>' if license_url else license_name
+        sources.append(f'<li><a href="{ref}">{title}</a> · {author} · {license_link}</li>')
+    data = ld({'@context': 'https://schema.org', '@type': 'WebPage', 'name': q(B.TITLE), 'description': q(B.DESC), 'url': url, 'inLanguage': lang,
+               'image': SITE + '/img/parking-wide.webp', 'isPartOf': {'@id': SITE + '/#site'},
+               'mainEntity': {'@type': 'ItemList', 'itemListElement': [{'@type': 'ListItem', 'position': j, 'name': q(n), 'url': url + '#' + town} for j, (town, n, _) in enumerate(X.TOWNS, 1)]}})
+    extra = f'<link rel="stylesheet" href="/css/guide.css?v={V}">\n{IMPORTMAP}{data}'
+    return head(i, q(B.TITLE), q(B.DESC), extra, kind=kind) + f"""<main class="passport">
+<header><div class="cover"><a class="brand" href="{path(i)}"><img src="/icon.svg" width="26" height="26" alt="">{q(X.NAME)}</a><nav class="lang">{langs}</nav></div>
+<div class="intro"><div><h1>{q(B.NAME)}</h1><p>{q(B.INTRO)}</p><small>{q(B.LOCAL)}</small>
+<output id="progress" data-complete="{q(B.COMPLETE)}"></output></div><img src="/img/parking-wide.webp" width="1440" height="810" alt="{e(q(B.CANVAS))}"></div></header>
+<div class="stops">{''.join(cards)}</div>
+<aside><div class="souvenirs"><a href="/og/poster-{K[i]}.jpg" download><img src="/og/poster-{K[i]}.jpg" width="1440" height="1800" loading="lazy" alt="{q(B.POSTER)}"></a>
+<div><h2>{q(B.SHOPS)}</h2><p>{q(B.SHOP_P)}</p>
+<nav><a class="visit" href="{path(i,'pudding')}">{q(T['pudding'].SHORT)} →</a>
+<a class="visit" href="{path(i,'flowers')}">{q(T['flowers'].SHORT)} →</a></nav>
+<a class="download" href="/og/poster-{K[i]}.jpg" download>{q(B.POSTER)} ↓</a></div></div>
+<h2>{q(B.TROUBLE)}</h2><p>{q(B.RETURN)}</p>
+<details><summary>{q(B.CREDIT)}</summary><p>{q(B.NOTE)}</p><ul>{''.join(sources)}</ul></details></aside></main>
+<footer class="foot"><nav>{''.join(f'<a href="{path(i, o)}">{q(T[o].SHORT)}</a>' for o in KINDS)}<a href="{path(i, 'museum')}">{q(Z.SHORT)}</a></nav><p>{q(X.BY)}</p></footer>
+<script type="module" src="/js/guide.js?v={V}"></script></body></html>
+"""
+
+# A cache key alone does not change what the page says.
+prior, updated = {}, {}
+if os.path.exists(at('sitemap.xml')):
+    import xml.etree.ElementTree as ET
+    for node in ET.parse(at('sitemap.xml')).getroot():
+        prior[node.findtext('{*}loc')] = node.findtext('{*}lastmod')
+def content(s): return re.sub(r'\?v=[0-9a-f]{8}', '', s)
 def write(p, s):
+    if p.endswith('index.html'):
+        url = SITE + '/' + p[:-len('index.html')]
+        same = os.path.isfile(at(p)) and content(open(at(p), encoding='utf8').read()) == content(s)
+        updated[url] = (prior.get(url) if same else None) or DAY
     os.makedirs(os.path.dirname(at(p)), exist_ok=True); open(at(p), 'w', encoding='utf8').write(s)
 for i in range(3):
     for kind in KINDS: write((path(i, kind) + 'index.html').lstrip('/'), page(i, kind))
-for i in range(3): write((path(i, 'museum') + 'index.html').lstrip('/'), museum(i))
+for i in range(3):
+    write((path(i, 'museum') + 'index.html').lstrip('/'), museum(i))
+    write((path(i, 'guide') + 'index.html').lstrip('/'), guide(i))
+    for town in CITIES: write((path(i, town) + 'index.html').lstrip('/'), city(i, town))
 write('404.html', head(0, X.N404[0][0], X.N404[1][0], index=False) + '<main class="page404"><h1>' + X.N404[0][0] + '</h1><p>' + X.N404[1][0] + '</p><p>' + '　'.join(f'<a href="{l[1]}/" lang="{l[0]}">{X.N404[2][i]}</a>' for i, l in enumerate(LANGS)) + '</p></main>\n</body>\n</html>\n')
-def entry(i, k): return f'<url><loc>{SITE}{path(i, k)}</loc><lastmod>{DAY}</lastmod>' + ''.join(f'<xhtml:link rel="alternate" hreflang="{m[0]}" href="{SITE}{path(j, k)}"/>' for j, m in enumerate(LANGS)) + f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{path(0, k)}"/><image:image><image:loc>{SITE}/{ogimg(i, k)}</image:loc></image:image></url>\n'
-write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + ''.join(entry(i, k) for k in KINDS + ['museum'] for i in range(3)) + '</urlset>\n')
+def entry(i, k):
+    page_path = path(i, k)
+    url = SITE + page_path
+    body = open(at(page_path.lstrip('/') + 'index.html'), encoding='utf8').read()
+    pics = ['/' + ogimg(i, k)] + re.findall(r'<img src="(/img/(?:how/|museum/|d/|places/|parking-wide)[^"]+)"', body)
+    if k == 'guide': pics.append('/og/poster-' + K[i] + '.jpg')
+    alts = ''.join(f'<xhtml:link rel="alternate" hreflang="{m[0]}" href="{SITE}{path(j, k)}"/>' for j, m in enumerate(LANGS))
+    alts += f'<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{path(0, k)}"/>'
+    images = ''.join(f'<image:image><image:loc>{SITE}{e(pic)}</image:loc></image:image>' for pic in dict.fromkeys(pics))
+    return f'<url><loc>{url}</loc><lastmod>{updated[url]}</lastmod>{alts}{images}</url>\n'
+write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + ''.join(entry(i, k) for k in KINDS + ['museum', 'guide', *CITIES] for i in range(3)) + '</urlset>\n')
 write('robots.txt', f'User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n')
 write('manifest.webmanifest', json.dumps({'name': X.NAME[0], 'short_name': '販賣機', 'start_url': '/', 'display': 'standalone', 'background_color': '#101318', 'theme_color': '#101318', 'icons': [{'src': '/icon-192.png', 'sizes': '192x192', 'type': 'image/png'}, {'src': '/icon-512.png', 'sizes': '512x512', 'type': 'image/png'}, {'src': '/icon-512.png', 'sizes': '512x512', 'type': 'image/png', 'purpose': 'maskable'}]}, ensure_ascii=False, indent=1) + '\n')
 write('CNAME', 'vending-machine.sectools.tw\n'); write('.nojekyll', '')

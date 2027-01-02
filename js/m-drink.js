@@ -1,5 +1,8 @@
 // The drink machine: cans and bottles, two shelves, a lucky draw and a can with your name on it.
 import { T, TAU, v3, lerp, ease, clamp } from './gfx.js';
+import { sapporoAd } from './ad-sapporo.js';
+import { kyotoAd } from './ad-kyoto.js';
+import { okinawaAd } from './ad-okinawa.js';
 import { DRINKS, SHELVES, COLLECT, TEMPLATES, byId, custom } from './drinks.js';
 import { fontOf } from './label.js';
 import { makeDrink, disposeDrink, labelTex, DIM } from './can.js';
@@ -17,6 +20,44 @@ const cabinet = {
       c.save(); c.translate(W * .79, H * .52); c.rotate(.12); const cw = 236, ch = 430; c.fillStyle = 'rgba(0,0,0,.18)'; c.beginPath(); c.ellipse(20, ch / 2 + 14, 150, 26, 0, 0, 7); c.fill(); const m = c.createLinearGradient(-cw / 2, 0, cw / 2, 0); m.addColorStop(0, '#9b2413'); m.addColorStop(.25, '#ee5a3e'); m.addColorStop(.6, '#d8402b'); m.addColorStop(1, '#8e1f10'); c.fillStyle = m; c.beginPath(); c.roundRect(-cw / 2, -ch / 2, cw, ch, 26); c.fill(); const al = c.createLinearGradient(-cw / 2, 0, cw / 2, 0); al.addColorStop(0, '#8d9298'); al.addColorStop(.3, '#fff'); al.addColorStop(1, '#8d9298'); c.fillStyle = al; c.beginPath(); c.roundRect(-cw / 2 + 14, -ch / 2 - 18, cw - 28, 34, 10); c.fill(); c.beginPath(); c.roundRect(-cw / 2 + 14, ch / 2 - 14, cw - 28, 28, 10); c.fill(); c.fillStyle = '#fff6e2'; c.beginPath(); c.roundRect(-cw / 2, -92, cw, 184, 0); c.fill(); c.strokeStyle = RED; c.lineWidth = 5; c.setLineDash([16, 12]); c.strokeRect(-92, -64, 184, 128); c.setLineDash([]); c.fillStyle = RED; c.font = fontOf('dela', 104); c.textAlign = 'center'; c.fillText('？', 0, 6); c.restore(); },
   rail(c, x, w, d) { const sp = d.special; c.fillStyle = sp ? '#e0a010' : d.hot ? '#d8391c' : '#1a6fc4'; c.fillRect(x + 5, 6, w - 10, 78); c.fillStyle = '#fff'; c.font = fontOf('dela', 50); c.fillText(sp ? '？？？' : d.hot ? 'あったか〜い' : 'つめた〜い', x + w / 2, 47, w - 34); c.fillStyle = '#16171a'; c.font = fontOf('kaku', 66); c.fillText('¥' + d.price, x + w / 2, 122); },
 };
+
+const localPaint = {
+  sapporo: { paint:'#124876', ink:'#1c548b', light:'#fff7d9', word:'さっぽろ', sign:'札幌　雪の売店', ad:sapporoAd },
+  kyoto: { paint:'#f1ddce', ink:'#a63258', light:'#fff3d8', word:'東山茶屋', sign:'京の茶屋　東山', ad:kyotoAd },
+  okinawa: { paint:'#098e8d', ink:'#007474', light:'#fff4cb', word:'めんそーれ', sign:'島のソーダ屋', ad:okinawaAd }
+};
+// Redraw on the existing canvases, including when a visitor returns to a regular red cabinet.
+function repaint(tex, draw) {
+  const cv=tex.image, c=cv.getContext('2d');
+  if (c.reset) c.reset(); else cv.width = cv.width;
+  draw(c,cv.width,cv.height);tex.needsUpdate=true;
+}
+class DrinkCabinet extends Cabinet {
+  setAddr(addr, id) {
+    super.setAddr(addr);
+    const local=localPaint[id];
+    if(this.local===local)return;
+    this.local=local;
+    this.paint.color.set(local?.paint||RED);
+    repaint(this.adMat.map,local?.ad||cabinet.ad);
+    repaint(this.signMat.map,local ? (c,w,h)=>{
+      c.fillStyle=local.ink;c.fillRect(0,0,w,h);
+      c.fillStyle=local.light;c.textAlign='center';c.textBaseline='middle';
+      c.font='900 100px "Hiragino Sans",sans-serif';c.fillText(local.sign,w/2,h/2+5,800);
+      for(const side of [-1,1]){
+        const x=w/2+side*527;
+        c.fillRect(x-148,h/2-4,296,8);
+        c.save();c.translate(x+side*195,h/2);c.rotate(Math.PI/4);c.fillRect(-18,-18,36,36);c.restore();
+      }
+    } : cabinet.sign);
+    repaint(this.sideMat.map,local ? (c,w,h)=>{
+      c.fillStyle=local.ink;c.fillRect(0,0,w,h);
+      c.strokeStyle=local.light;c.lineWidth=14;c.strokeRect(30,30,w-60,h-60);
+      c.fillStyle=local.light;c.font='900 226px "Hiragino Sans",sans-serif';c.textAlign='center';c.textBaseline='middle';
+      [...local.word].forEach((ch,i)=>c.fillText(ch,w/2, h/2+262*(i-(local.word.length-1)/2)));
+    } : this.drawSide);
+  }
+}
 
 /** Pull the tab or twist the cap. A shaken soda has its own opinion. */
 async function open(h, X) {
@@ -39,7 +80,7 @@ function maker(X) {
 
 export default {
   id: 'drink', shelves: SHELVES, all: DRINKS, collect: COLLECT, fonts: FONTS_USED, tabs: ['shelfA', 'shelfB'], reel: true, words: {}, maker, custom, TEMPLATES, draws: DRINKS,
-  rig: (r, q) => new Cabinet(r, q, cabinet), make: makeDrink, scrap: disposeDrink, dim: (d) => DIM[d.kind],
+  rig: (r, q) => new DrinkCabinet(r, q, cabinet), make: makeDrink, scrap: disposeDrink, dim: (d) => DIM[d.kind],
   tagged: (n) => n % 23,
   /** What actually comes out. Mostly what you asked for. */
   fate(d, free, { got, town }) {

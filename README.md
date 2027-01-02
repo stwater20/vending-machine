@@ -4,7 +4,13 @@
 
 [中文版](https://vending-machine.sectools.tw/) · [日本語](https://vending-machine.sectools.tw/ja/) · [English](https://vending-machine.sectools.tw/en/)
 
-巷口有五台日本販賣機，後來又搬來一台台灣的手搖飲販賣機，零錢通用。用瀏覽器就能玩，手機和電腦都可以，不用註冊。
+巷口有八台販賣機，零錢通用。手機、電腦打開瀏覽器就能玩，免下載、免註冊。
+
+在東京的藍色 P 招牌下買一盤會鳴笛的可可火車，或把末班車的玫瑰寄給朋友。逛完九條街，還有 [21 款限定品與散步集章冊](https://vending-machine.sectools.tw/guide/)。
+
+東京の駐車場でチョコ機関車の汽笛を鳴らしたら、夜の花屋でバラをひと束。日本と台湾の9つの町に、8台の自販機が並ぶ無料のブラウザゲームです。[おさんぽスタンプ帳とご当地限定品](https://vending-machine.sectools.tw/ja/guide/)
+
+Blow the whistle on a chocolate train or send a friend roses with a last-train ticket. Play eight vending machines across Japan and Taiwan in your browser. [Find all 21 local collectibles and nine stamps.](https://vending-machine.sectools.tw/en/guide/)
 
 | 機器 | 玩法 |
 | --- | --- |
@@ -14,11 +20,30 @@
 | [扭蛋](https://vending-machine.sectools.tw/gacha/) | 用手指把把手轉一圈，30 款小模型擺進玻璃櫃 |
 | [御神籤](https://vending-machine.sectools.tw/omikuji/) | 拍兩下手，舞獅去小神社叼一張籤回來 |
 | [手搖飲](https://vending-machine.sectools.tw/tea/) | 甜度冰塊自己選，搖一搖再戳吸管，喝完對發票 |
+| [昭和布丁](https://vending-machine.sectools.tw/pudding/) | 摸雪兔耳朵、拉開糖漬橘皮，三口吃完找盤底的貓 |
+| [深夜花店](https://vending-machine.sectools.tw/flowers/) | 拆開緞帶，等花開再壓成書籤，或附上留言送給朋友 |
+
+[![在東京停車場的藍色 P 招牌旁，兩台機器剛亮起燈](./img/parking-wide.webp)](https://vending-machine.sectools.tw/?place=parking#walk)
+
+商品海報提供 [繁體中文](./og/poster-zh.jpg) · [日本語](./og/poster-ja.jpg) · [English](./og/poster-en.jpg) 三個版本。
+
+## 日本街角實拍
+
+| 地點 | 繁體中文 | 日本語 | English | 直接散步 |
+| --- | --- | --- | --- | --- |
+| 札幌 | [雪街與電視塔](https://vending-machine.sectools.tw/sapporo/) | [札幌の自動販売機](https://vending-machine.sectools.tw/ja/sapporo/) | [Sapporo](https://vending-machine.sectools.tw/en/sapporo/) | [大通公園](https://vending-machine.sectools.tw/?place=sapporo#walk) |
+| 京都 | [老機台與東山夜景](https://vending-machine.sectools.tw/kyoto/) | [京都の自動販売機](https://vending-machine.sectools.tw/ja/kyoto/) | [Kyoto](https://vending-machine.sectools.tw/en/kyoto/) | [茶屋街](https://vending-machine.sectools.tw/?place=kyoto#walk) |
+| 沖繩 | [風獅爺與紅瓦屋頂](https://vending-machine.sectools.tw/okinawa/) | [沖縄の自動販売機](https://vending-machine.sectools.tw/ja/okinawa/) | [Okinawa](https://vending-machine.sectools.tw/en/okinawa/) | [紅瓦海岸](https://vending-machine.sectools.tw/?place=okinawa#walk) |
+
+`img/places/` 下六張 JPEG 沿用 Wikimedia Commons 的縮圖，未另行編修。各照的原題、作者、來源與授權連結都列在對應介紹頁的圖說和 `tools/text_places.py`。轉載時請保留各自的授權資料。遊戲場景為虛構，並非現存機台的定位地圖。
+
+[東京場景的參考照片與授權](https://vending-machine.sectools.tw/guide/#parking)收錄在集章冊下方。遊戲中的環境、招牌、包裝及商品均為原創繪製與建模。
 
 ## 可以做的事
 
 - **販賣機博物館**：[十台從古到今的販賣機](https://vending-machine.sectools.tw/museum/)，從兩千年前的聖水機到 1984 年台北街頭被拖吊的汽水機，每一台都能投幣，說明附來源。
-- **五個地方**：小樽的雪夜、大阪的雨巷、阿蘇的盛夏、瀨戶內的黃昏、台南的廟口。機器會講當地的話，有幾款飲料只在特定地方出現。
+- **九個地方**有小樽雪夜、大阪雨巷、阿蘇盛夏、瀨戶內黃昏、台南廟口、東京停車場、札幌大通公園、京都東山和沖繩海岸。每站有三個小機關，第一次找到各拿 ¥100，集完一站多拿 ¥500。
+- **吞幣事件**有 5% 機率在投入遊戲硬幣時發生。按退幣可以取回那一枚。試著踹機器就會遇上貓警察。
 - **54 款飲料**：定番 23 款、[SecTools.tw](https://sectools.tw/) 各個小網站的「產地直送」24 款，其餘是隱藏款。標籤都是為這台機器畫的，沒有真實品牌。
 - **中獎**：四個數字都一樣，就能再選一罐免費的。
 - **做一罐有名字的**：點機器上的黃色廣告，把名字和口味印到罐子上。
@@ -39,7 +64,7 @@
 python3 -m http.server 8123
 ```
 
-再打開 <http://localhost:8123/>。網址加上 `?place=snow`、`rain`、`rice`、`sea` 或 `temple` 可以直接指定地點，加 `?q=0` 到 `?q=2` 可以指定畫質。
+再打開 <http://localhost:8123/>。網址加上 `?place=snow`、`rain`、`rice`、`sea`、`temple`、`parking`、`sapporo`、`kyoto` 或 `okinawa` 可以直接指定地點，加 `?q=0` 到 `?q=2` 可以指定畫質。
 
 三種語言的網頁由 `tools/build.py` 產生。改過文字、樣式或程式之後要重跑一次，它會讀出商品資料、更新頁面並換掉快取版本號。這支工具需要 Python 3.12 以上，也會用到 macOS 內建的 `jsc`。
 
@@ -50,17 +75,36 @@ python3 tools/build.py
 | 檔案 | 內容 |
 | --- | --- |
 | `js/main.js` | 遊戲流程 |
-| `js/kinds.js`、`js/m-*.js` | 六台機器各自的造型和玩法 |
+| `js/kinds.js`、`js/m-*.js` | 八台機器各自的造型和玩法 |
 | `js/machine.js`、`js/can.js`、`js/toys.js`、`js/label.js` | 共用機身、罐子與瓶子、扭蛋模型、標籤繪製 |
 | `js/drinks.js`、`js/sites.js`、`js/d-*.js` | 商品資料 |
 | `js/museum.js`、`tools/text_museum.py` | 博物館的展廳和展品說明 |
-| `js/places.js` | 五個場景 |
+| `js/places.js`、`js/parking.js`、`js/sapporo.js`、`js/kyoto.js`、`js/okinawa.js` | 九個場景 |
+| `tools/text_places.py`、`css/places.css` | 三語街景介紹與照片授權 |
+| `js/ad-*.js` | 三地飲料機的手繪廣告 |
+| `js/trouble.js` | 踢擊與貓警察的 3D 演出 |
+| `js/around.js`、`js/guide.js`、`tools/text_guide.py` | 散步發現、紀念章與限定品攻略 |
 | `js/errands.js` | 賺零錢的網站清單和金額 |
 | `js/post.js`、`js/gfx.js` | 後製與材質 |
 | `js/audio.js` | 音效，全部即時合成 |
 | `tools/text.py`、`tools/text_*.py` | 網頁文字，中日英 |
 
 3D 使用 [Three.js](https://threejs.org/)（MIT，授權文字在 `vendor/`）。
+
+## 檢查網站和重製圖片
+
+`python3 tools/check_pages.py` 檢查本機 HTML、語系連結、結構化資料、網站地圖和圖片路徑。安裝 Playwright 和 Chrome 後，可執行下列本機測試和截圖工具。
+
+```sh
+node tools/check.cjs
+node tools/check.cjs --screens
+node tools/render.cjs
+node tools/render.cjs --parking
+node tools/render.cjs --places
+node tools/render.cjs --posters
+```
+
+測試不連線正式站。加上 `--screens` 會把檢查畫面放進本機的 `dev/`。render 指令會重製甜點與花店商品圖和三語海報。使用 `--parking` 只更新東京街景和集章冊分享圖，`--places` 更新三地的 3D 圖片與分享圖，`--posters` 只更新海報。
 
 ## 支持
 

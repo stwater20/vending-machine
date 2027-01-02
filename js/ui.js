@@ -5,7 +5,7 @@ import { ERRANDS, FIRST, AGAIN, TOTAL, urlOf, worth, wentTo, anywhere } from './
 import { coinArt, billArt, SIZE } from './fx.js';
 import { KINDS, pathOf } from './kinds.js';
 import { LIMIT } from './gift.js';
-import { nameAt, lineAt } from './around.js';
+import { nameAt, lineAt, stampBook, TOWN } from './around.js';
 
 export const $ = (q, r = document) => r.querySelector(q);
 /** el('div.a.b', {on: fn, ...attrs}, ...children) */
@@ -16,7 +16,7 @@ export function el(tag, at = {}, ...kids) {
 }
 const P = { eye: '<path d="M2 12s3.600-6.500 10-6.500S22 12 22 12s-3.600 6.500-10 6.500S2 12 2 12z"/><circle cx="12" cy="12" r="2.800"/>', up: '<path d="M12 20V5M5 11.500L12 4.500l7 7"/>', sound: '<path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="w" d="M16.500 8.500a5 5 0 0 1 0 7M19 6a8.500 8.500 0 0 1 0 12"/><path class="x" d="M17 9.500l5 5m0-5l-5 5"/>', book: '<path d="M8 3h8l1.500 3v13.500a1.500 1.500 0 0 1-1.500 1.500H8a1.500 1.500 0 0 1-1.500-1.500V6L8 3zM6.500 7h11M9.500 12.500l2 2 3.500-4"/>', gift: '<path d="M4 10h16v10H4zM3 6.500h18V10H3zM12 6.500V20M12 6.500C9 6.500 7 5.500 7 4s2.500-2 5 2.500C14.500 2 17 2.500 17 4s-2 2.500-5 2.500z"/>', photo: '<path d="M3 7.500h4L8.500 5h7L17 7.500h4V19H3z"/><circle cx="12" cy="13" r="3.600"/>', x: '<path d="M5 5l14 14M19 5L5 19"/>', shelf: '<path d="M4 8h13l-3-3M20 16H7l3 3"/>', back: '<path d="M14.500 5L7.500 12l7 7"/>', pin: '<path d="M12 21s-6.500-6.200-6.500-11a6.500 6.500 0 0 1 13 0c0 4.800-6.500 11-6.500 11z"/><circle cx="12" cy="10" r="2.300"/>', down: '<path d="M7 10l5 5 5-5"/>', pen: '<path d="M5 19l1-4L16.500 4.500l3 3L9 18z"/>' };
 const HAND = '<svg viewBox="0 0 48 48" width="54" height="54" aria-hidden="true"><path d="M16.500 27.500V8.200a3.600 3.600 0 0 1 7.200 0V20a3.200 3.200 0 0 1 6.200.7v1a3.100 3.100 0 0 1 6 .9v1.200a3 3 0 0 1 5.700 1.200V33c0 7-4.600 11.500-11.600 11.500h-2.600c-5 0-8-2-10.600-6.200L10 28.400c-1.900-3.100 2-6 4.600-3.500z" fill="#fff" stroke="#16171a" stroke-width="2.600" stroke-linejoin="round"/><path d="M23.700 21v5M29.900 22v4.500M35.900 24v3.500" stroke="#16171a" stroke-width="2.200" stroke-linecap="round" fill="none"/></svg>';
-export const TOWN = ['snow', 'rain', 'rice', 'sea', 'temple'];
+export { TOWN };
 export const icon = (n) => { const w = document.createElement('span'); w.className = 'ic ic-' + n; w.innerHTML = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]}</svg>`; return w; };
 export const imgOf = (d) => `/img/d/${d.id}.webp`;
 let K = null; // the machine on show
@@ -37,13 +37,16 @@ export class UI {
       this.holes = [0, 1].map((i) => el('div.pin.p-hole', {}, el('button.hole', { type: 'button', on: () => on.toss(i) }))), this.names = [0, 1].map((i) => el('div.pin.p-name', {}, el('button.name.n' + i, { type: 'button', tabindex: -1, on: () => on.toss(i) }))));
     this.dots = [0, 1, 2].map((i) => el('div.pin.p-dot', {}, el('button.dot', { type: 'button', on: () => on.poke(i) }))); this.pins.append(...this.dots);
     this.hand = el('div.pin.p-hand', { 'aria-hidden': 'true' }, el('i.rip'), this.handI = el('span.fing'), this.handT = el('b')); this.handI.innerHTML = HAND; this.tipEl = el('p.tip', { 'aria-hidden': 'true' });
-    this.card = el('div.card'); this.coins = el('div.coins'); this.trayTop = el('div.traytop', {}, el('span', { text: s('tray') }), this.sum = el('b'), el('button.earn', { type: 'button', text: s('earn'), on: () => this.on.errands() }), this.back = el('button.lever', { type: 'button', on: () => on.change() }, s('change'))); this.tray = el('div.tray', {}, this.trayTop, this.coins);
+    this.card = el('div.card'); this.coins = el('div.coins'); this.trayTop = el('div.traytop', {}, el('span', { text: s('tray') }), this.sum = el('b'), el('button.earn', { type: 'button', text: s('earn'), on: () => this.on.errands() }), el('button.boot', { type: 'button', text: s('kick'), on: on.kick }), this.back = el('button.lever', { type: 'button', on: () => on.change() }, s('change'))); this.tray = el('div.tray', {}, this.trayTop, this.coins);
     this.panel = el('aside.panel', {}, this.card, this.tray); this.list = el('ol.sr', { 'aria-label': s('pick') }); this.toastEl = el('p.toast', { role: 'status' }); this.paper = el('div.memo', { hidden: true });
     this.drag(); st.append(this.pins, this.paper, this.panel, this.hand, this.tipEl, this.list, this.toastEl); this.dlg = el('dialog.sheet', { onclick: (e) => { if (e.target === this.dlg) this.dlg.close(); } }); document.body.append(this.dlg); this.sound(!store.muted);
   }
   /** Everything on screen that depends on which machine this is. */
   dress(k) {
-    K = k; const on = this.on, i = KINDS.indexOf(k.id); this.whatN.textContent = s('kinds')[i]; this.whatB.setAttribute('aria-label', `${s('kind')}: ${s('kinds')[i]}`); for (const a of [...this.row.children, ...this.shop.children]) a.toggleAttribute('aria-current', a.dataset.k === k.id);
+    K = k; const on = this.on, i = KINDS.indexOf(k.id); this.whatN.textContent = s('kinds')[i]; this.whatB.setAttribute('aria-label', `${s('kind')}: ${s('kinds')[i]}`); for (const a of [...this.row.children, ...this.shop.children]) a.dataset.k === k.id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
+    for (const row of [this.row, this.shop]) {
+      const a = row.querySelector('[aria-current]'); row.scrollLeft = a.offsetLeft + (a.offsetWidth - row.clientWidth) / 2;
+    }
     this.alb.setAttribute('aria-label', s('album')); this.alb.title = s('album'); this.tabs.firstChild.setAttribute('aria-label', s('shelf')); this.tabs.firstChild.replaceChildren(...(k.tabs || []).map((t, j) => el('button', { type: 'button', on: () => on.shelf(j) }, s(t)))); this.adT.textContent = k.maker ? s('adTag') : '';
     this.holes.forEach((h, j) => h.firstChild.setAttribute('aria-label', s(j ? 'binPet' : 'binCan'))); this.names.forEach((h, j) => { h.firstChild.textContent = s(j ? 'binB' : 'binA'); }); this.backB.lastChild.textContent = s('toM'); this.list.setAttribute('aria-label', s('pick')); this.card.dataset.id = '';
   }
@@ -93,6 +96,11 @@ export class UI {
     const known = (q) => !!store.spots[q], n = list.filter(known).length; this.card.className = 'card say street'; this.card.dataset.id = '';
     this.dots.forEach((d, i) => { const q = list[i]; d.classList.toggle('been', known(q)); d.firstChild.setAttribute('aria-label', known(q) ? nameAt(q) : s('walkNew')); });
     this.card.replaceChildren(el('div.txt', {}, el('h2', { text: id ? nameAt(id) : s('walk') }), el('p', { text: id ? lineAt(id) : s(matchMedia('(pointer: coarse)').matches ? 'walkSub' : 'walkSubM') })), el('ul.finds', { 'aria-label': `${n}/${list.length}` }, list.map((q) => el('li' + (known(q) ? '.on' : '') + (q === id ? '.now' : ''), { text: known(q) ? nameAt(q) : '？', 'aria-label': known(q) ? null : s('walkNew') }))));
+    const book = stampBook(store.spots);
+    const town = this.stage.dataset.place;
+    this.card.append(el('div.walk-links', {},
+      ['sapporo', 'kyoto', 'okinawa'].includes(town) ? el('a.book', { href: pathOf(town), text: s('realTown') + ' →' }) : null,
+      el('a.book', { href: pathOf('guide') + '#' + town, text: s('stamps') + '  ' + book.count + '/' + book.towns.length + ' →' })));
   }
   btn(text, fn, cls = 'main', ic) { return el('button.btn.' + cls, { type: 'button', on: fn }, ic ? icon(ic) : null, el('span', { text })); }
   /** In your hand: what it is, then what it tasted like. */

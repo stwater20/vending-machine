@@ -10,10 +10,12 @@ export class Sound {
   bed(type, f, q, gain, lfo = 0, depth = 0) { const c = this.ctx, s = c.createBufferSource(), fl = c.createBiquadFilter(), g = c.createGain(); s.buffer = this.noise; s.loop = true; fl.type = type; fl.frequency.value = f; fl.Q.value = q; g.gain.value = gain; s.connect(fl).connect(g).connect(this.amb); s.start(0, Math.random() * 2); const out = [s, g]; if (lfo) { const o = c.createOscillator(), a = c.createGain(); o.frequency.value = lfo; a.gain.value = depth; o.connect(a).connect(g.gain); o.start(); out.push(o, a); } this.beds.push(out); return { fl, g }; }
   osc(type, f, gain, trem = 0) { const c = this.ctx, o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.value = f; g.gain.value = gain; o.connect(g).connect(this.amb); o.start(); const out = [o, g]; if (trem) { const l = c.createOscillator(), a = c.createGain(); l.type = 'square'; l.frequency.value = trem; a.gain.value = gain * .9; l.connect(a).connect(g.gain); l.start(); out.push(l, a); } this.beds.push(out); }
   setPlace(p) {
+    p = ({ sapporo: 'snow', kyoto: 'temple', okinawa: 'sea' })[p] || p;
     this.place = p; if (!this.ctx) return; for (const b of this.beds) for (const n of b) { try { n.stop?.(); } catch {} n.disconnect(); } this.beds = []; this.osc('sine', 60, .018); this.osc('triangle', 120, .012); this.osc('sine', 180.6, .005); this.bed('bandpass', 420, 1.4, .012); // the machine itself
     if (p === 'snow') { this.bed('lowpass', 420, .4, .055, .07, .03); this.bed('bandpass', 1500, 2.4, .008, .11, .007); }
     if (p === 'rain') { this.bed('highpass', 2600, .3, .05, .13, .008); this.bed('bandpass', 900, .5, .055); this.bed('lowpass', 240, .5, .06); }
     if (p === 'rice') { this.bed('bandpass', 4700, 7, .05, 7.3, .036); this.bed('bandpass', 5600, 9, .035, 11.1, .028); this.bed('lowpass', 700, .3, .035, .09, .025); }
+    if (p === 'parking') { this.bed('lowpass', 290, .48, .055, .085, .042); this.bed('bandpass', 1300, .8, .018, .17, .012); }
     if (p === 'temple') { this.bed('bandpass', 4200, 9, .03, 8.7, .024); this.bed('bandpass', 760, .6, .03, .09, .012); this.bed('lowpass', 260, .4, .04); }
     if (p === 'sea') { this.bed('lowpass', 620, .3, .075, .11, .06); this.bed('bandpass', 2300, .5, .016, .11, .014); this.bed('lowpass', 300, .4, .03); }
   }
